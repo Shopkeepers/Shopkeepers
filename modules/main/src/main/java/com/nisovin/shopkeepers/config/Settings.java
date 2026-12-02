@@ -22,7 +22,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.events.UpdateItemEvent;
-import com.nisovin.shopkeepers.config.migration.ConfigMigrations;
+import com.nisovin.shopkeepers.config.migration.SKConfigMigrator;
 import com.nisovin.shopkeepers.config.values.ItemDataValue;
 import com.nisovin.shopkeepers.currency.Currencies;
 import com.nisovin.shopkeepers.debug.SKDebugOptions;
@@ -864,7 +864,7 @@ public class Settings extends BukkitConfig {
 		boolean configChanged = false;
 
 		// Perform config migrations:
-		boolean migrated = ConfigMigrations.applyMigrations(configData);
+		boolean migrated = SKConfigMigrator.INSTANCE.applyMigrations(configData);
 		if (migrated) {
 			configChanged = true;
 		}
