@@ -5,12 +5,13 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
-import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
 import com.nisovin.shopkeepers.config.Settings.DerivedSettings;
 import com.nisovin.shopkeepers.currency.Currencies;
 import com.nisovin.shopkeepers.shopkeeper.TradingRecipeDraft;
 import com.nisovin.shopkeepers.shopkeeper.player.PlayerShopEditorView;
-import com.nisovin.shopkeepers.ui.lib.UIState;
+
+import de.blablubbabc.commons.ui.UIState;
+import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
 
 public class SellingPlayerShopEditorView extends PlayerShopEditorView {
 

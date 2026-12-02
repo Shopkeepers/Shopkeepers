@@ -10,13 +10,14 @@ import org.bukkit.inventory.ItemStack;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.container.ShopContainer;
 import com.nisovin.shopkeepers.api.shopkeeper.player.PlayerShopkeeper;
 import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.container.ShopContainers;
 import com.nisovin.shopkeepers.shopcreation.ShopCreationItem;
-import com.nisovin.shopkeepers.util.annotations.ReadOnly;
+
+import de.blablubbabc.commons.annotations.ReadOnly;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 public class RemoveShopOnContainerBreak {
 

@@ -1,6 +1,6 @@
 package com.nisovin.shopkeepers.ui.editor;
 
-import com.nisovin.shopkeepers.ui.lib.UIState;
+import de.blablubbabc.commons.ui.UIState;
 
 /**
  * The captured editor state of a player.

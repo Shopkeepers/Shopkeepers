@@ -19,17 +19,19 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.dependencies.citizens.CitizensUtils;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopcreation.ShopCreationItem;
-import com.nisovin.shopkeepers.ui.lib.UISessionManager;
 import com.nisovin.shopkeepers.ui.villager.editor.VillagerEditorViewProvider;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.inventory.InventoryUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.logging.Log;
+import com.nisovin.shopkeepers.util.inventory.SKInventoryUtils;
+
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.ui.UISessionManager;
+import de.blablubbabc.commons.util.inventory.InventoryUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * Handles prevention of trading, hiring and editing of regular villagers (including wandering
@@ -184,7 +186,7 @@ public class VillagerInteractionListener implements Listener {
 		ItemStack itemInMainHand = playerInventory.getItemInMainHand();
 		if (!Settings.hireItem.matches(itemInMainHand)) {
 			// TODO Show hire item via hover event?
-			TextUtils.sendMessage(player, Messages.villagerForHire,
+			TextHelpers.sendMessage(player, Messages.villagerForHire,
 					"costs", Settings.hireOtherVillagersCosts,
 					"hire-item", Settings.hireItem.getType().name()
 			); // TODO Also print required hire item name and lore?
@@ -198,8 +200,8 @@ public class VillagerInteractionListener implements Listener {
 			@Nullable ItemStack @NonNull [] storageContents = Unsafe.cast(
 					playerInventory.getStorageContents()
 			);
-			if (!InventoryUtils.containsAtLeast(storageContents, Settings.hireItem, costs)) {
-				TextUtils.sendMessage(player, Messages.cannotHire);
+			if (!SKInventoryUtils.containsAtLeast(storageContents, Settings.hireItem, costs)) {
+				TextHelpers.sendMessage(player, Messages.cannotHire);
 				Log.debug("    ..not holding enough hire items.");
 				return false;
 			}
@@ -218,7 +220,7 @@ public class VillagerInteractionListener implements Listener {
 					storageContents[playerInventory.getHeldItemSlot()] = null;
 
 					// Remove remaining costs from inventory:
-					InventoryUtils.removeItems(storageContents, Settings.hireItem, -remaining);
+					SKInventoryUtils.removeItems(storageContents, Settings.hireItem, -remaining);
 					// Apply the change to the player's inventory:
 					InventoryUtils.setStorageContents(playerInventory, storageContents);
 				}
@@ -240,7 +242,7 @@ public class VillagerInteractionListener implements Listener {
 		// Update client's inventory:
 		player.updateInventory();
 
-		TextUtils.sendMessage(player, Messages.hired);
+		TextHelpers.sendMessage(player, Messages.hired);
 		Log.debug("    ..success (normal trading prevented).");
 		return true;
 	}

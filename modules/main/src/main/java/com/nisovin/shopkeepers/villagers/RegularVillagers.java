@@ -5,7 +5,8 @@ import org.bukkit.event.HandlerList;
 
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
 import com.nisovin.shopkeepers.config.Settings;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * Features related to regular villagers.

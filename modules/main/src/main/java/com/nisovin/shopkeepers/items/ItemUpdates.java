@@ -4,9 +4,11 @@ import org.bukkit.Bukkit;
 import org.checkerframework.checker.nullness.qual.PolyNull;
 
 import com.nisovin.shopkeepers.api.events.UpdateItemEvent;
-import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
 import com.nisovin.shopkeepers.util.inventory.ItemData;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
+import com.nisovin.shopkeepers.util.inventory.SKItemUtils;
+
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
 
 /**
  * Helpers related to the updating of items. See {@link UpdateItemEvent}.
@@ -21,7 +23,7 @@ public class ItemUpdates {
 	 * @return the called {@link UpdateItemEvent}
 	 */
 	public static UpdateItemEvent callUpdateItemEvent(UnmodifiableItemStack item) {
-		UpdateItemEvent updateItemEvent = new UpdateItemEvent(item);
+		UpdateItemEvent updateItemEvent = new UpdateItemEvent(SKItemUtils.asApiNonNull(item));
 		Bukkit.getPluginManager().callEvent(updateItemEvent);
 		return updateItemEvent;
 	}
@@ -41,7 +43,8 @@ public class ItemUpdates {
 		if (!updateItemEvent.isItemAltered()) return item;
 
 		// Item copy to ensure the item data is immutable:
-		return ItemUtils.nonNullUnmodifiableClone(ItemUtils.asItemStack(updateItemEvent.getItem()));
+		var updatedItem = SKItemUtils.asLibNonNull(updateItemEvent.getItem());
+		return ItemUtils.nonNullUnmodifiableClone(ItemUtils.asItemStack(updatedItem));
 	}
 
 	/**
@@ -60,7 +63,8 @@ public class ItemUpdates {
 		if (!updateItemEvent.isItemAltered()) return itemData;
 
 		// Item copy to ensure the item data is immutable:
-		return new ItemData(ItemUtils.asItemStack(updateItemEvent.getItem()));
+		var updatedItem = SKItemUtils.asLibNonNull(updateItemEvent.getItem());
+		return new ItemData(ItemUtils.asItemStack(updatedItem));
 	}
 
 	private ItemUpdates() {

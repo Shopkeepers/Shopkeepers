@@ -7,23 +7,24 @@ import org.bukkit.inventory.PlayerInventory;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopType;
 import com.nisovin.shopkeepers.api.shopobjects.ShopObjectType;
 import com.nisovin.shopkeepers.commands.arguments.ShopObjectTypeArgument;
 import com.nisovin.shopkeepers.commands.arguments.ShopTypeArgument;
 import com.nisovin.shopkeepers.commands.arguments.ShopTypeFilter;
-import com.nisovin.shopkeepers.commands.lib.Command;
-import com.nisovin.shopkeepers.commands.lib.CommandException;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.arguments.BoundedIntegerArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.PlayerArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.SenderPlayerFallback;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopcreation.ShopCreationItem;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.inventory.InventoryUtils;
+
+import de.blablubbabc.commons.commands.Command;
+import de.blablubbabc.commons.commands.CommandException;
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.arguments.BoundedIntegerArgument;
+import de.blablubbabc.commons.commands.arguments.PlayerArgument;
+import de.blablubbabc.commons.commands.arguments.SenderPlayerFallback;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.inventory.InventoryUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 class CommandGive extends Command {
 
@@ -87,13 +88,13 @@ class CommandGive extends Command {
 		// Success:
 		// TODO Show shop creation item via hover text?
 		// Inform target player:
-		TextUtils.sendMessage(targetPlayer, Messages.shopCreationItemsReceived,
+		TextHelpers.sendMessage(targetPlayer, Messages.shopCreationItemsReceived,
 				"amount", amount
 		);
 		if (!targetSelf) {
 			// Inform command executor:
-			TextUtils.sendMessage(sender, Messages.shopCreationItemsGiven,
-					"player", TextUtils.getPlayerText(targetPlayer),
+			TextHelpers.sendMessage(sender, Messages.shopCreationItemsGiven,
+					"player", TextHelpers.getPlayerText(targetPlayer),
 					"amount", amount
 			);
 		}

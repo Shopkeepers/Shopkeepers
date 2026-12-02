@@ -12,29 +12,30 @@ import org.bukkit.entity.Player;
 
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.events.PlayerDeleteShopkeeperEvent;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopkeeperRegistry;
 import com.nisovin.shopkeepers.api.shopkeeper.admin.AdminShopkeeper;
 import com.nisovin.shopkeepers.api.shopkeeper.player.PlayerShopkeeper;
 import com.nisovin.shopkeepers.commands.Confirmations;
-import com.nisovin.shopkeepers.commands.lib.Command;
-import com.nisovin.shopkeepers.commands.lib.CommandException;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.arguments.FirstOfArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.LiteralArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.PlayerNameArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.PlayerUUIDArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.SenderPlayerNameFallback;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
-import com.nisovin.shopkeepers.commands.lib.util.PlayerArgumentUtils;
 import com.nisovin.shopkeepers.commands.util.ShopkeeperArgumentUtils;
 import com.nisovin.shopkeepers.commands.util.ShopkeeperArgumentUtils.OwnedPlayerShopsResult;
 import com.nisovin.shopkeepers.events.ShopkeeperEventHelper;
 import com.nisovin.shopkeepers.lang.Messages;
-import com.nisovin.shopkeepers.util.bukkit.PermissionUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.java.ObjectUtils;
+
+import de.blablubbabc.commons.commands.Command;
+import de.blablubbabc.commons.commands.CommandException;
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.arguments.FirstOfArgument;
+import de.blablubbabc.commons.commands.arguments.LiteralArgument;
+import de.blablubbabc.commons.commands.arguments.PlayerNameArgument;
+import de.blablubbabc.commons.commands.arguments.PlayerUUIDArgument;
+import de.blablubbabc.commons.commands.arguments.SenderPlayerNameFallback;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.commands.util.PlayerArgumentUtils;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.bukkit.PermissionUtils;
+import de.blablubbabc.commons.util.java.ObjectUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 class CommandRemoveAll extends Command {
 
@@ -204,7 +205,7 @@ class CommandRemoveAll extends Command {
 
 		int shopsCount = affectedShops.size();
 		if (shopsCount == 0) {
-			TextUtils.sendMessage(sender, Messages.noShopsFound);
+			TextHelpers.sendMessage(sender, Messages.noShopsFound);
 			return;
 		}
 
@@ -262,34 +263,34 @@ class CommandRemoveAll extends Command {
 
 			// Print the result messages:
 			if (invalidShops > 0) {
-				TextUtils.sendMessage(sender, Messages.shopsAlreadyRemoved,
+				TextHelpers.sendMessage(sender, Messages.shopsAlreadyRemoved,
 						"shopsCount", invalidShops
 				);
 			}
 			if (cancelledDeletions > 0) {
-				TextUtils.sendMessage(sender, Messages.shopRemovalsCancelled,
+				TextHelpers.sendMessage(sender, Messages.shopRemovalsCancelled,
 						"shopsCount", cancelledDeletions
 				);
 			}
 			if (skippedHireableShops > 0) {
-				TextUtils.sendMessage(sender, Messages.hiredShopsNotRemoved,
+				TextHelpers.sendMessage(sender, Messages.hiredShopsNotRemoved,
 						"shopsCount", skippedHireableShops
 				);
 			}
 			if (allAdmin) {
 				// Removed all admin shops:
-				TextUtils.sendMessage(sender, Messages.adminShopsRemoved,
+				TextHelpers.sendMessage(sender, Messages.adminShopsRemoved,
 						"shopsCount", actualShopCount
 				);
 			} else if (allPlayers) {
 				// Removed all player shops:
-				TextUtils.sendMessage(sender, Messages.playerShopsRemoved,
+				TextHelpers.sendMessage(sender, Messages.playerShopsRemoved,
 						"shopsCount", actualShopCount
 				);
 			} else {
 				// Removed all shops of the specified player:
-				TextUtils.sendMessage(sender, Messages.shopsOfPlayerRemoved,
-						"player", TextUtils.getPlayerText(
+				TextHelpers.sendMessage(sender, Messages.shopsOfPlayerRemoved,
+						"player", TextHelpers.getPlayerText(
 								finalTargetPlayerName,
 								finalTargetPlayerUUID
 						),
@@ -301,29 +302,29 @@ class CommandRemoveAll extends Command {
 		// Inform the sender about required confirmation:
 		if (allAdmin) {
 			// Removing all admin shops:
-			TextUtils.sendMessage(sender, Messages.confirmRemoveAllAdminShops,
+			TextHelpers.sendMessage(sender, Messages.confirmRemoveAllAdminShops,
 					"shopsCount", shopsCount
 			);
 		} else if (allPlayers) {
 			// Removing all player shops:
-			TextUtils.sendMessage(sender, Messages.confirmRemoveAllPlayerShops,
+			TextHelpers.sendMessage(sender, Messages.confirmRemoveAllPlayerShops,
 					"shopsCount", shopsCount
 			);
 		} else if (targetOwnShops) {
 			// Removing own shops:
-			TextUtils.sendMessage(sender, Messages.confirmRemoveAllOwnShops,
+			TextHelpers.sendMessage(sender, Messages.confirmRemoveAllOwnShops,
 					"shopsCount", shopsCount
 			);
 		} else {
 			// Removing shops of specific player:
-			TextUtils.sendMessage(sender, Messages.confirmRemoveAllShopsOfPlayer,
-					"player", TextUtils.getPlayerText(targetPlayerName, targetPlayerUUID),
+			TextHelpers.sendMessage(sender, Messages.confirmRemoveAllShopsOfPlayer,
+					"player", TextHelpers.getPlayerText(targetPlayerName, targetPlayerUUID),
 					"shopsCount", shopsCount
 			);
 		}
 
 		// Inform player on how to confirm the action:
 		// TODO Add clickable command suggestion?
-		TextUtils.sendMessage(sender, Messages.confirmationRequired);
+		TextHelpers.sendMessage(sender, Messages.confirmationRequired);
 	}
 }

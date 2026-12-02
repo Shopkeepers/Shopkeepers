@@ -11,8 +11,8 @@ import org.bukkit.entity.Villager;
 import org.bukkit.entity.Villager.Profession;
 import org.bukkit.inventory.ItemStack;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 /**
  * Villager editor items shared across the villager shopkeeper, zombie villager shopkeeper and

@@ -8,13 +8,14 @@ import org.bukkit.scheduler.BukkitTask;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
-import com.nisovin.shopkeepers.debug.DebugOptions;
+import com.nisovin.shopkeepers.debug.SKDebugOptions;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.shopkeeper.registry.SKShopkeeperRegistry;
 import com.nisovin.shopkeepers.shopkeeper.spawning.ShopkeeperSpawnState.State;
 import com.nisovin.shopkeepers.shopobjects.AbstractShopObjectType;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.logging.Log;
+
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * Handles the temporary despawning and later respawning of shop objects that need to be despawned
@@ -68,7 +69,7 @@ class WorldSaveDespawner {
 		WorldData worldData = spawner.getOrCreateWorldData(worldName);
 		if (worldData.isWorldSaveRespawnPending()) {
 			// We are already processing a save of this world.
-			Log.debug(DebugOptions.shopkeeperActivation,
+			Log.debug(SKDebugOptions.SHOPKEEPER_ACTIVATION,
 					() -> "Ignoring saving of world '" + worldName
 							+ "', because another save is already processed for this world."
 			);

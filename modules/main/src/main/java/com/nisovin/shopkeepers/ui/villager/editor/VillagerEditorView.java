@@ -6,9 +6,10 @@ import org.bukkit.entity.Villager;
 
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.ui.editor.EditorView;
-import com.nisovin.shopkeepers.ui.lib.UIState;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.java.StringUtils;
+
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.ui.UIState;
+import de.blablubbabc.commons.util.java.StringUtils;
 
 /**
  * An editor for regular villagers and wandering traders.
@@ -65,10 +66,10 @@ public final class VillagerEditorView extends EditorView {
 		);
 		if (changedTrades == 0) {
 			// No changes:
-			TextUtils.sendMessage(player, Messages.noVillagerTradesChanged);
+			TextHelpers.sendMessage(player, Messages.noVillagerTradesChanged);
 			return;
 		} else {
-			TextUtils.sendMessage(player, Messages.villagerTradesChanged,
+			TextHelpers.sendMessage(player, Messages.villagerTradesChanged,
 					"changedTrades", changedTrades
 			);
 		}
@@ -79,7 +80,7 @@ public final class VillagerEditorView extends EditorView {
 			// automatically changes its profession (and thereby its trades):
 			if (regularVillager.getVillagerExperience() == 0) {
 				regularVillager.setVillagerExperience(1);
-				TextUtils.sendMessage(player, Messages.setVillagerXp, "xp", 1);
+				TextHelpers.sendMessage(player, Messages.setVillagerXp, "xp", 1);
 			}
 		}
 	}

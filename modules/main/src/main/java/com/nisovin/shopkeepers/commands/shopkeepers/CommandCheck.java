@@ -17,25 +17,26 @@ import org.bukkit.entity.Entity;
 
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
 import com.nisovin.shopkeepers.api.shopobjects.ShopObject;
-import com.nisovin.shopkeepers.api.util.ChunkCoords;
-import com.nisovin.shopkeepers.commands.lib.Command;
-import com.nisovin.shopkeepers.commands.lib.CommandException;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.arguments.FirstOfArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.LiteralArgument;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
 import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.shopkeeper.activation.ShopkeeperChunkActivator;
 import com.nisovin.shopkeepers.shopkeeper.registry.SKShopkeeperRegistry;
 import com.nisovin.shopkeepers.shopkeeper.spawning.ShopkeeperSpawner;
 import com.nisovin.shopkeepers.shopobjects.entity.base.EntityAI;
-import com.nisovin.shopkeepers.text.Text;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.taskqueue.TaskQueueStatistics;
-import com.nisovin.shopkeepers.util.timer.Timings;
+
+import de.blablubbabc.commons.commands.Command;
+import de.blablubbabc.commons.commands.CommandException;
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.arguments.FirstOfArgument;
+import de.blablubbabc.commons.commands.arguments.LiteralArgument;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.text.Text;
+import de.blablubbabc.commons.util.bukkit.ChunkCoords;
+import de.blablubbabc.commons.util.bukkit.TextUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.taskqueue.TaskQueueStatistics;
+import de.blablubbabc.commons.util.timer.Timings;
 
 class CommandCheck extends Command {
 

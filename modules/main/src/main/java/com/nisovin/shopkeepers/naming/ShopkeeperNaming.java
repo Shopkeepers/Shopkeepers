@@ -5,14 +5,16 @@ import org.bukkit.entity.Player;
 
 import com.nisovin.shopkeepers.api.events.ShopkeeperEditedEvent;
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
-import com.nisovin.shopkeepers.input.InputRequest;
-import com.nisovin.shopkeepers.input.chat.ChatInput;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
-import com.nisovin.shopkeepers.text.Text;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.logging.Log;
+
+import de.blablubbabc.commons.input.InputRequest;
+import de.blablubbabc.commons.input.chat.ChatInput;
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.text.Text;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.bukkit.TextUtils;
+import de.blablubbabc.commons.util.java.Validate;
 
 public class ShopkeeperNaming {
 
@@ -80,7 +82,7 @@ public class ShopkeeperNaming {
 				String newNameFinal = preparedName;
 				Log.debug(() -> shopkeeper.getLogPrefix() + "Player " + player.getName()
 						+ " tried to set an invalid name: '" + newNameFinal + "'");
-				TextUtils.sendMessage(player, Messages.nameInvalid, "name", preparedName);
+				TextHelpers.sendMessage(player, Messages.nameInvalid, "name", preparedName);
 				return false;
 			}
 		}
@@ -93,14 +95,14 @@ public class ShopkeeperNaming {
 
 		// Compare the new name to the previous name:
 		if (oldName.equals(actualNewName)) {
-			TextUtils.sendMessage(player, Messages.nameHasNotChanged,
+			TextHelpers.sendMessage(player, Messages.nameHasNotChanged,
 					"name", Text.parse(actualNewName)
 			);
 			return false;
 		}
 
 		// Inform player:
-		TextUtils.sendMessage(player, Messages.nameSet, "name", Text.parse(actualNewName));
+		TextHelpers.sendMessage(player, Messages.nameSet, "name", Text.parse(actualNewName));
 
 		// Close all open windows:
 		shopkeeper.abortUISessionsDelayed(); // TODO Really needed?

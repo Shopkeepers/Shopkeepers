@@ -44,11 +44,12 @@ import com.nisovin.shopkeepers.api.shopobjects.DefaultShopObjectTypes;
 import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.shopkeeper.registry.SKShopkeeperRegistry;
-import com.nisovin.shopkeepers.util.bukkit.EntityUtils;
-import com.nisovin.shopkeepers.util.bukkit.EventUtils;
-import com.nisovin.shopkeepers.util.interaction.InteractionUtils;
-import com.nisovin.shopkeepers.util.interaction.TestPlayerInteractEntityEvent;
-import com.nisovin.shopkeepers.util.logging.Log;
+
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.bukkit.EntityUtils;
+import de.blablubbabc.commons.util.bukkit.EventUtils;
+import de.blablubbabc.commons.util.interaction.InteractionUtils;
+import de.blablubbabc.commons.util.interaction.TestPlayerInteractEntityEvent;
 
 class BaseEntityShopListener implements Listener {
 

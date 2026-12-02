@@ -16,17 +16,19 @@ import org.bukkit.scheduler.BukkitTask;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
-import com.nisovin.shopkeepers.api.shopkeeper.TradingRecipe;
-import com.nisovin.shopkeepers.api.ui.DefaultUITypes;
-import com.nisovin.shopkeepers.api.ui.UISession;
-import com.nisovin.shopkeepers.api.ui.UIType;
 import com.nisovin.shopkeepers.config.Settings;
-import com.nisovin.shopkeepers.util.bukkit.EventUtils;
-import com.nisovin.shopkeepers.util.bukkit.MerchantUtils;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.logging.Log;
+import com.nisovin.shopkeepers.shopkeeper.SKTradingRecipe;
+import com.nisovin.shopkeepers.ui.SKDefaultUITypes;
+import com.nisovin.shopkeepers.util.bukkit.SKMerchantUtils;
+import com.nisovin.shopkeepers.util.inventory.SKItemUtils;
+
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.ui.UISessionManager;
+import de.blablubbabc.commons.ui.View;
+import de.blablubbabc.commons.util.bukkit.EventUtils;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * Tries to accurately detect individual trades handled by Minecraft by listening to corresponding
@@ -90,21 +92,31 @@ public class TradingCountListener implements Listener {
 
 	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
 	void onInventoryClick(InventoryClickEvent event) {
-		if (!Settings.debug) return;
-		if (event.getWhoClicked().getType() != EntityType.PLAYER) return;
-		if (!(event.getInventory() instanceof MerchantInventory)) return;
+		if (!Settings.debug) {
+			return;
+		}
+
+		if (event.getWhoClicked().getType() != EntityType.PLAYER) {
+			return;
+		}
+
+		if (!(event.getInventory() instanceof MerchantInventory)) {
+			return;
+		}
+
 		Player player = (Player) event.getWhoClicked();
-		UISession uiSession = plugin.getUIRegistry().getUISession(player);
-		UIType uiType = (uiSession != null) ? uiSession.getUIType() : null;
+		View view = UISessionManager.getInstance().getUISession(player);
 		// Ignore if trading with a shopkeeper, which handles trades on its own:
-		if (uiType == DefaultUITypes.TRADING()) return;
+		if (view != null && view.getUIType() == SKDefaultUITypes.TRADING()) {
+			return;
+		}
 
 		MerchantInventory inventory = (MerchantInventory) event.getInventory();
 		ItemStack resultItem = inventory.getItem(2);
 		if (ItemUtils.isEmpty(resultItem)) {
 			return; // No trade available, ignoring
 		}
-		TradingRecipe activeRecipe = MerchantUtils.getActiveTradingRecipe(inventory);
+		SKTradingRecipe activeRecipe = SKMerchantUtils.getActiveTradingRecipe(inventory);
 		if (activeRecipe == null) {
 			return; // No active recipe found, ignoring
 		}
@@ -115,10 +127,18 @@ public class TradingCountListener implements Listener {
 
 	@EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = false)
 	void onPlayerStatisticIncrement(PlayerStatisticIncrementEvent event) {
-		if (!Settings.debug) return;
-		if (event.getStatistic() != Statistic.TRADED_WITH_VILLAGER) return;
+		if (!Settings.debug) {
+			return;
+		}
+
+		if (event.getStatistic() != Statistic.TRADED_WITH_VILLAGER) {
+			return;
+		}
+
 		Player player = event.getPlayer();
-		if (!player.equals(tradingPlayer)) return;
+		if (!player.equals(tradingPlayer)) {
+			return;
+		}
 
 		// Sanity checks:
 		int delta = (event.getNewValue() - event.getPreviousValue());
@@ -137,7 +157,7 @@ public class TradingCountListener implements Listener {
 		MerchantInventory merchantInventory = (MerchantInventory) inventory;
 		// Find the recipe Minecraft is using for the trade (the active recipe gets updated after
 		// the statistic change):
-		TradingRecipe activeRecipe = MerchantUtils.getActiveTradingRecipe(merchantInventory);
+		SKTradingRecipe activeRecipe = SKMerchantUtils.getActiveTradingRecipe(merchantInventory);
 		if (activeRecipe == null) {
 			Log.debug("Non-shopkeeper trade detection: Could not find the active trading recipe.");
 			return;
@@ -145,6 +165,6 @@ public class TradingCountListener implements Listener {
 
 		tradeCounter++;
 		Log.debug(() -> "Detected non-shopkeeper trade (#" + tradeCounter + "): "
-				+ ItemUtils.getSimpleRecipeInfo(activeRecipe));
+				+ SKItemUtils.getSimpleRecipeInfo(activeRecipe));
 	}
 }

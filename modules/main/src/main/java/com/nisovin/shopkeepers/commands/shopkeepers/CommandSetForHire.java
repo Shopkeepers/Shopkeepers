@@ -8,15 +8,16 @@ import com.nisovin.shopkeepers.api.shopkeeper.player.members.DefaultPlayerShopAc
 import com.nisovin.shopkeepers.commands.arguments.ShopkeeperArgument;
 import com.nisovin.shopkeepers.commands.arguments.ShopkeeperFilter;
 import com.nisovin.shopkeepers.commands.arguments.TargetShopkeeperFallback;
-import com.nisovin.shopkeepers.commands.lib.CommandException;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.commands.PlayerCommand;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
 import com.nisovin.shopkeepers.commands.util.ShopkeeperArgumentUtils.TargetShopkeeperFilter;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.player.AbstractPlayerShopkeeper;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
+
+import de.blablubbabc.commons.commands.CommandException;
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.PlayerCommand;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
 
 class CommandSetForHire extends PlayerCommand {
 
@@ -50,7 +51,7 @@ class CommandSetForHire extends PlayerCommand {
 		ItemStack hireCost = player.getInventory().getItemInMainHand();
 		if (ItemUtils.isEmpty(hireCost)) {
 			// Note: We use the explicit '/shopkeeper setNotForHire' to disable hiring again.
-			TextUtils.sendMessage(player, Messages.mustHoldHireItem);
+			TextHelpers.sendMessage(player, Messages.mustHoldHireItem);
 			return;
 		}
 
@@ -63,7 +64,7 @@ class CommandSetForHire extends PlayerCommand {
 		shopkeeper.setForHire(hireCost);
 
 		// Success:
-		TextUtils.sendMessage(player, Messages.setForHire);
+		TextHelpers.sendMessage(player, Messages.setForHire);
 
 		// Save:
 		ShopkeepersPlugin.getInstance().getShopkeeperStorage().save();

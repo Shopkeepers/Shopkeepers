@@ -5,8 +5,9 @@ import org.bukkit.entity.Player;
 
 import com.nisovin.shopkeepers.api.events.PlayerDeleteShopkeeperEvent;
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.logging.Log;
+
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.java.Validate;
 
 public class ShopkeeperEventHelper {
 

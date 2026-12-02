@@ -15,10 +15,11 @@ import org.bukkit.scheduler.BukkitTask;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
-import com.nisovin.shopkeepers.debug.DebugOptions;
-import com.nisovin.shopkeepers.util.logging.Log;
+import com.nisovin.shopkeepers.debug.SKDebugOptions;
+
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 import net.citizensnpcs.api.event.CitizensReloadEvent;
 import net.citizensnpcs.api.event.NPCAddTraitEvent;
@@ -305,7 +306,7 @@ class CitizensListener implements Listener {
 		Shopkeeper shopkeeper = citizensShops.getShopkeeper(npc);
 		if (shopkeeper == null) return;
 
-		Log.debug(DebugOptions.regularTickActivities,
+		Log.debug(SKDebugOptions.REGULAR_TICK_ACTIVITIES,
 				shopkeeper.getLogPrefix() + "Citizens NPC has been spawned.");
 
 		SKCitizensShopObject shopObject = (SKCitizensShopObject) shopkeeper.getShopObject();
@@ -322,7 +323,7 @@ class CitizensListener implements Listener {
 		Shopkeeper shopkeeper = citizensShops.getShopkeeper(npc);
 		if (shopkeeper == null) return;
 
-		Log.debug(DebugOptions.regularTickActivities,
+		Log.debug(SKDebugOptions.REGULAR_TICK_ACTIVITIES,
 				shopkeeper.getLogPrefix() + "Citizens NPC is despawned.");
 
 		SKCitizensShopObject shopObject = (SKCitizensShopObject) shopkeeper.getShopObject();

@@ -7,20 +7,22 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.offers.PriceOffer;
-import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
 import com.nisovin.shopkeepers.currency.Currencies;
 import com.nisovin.shopkeepers.currency.Currency;
 import com.nisovin.shopkeepers.shopkeeper.TradingRecipeDraft;
+import com.nisovin.shopkeepers.shopkeeper.offers.SKPriceOffer;
 import com.nisovin.shopkeepers.shopkeeper.player.PlaceholderItems;
 import com.nisovin.shopkeepers.shopkeeper.player.PlayerShopEditorViewProvider;
 import com.nisovin.shopkeepers.ui.editor.DefaultTradingRecipesAdapter;
-import com.nisovin.shopkeepers.ui.lib.UIState;
-import com.nisovin.shopkeepers.ui.lib.View;
-import com.nisovin.shopkeepers.util.inventory.InventoryUtils;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.logging.Log;
+
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.ui.UIState;
+import de.blablubbabc.commons.ui.View;
+import de.blablubbabc.commons.util.inventory.InventoryUtils;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 public class BuyingPlayerShopEditorViewProvider extends PlayerShopEditorViewProvider {
 
@@ -36,7 +38,7 @@ public class BuyingPlayerShopEditorViewProvider extends PlayerShopEditorViewProv
 		@Override
 		public List<TradingRecipeDraft> getTradingRecipes() {
 			// Add the shopkeeper's offers:
-			List<? extends PriceOffer> offers = shopkeeper.getOffers();
+			List<? extends SKPriceOffer> offers = shopkeeper.getOffers();
 			// With heuristic initial capacity:
 			List<TradingRecipeDraft> recipes = new ArrayList<>(offers.size() + 8);
 			Currency baseCurrency = Currencies.getBase();
@@ -116,7 +118,7 @@ public class BuyingPlayerShopEditorViewProvider extends PlayerShopEditorViewProv
 			// Replace placeholder item, if this is one:
 			tradedItem = PlaceholderItems.replaceNonNull(tradedItem);
 
-			return PriceOffer.create(tradedItem, price);
+			return new SKPriceOffer(tradedItem, price);
 		}
 	}
 

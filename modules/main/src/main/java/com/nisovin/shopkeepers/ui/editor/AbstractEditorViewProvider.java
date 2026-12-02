@@ -2,11 +2,12 @@ package com.nisovin.shopkeepers.ui.editor;
 
 import org.bukkit.entity.Player;
 
-import com.nisovin.shopkeepers.ui.lib.AbstractUIType;
-import com.nisovin.shopkeepers.ui.lib.ViewContext;
-import com.nisovin.shopkeepers.ui.lib.ViewProvider;
+import com.nisovin.shopkeepers.ui.SKAbstractUIType;
 import com.nisovin.shopkeepers.ui.villager.editor.VillagerEditorViewProvider;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.ui.ViewContext;
+import de.blablubbabc.commons.ui.ViewProvider;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * Base class for editor view providers that support editing multiple pages of trades and offer
@@ -19,7 +20,7 @@ public abstract class AbstractEditorViewProvider extends ViewProvider {
 	protected final TradingRecipesAdapter tradingRecipesAdapter;
 
 	protected AbstractEditorViewProvider(
-			AbstractUIType uiType,
+			SKAbstractUIType uiType,
 			ViewContext viewContext,
 			TradingRecipesAdapter tradingRecipesAdapter
 	) {

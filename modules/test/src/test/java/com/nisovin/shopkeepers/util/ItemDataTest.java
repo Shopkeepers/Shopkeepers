@@ -12,11 +12,12 @@ import org.junit.Assert;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
-import com.nisovin.shopkeepers.util.bukkit.ConfigUtils;
-import com.nisovin.shopkeepers.util.data.serialization.InvalidDataException;
 import com.nisovin.shopkeepers.util.inventory.ItemData;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.yaml.YamlUtils;
+
+import de.blablubbabc.commons.data.serialization.InvalidDataException;
+import de.blablubbabc.commons.util.bukkit.ConfigUtils;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.yaml.YamlUtils;
 
 // Note: We test the ItemStack deserialization through ItemData. Since ItemData is defined by its
 // stored ItemStack, this is sufficient to also test the deserialization of the ItemData itself.

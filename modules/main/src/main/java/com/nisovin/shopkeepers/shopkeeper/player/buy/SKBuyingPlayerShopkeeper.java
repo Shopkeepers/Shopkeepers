@@ -9,35 +9,37 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.api.shopkeeper.TradingRecipe;
 import com.nisovin.shopkeepers.api.shopkeeper.offers.PriceOffer;
 import com.nisovin.shopkeepers.api.shopkeeper.player.buy.BuyingPlayerShopkeeper;
-import com.nisovin.shopkeepers.api.ui.DefaultUITypes;
-import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.shopkeeper.SKDefaultShopTypes;
+import com.nisovin.shopkeepers.shopkeeper.SKTradingRecipe;
 import com.nisovin.shopkeepers.shopkeeper.ShopkeeperData;
 import com.nisovin.shopkeepers.shopkeeper.migration.Migration;
 import com.nisovin.shopkeepers.shopkeeper.migration.MigrationPhase;
 import com.nisovin.shopkeepers.shopkeeper.migration.ShopkeeperDataMigrator;
 import com.nisovin.shopkeepers.shopkeeper.offers.SKPriceOffer;
 import com.nisovin.shopkeepers.shopkeeper.player.AbstractPlayerShopkeeper;
-import com.nisovin.shopkeepers.util.annotations.ReadOnly;
-import com.nisovin.shopkeepers.util.annotations.ReadWrite;
-import com.nisovin.shopkeepers.util.data.property.BasicProperty;
-import com.nisovin.shopkeepers.util.data.property.Property;
-import com.nisovin.shopkeepers.util.data.serialization.InvalidDataException;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.java.CollectionUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.logging.Log;
+import com.nisovin.shopkeepers.ui.SKDefaultUITypes;
+import com.nisovin.shopkeepers.util.inventory.SKItemUtils;
+
+import de.blablubbabc.commons.annotations.ReadOnly;
+import de.blablubbabc.commons.annotations.ReadWrite;
+import de.blablubbabc.commons.data.property.BasicProperty;
+import de.blablubbabc.commons.data.property.Property;
+import de.blablubbabc.commons.data.serialization.InvalidDataException;
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
+import de.blablubbabc.commons.util.java.CollectionUtils;
+import de.blablubbabc.commons.util.java.Validate;
 
 public class SKBuyingPlayerShopkeeper
 		extends AbstractPlayerShopkeeper implements BuyingPlayerShopkeeper {
 
 	// Contains only one offer for any specific type of item:
-	private final List<PriceOffer> offers = new ArrayList<>();
-	private final List<? extends PriceOffer> offersView = Collections.unmodifiableList(offers);
+	private final List<SKPriceOffer> offers = new ArrayList<>();
+	private final List<? extends SKPriceOffer> offersView = Collections.unmodifiableList(offers);
 
 	/**
 	 * Creates a new and not yet initialized {@link SKBuyingPlayerShopkeeper}.
@@ -49,10 +51,10 @@ public class SKBuyingPlayerShopkeeper
 
 	@Override
 	protected void setup() {
-		this.registerViewProviderIfMissing(DefaultUITypes.EDITOR(), () -> {
+		this.registerViewProviderIfMissing(SKDefaultUITypes.EDITOR(), () -> {
 			return new BuyingPlayerShopEditorViewProvider(this);
 		});
-		this.registerViewProviderIfMissing(DefaultUITypes.TRADING(), () -> {
+		this.registerViewProviderIfMissing(SKDefaultUITypes.TRADING(), () -> {
 			return new BuyingPlayerShopTradingViewProvider(this);
 		});
 		super.setup();
@@ -81,7 +83,7 @@ public class SKBuyingPlayerShopkeeper
 
 	private static int updateOfferItems(String logPrefix, @ReadWrite ShopkeeperData shopkeeperData) {
 		try {
-			var updatedOffers = new ArrayList<PriceOffer>(shopkeeperData.get(OFFERS));
+			var updatedOffers = new ArrayList<SKPriceOffer>(shopkeeperData.get(OFFERS));
 			var updatedItems = SKPriceOffer.updateItems(updatedOffers, logPrefix);
 			if (updatedItems > 0) {
 				shopkeeperData.set(OFFERS, updatedOffers);
@@ -106,16 +108,16 @@ public class SKBuyingPlayerShopkeeper
 	}
 
 	@Override
-	public List<? extends TradingRecipe> getTradingRecipes(@Nullable Player player) {
+	public List<? extends SKTradingRecipe> getTradingRecipes(@Nullable Player player) {
 		int currencyInContainer = this.getCurrencyInContainer();
-		List<? extends PriceOffer> offers = this.getOffers();
-		List<TradingRecipe> recipes = new ArrayList<>(offers.size());
+		List<? extends SKPriceOffer> offers = this.getOffers();
+		List<SKTradingRecipe> recipes = new ArrayList<>(offers.size());
 		offers.forEach(offer -> {
 			// Both the offer's and the trading recipe's items are immutable. So there is no need to
 			// copy the item.
 			UnmodifiableItemStack tradedItem = offer.getItem();
 			boolean outOfStock = (currencyInContainer < offer.getPrice());
-			TradingRecipe recipe = this.createBuyingRecipe(
+			SKTradingRecipe recipe = this.createBuyingRecipe(
 					tradedItem,
 					offer.getPrice(),
 					outOfStock
@@ -130,7 +132,7 @@ public class SKBuyingPlayerShopkeeper
 	// OFFERS
 
 	private static final String DATA_KEY_OFFERS = "offers";
-	public static final Property<List<? extends PriceOffer>> OFFERS = new BasicProperty<List<? extends PriceOffer>>()
+	public static final Property<List<? extends SKPriceOffer>> OFFERS = new BasicProperty<List<? extends SKPriceOffer>>()
 			.dataKeyAccessor(DATA_KEY_OFFERS, SKPriceOffer.LIST_SERIALIZER)
 			.useDefaultIfMissing()
 			.defaultValue(Collections.emptyList())
@@ -166,14 +168,14 @@ public class SKBuyingPlayerShopkeeper
 	}
 
 	@Override
-	public List<? extends PriceOffer> getOffers() {
+	public List<? extends SKPriceOffer> getOffers() {
 		return offersView;
 	}
 
 	@Override
-	public @Nullable PriceOffer getOffer(@ReadOnly ItemStack tradedItem) {
+	public @Nullable SKPriceOffer getOffer(@ReadOnly ItemStack tradedItem) {
 		Validate.notNull(tradedItem, "tradedItem is null");
-		for (PriceOffer offer : this.getOffers()) {
+		for (SKPriceOffer offer : this.getOffers()) {
 			if (offer.getItem().isSimilar(tradedItem)) {
 				return offer;
 			}
@@ -182,17 +184,19 @@ public class SKBuyingPlayerShopkeeper
 	}
 
 	@Override
-	public @Nullable PriceOffer getOffer(UnmodifiableItemStack tradedItem) {
+	public @Nullable SKPriceOffer getOffer(
+			com.nisovin.shopkeepers.api.util.UnmodifiableItemStack tradedItem
+	) {
 		Validate.notNull(tradedItem, "tradedItem is null");
-		return this.getOffer(ItemUtils.asItemStack(tradedItem));
+		return this.getOffer(ItemUtils.asItemStack(SKItemUtils.asLibNonNull(tradedItem)));
 	}
 
 	@Override
 	public void removeOffer(@ReadOnly ItemStack tradedItem) {
 		Validate.notNull(tradedItem, "tradedItem is null");
-		Iterator<? extends PriceOffer> iterator = offers.iterator();
+		Iterator<? extends SKPriceOffer> iterator = offers.iterator();
 		while (iterator.hasNext()) {
-			PriceOffer offer = iterator.next();
+			SKPriceOffer offer = iterator.next();
 			if (offer.getItem().isSimilar(tradedItem)) {
 				iterator.remove();
 				this.markDirty();
@@ -202,9 +206,9 @@ public class SKBuyingPlayerShopkeeper
 	}
 
 	@Override
-	public void removeOffer(UnmodifiableItemStack tradedItem) {
+	public void removeOffer(com.nisovin.shopkeepers.api.util.UnmodifiableItemStack tradedItem) {
 		Validate.notNull(tradedItem, "tradedItem is null");
-		this.removeOffer(ItemUtils.asItemStack(tradedItem));
+		this.removeOffer(ItemUtils.asItemStack(SKItemUtils.asLibNonNull(tradedItem)));
 	}
 
 	@Override

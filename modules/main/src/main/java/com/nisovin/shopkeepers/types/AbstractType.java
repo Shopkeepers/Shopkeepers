@@ -9,9 +9,10 @@ import org.bukkit.entity.Player;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.api.types.Type;
-import com.nisovin.shopkeepers.util.bukkit.PermissionUtils;
-import com.nisovin.shopkeepers.util.java.StringUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.util.bukkit.PermissionUtils;
+import de.blablubbabc.commons.util.java.StringUtils;
+import de.blablubbabc.commons.util.java.Validate;
 
 public abstract class AbstractType implements Type {
 

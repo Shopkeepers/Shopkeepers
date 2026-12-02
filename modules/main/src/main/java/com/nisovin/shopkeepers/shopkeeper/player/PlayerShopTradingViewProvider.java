@@ -4,14 +4,15 @@ import org.bukkit.entity.Player;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.lang.Messages;
-import com.nisovin.shopkeepers.ui.lib.UIState;
-import com.nisovin.shopkeepers.ui.lib.View;
 import com.nisovin.shopkeepers.ui.trading.TradingViewProvider;
-import com.nisovin.shopkeepers.util.bukkit.PermissionUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
+
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.ui.UIState;
+import de.blablubbabc.commons.ui.View;
+import de.blablubbabc.commons.util.bukkit.PermissionUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 public abstract class PlayerShopTradingViewProvider extends TradingViewProvider {
 
@@ -38,7 +39,7 @@ public abstract class PlayerShopTradingViewProvider extends TradingViewProvider 
 		if (shopkeeper.isForHire()) {
 			if (!silent) {
 				this.debugNotOpeningUI(player, "Shopkeeper is for hire.");
-				TextUtils.sendMessage(player, Messages.cannotTradeShopForHire);
+				TextHelpers.sendMessage(player, Messages.cannotTradeShopForHire);
 			}
 			return false;
 		}
@@ -51,7 +52,7 @@ public abstract class PlayerShopTradingViewProvider extends TradingViewProvider 
 				if (!silent) {
 					this.debugNotOpeningUI(player, "Shop member is online: "
 							+ Unsafe.assertNonNull(memberPlayer.getName()));
-					TextUtils.sendMessage(player, Messages.cannotTradeWhileMemberOnline,
+					TextHelpers.sendMessage(player, Messages.cannotTradeWhileMemberOnline,
 							"member", Unsafe.assertNonNull(memberPlayer.getName())
 					);
 				}

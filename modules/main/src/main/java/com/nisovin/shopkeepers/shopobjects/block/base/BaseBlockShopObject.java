@@ -9,15 +9,16 @@ import org.bukkit.block.BlockFace;
 import org.bukkit.block.data.BlockData;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopCreationData;
-import com.nisovin.shopkeepers.debug.DebugOptions;
+import com.nisovin.shopkeepers.debug.SKDebugOptions;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.shopobjects.ShopkeeperMetadata;
 import com.nisovin.shopkeepers.shopobjects.block.AbstractBlockShopObject;
-import com.nisovin.shopkeepers.util.java.CyclicCounter;
-import com.nisovin.shopkeepers.util.java.RateLimiter;
-import com.nisovin.shopkeepers.util.logging.Log;
+
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.java.CyclicCounter;
+import de.blablubbabc.commons.util.java.RateLimiter;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 /**
  * Extension of {@link AbstractBlockShopObject} with additional common block spawning and setup
@@ -223,7 +224,7 @@ public abstract class BaseBlockShopObject extends AbstractBlockShopObject {
 		}
 
 		if (this.isSpawningScheduled()) {
-			Log.debug(DebugOptions.regularTickActivities, () -> shopkeeper.getLogPrefix()
+			Log.debug(SKDebugOptions.REGULAR_TICK_ACTIVITIES, () -> shopkeeper.getLogPrefix()
 					+ "Spawning is scheduled. Skipping block check.");
 			return;
 		}

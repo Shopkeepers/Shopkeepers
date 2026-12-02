@@ -7,16 +7,17 @@ import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopType;
 import com.nisovin.shopkeepers.api.shopobjects.ShopObjectType;
-import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
 import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.config.Settings.DerivedSettings;
-import com.nisovin.shopkeepers.util.annotations.ReadOnly;
-import com.nisovin.shopkeepers.util.annotations.ReadWrite;
-import com.nisovin.shopkeepers.util.bukkit.NamespacedKeyUtils;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
+
+import de.blablubbabc.commons.annotations.ReadOnly;
+import de.blablubbabc.commons.annotations.ReadWrite;
+import de.blablubbabc.commons.util.bukkit.NamespacedKeyUtils;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 /**
  * Helpers related to the shop creation item.

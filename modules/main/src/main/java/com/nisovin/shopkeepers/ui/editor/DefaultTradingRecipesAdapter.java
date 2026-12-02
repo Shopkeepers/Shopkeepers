@@ -8,10 +8,11 @@ import org.bukkit.entity.Player;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.shopkeeper.TradingRecipeDraft;
-import com.nisovin.shopkeepers.util.java.CollectionUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.util.java.CollectionUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * Default abstract skeleton implementation of a {@link TradingRecipesAdapter}.

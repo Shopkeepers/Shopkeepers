@@ -7,17 +7,19 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.offers.TradeOffer;
-import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
 import com.nisovin.shopkeepers.shopkeeper.TradingRecipeDraft;
+import com.nisovin.shopkeepers.shopkeeper.offers.SKTradeOffer;
 import com.nisovin.shopkeepers.shopkeeper.player.PlaceholderItems;
 import com.nisovin.shopkeepers.shopkeeper.player.PlayerShopEditorViewProvider;
 import com.nisovin.shopkeepers.ui.editor.DefaultTradingRecipesAdapter;
-import com.nisovin.shopkeepers.ui.lib.UIState;
-import com.nisovin.shopkeepers.ui.lib.View;
-import com.nisovin.shopkeepers.util.inventory.InventoryUtils;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
+
+import de.blablubbabc.commons.ui.UIState;
+import de.blablubbabc.commons.ui.View;
+import de.blablubbabc.commons.util.inventory.InventoryUtils;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 public class TradingPlayerShopEditorViewProvider extends PlayerShopEditorViewProvider {
 
@@ -33,7 +35,7 @@ public class TradingPlayerShopEditorViewProvider extends PlayerShopEditorViewPro
 		@Override
 		public List<TradingRecipeDraft> getTradingRecipes() {
 			// Add the shopkeeper's offers:
-			List<? extends TradeOffer> offers = shopkeeper.getOffers();
+			List<? extends SKTradeOffer> offers = shopkeeper.getOffers();
 			// With heuristic initial capacity:
 			List<TradingRecipeDraft> recipes = new ArrayList<>(offers.size() + 8);
 			offers.forEach(offer -> {
@@ -105,7 +107,7 @@ public class TradingPlayerShopEditorViewProvider extends PlayerShopEditorViewPro
 			item1 = PlaceholderItems.replaceNonNull(item1);
 			item2 = PlaceholderItems.replace(item2);
 
-			return TradeOffer.create(resultItem, item1, item2);
+			return new SKTradeOffer(resultItem, item1, item2);
 		}
 	}
 

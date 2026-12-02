@@ -3,8 +3,9 @@ package com.nisovin.shopkeepers.shopkeeper.migration;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.shopkeeper.ShopkeeperData;
-import com.nisovin.shopkeepers.util.data.serialization.InvalidDataException;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.data.serialization.InvalidDataException;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * Applies data migrations to a given {@link ShopkeeperData}.

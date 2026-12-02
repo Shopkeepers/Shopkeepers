@@ -5,7 +5,6 @@ import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -23,18 +22,10 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.events.UpdateItemEvent;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
-import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
-import com.nisovin.shopkeepers.config.lib.Config;
-import com.nisovin.shopkeepers.config.lib.ConfigData;
-import com.nisovin.shopkeepers.config.lib.ConfigLoadException;
-import com.nisovin.shopkeepers.config.lib.setting.Setting;
-import com.nisovin.shopkeepers.config.lib.value.ValueLoadException;
-import com.nisovin.shopkeepers.config.lib.value.types.ItemDataValue;
-import com.nisovin.shopkeepers.config.lib.value.types.ListValue;
 import com.nisovin.shopkeepers.config.migration.ConfigMigrations;
+import com.nisovin.shopkeepers.config.values.ItemDataValue;
 import com.nisovin.shopkeepers.currency.Currencies;
-import com.nisovin.shopkeepers.debug.DebugOptions;
+import com.nisovin.shopkeepers.debug.SKDebugOptions;
 import com.nisovin.shopkeepers.items.ItemUpdates;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.playershops.MaxShopsPermission;
@@ -46,18 +37,28 @@ import com.nisovin.shopkeepers.shopobjects.living.types.MagmaCubeShop;
 import com.nisovin.shopkeepers.shopobjects.living.types.SlimeShop;
 import com.nisovin.shopkeepers.shopobjects.living.types.SulfurCubeShop;
 import com.nisovin.shopkeepers.tradelog.TradeLogStorageType;
-import com.nisovin.shopkeepers.util.bukkit.ConfigUtils;
-import com.nisovin.shopkeepers.util.bukkit.EntityUtils;
-import com.nisovin.shopkeepers.util.bukkit.ServerUtils;
-import com.nisovin.shopkeepers.util.bukkit.SoundEffect;
 import com.nisovin.shopkeepers.util.inventory.ItemData;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.java.CollectionUtils;
-import com.nisovin.shopkeepers.util.java.MathUtils;
-import com.nisovin.shopkeepers.util.java.Trilean;
-import com.nisovin.shopkeepers.util.logging.Log;
 
-public class Settings extends Config {
+import de.blablubbabc.commons.config.ConfigData;
+import de.blablubbabc.commons.config.ConfigLoadException;
+import de.blablubbabc.commons.config.bukkit.BukkitConfig;
+import de.blablubbabc.commons.config.setting.Setting;
+import de.blablubbabc.commons.config.value.ValueLoadException;
+import de.blablubbabc.commons.config.value.types.ListValue;
+import de.blablubbabc.commons.debug.Debug;
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.bukkit.ConfigUtils;
+import de.blablubbabc.commons.util.bukkit.EntityUtils;
+import de.blablubbabc.commons.util.bukkit.ServerUtils;
+import de.blablubbabc.commons.util.bukkit.SoundEffect;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
+import de.blablubbabc.commons.util.java.CollectionUtils;
+import de.blablubbabc.commons.util.java.MathUtils;
+import de.blablubbabc.commons.util.java.Trilean;
+import de.blablubbabc.commons.util.java.Unsafe;
+
+public class Settings extends BukkitConfig {
 
 	/*
 	 * General Settings
@@ -66,7 +67,7 @@ public class Settings extends Config {
 	// Initial value: Lowest supported Minecraft data version: MC 1.21.5
 	public static int dataVersion = 4325;
 	public static boolean debug = false;
-	// See DebugOptions for all available options.
+	// See DebugOptions and SKDebugOptions for all available options.
 	public static List<String> debugOptions = new ArrayList<>(0);
 	public static boolean enableMetrics = true;
 
@@ -787,36 +788,15 @@ public class Settings extends Config {
 		}
 	}
 
-	// Cached values for settings which are used asynchronously.
-	public static final class AsyncSettings {
-
-		private static volatile AsyncSettings INSTANCE = new AsyncSettings();
-
-		private static void refresh() {
-			INSTANCE = new AsyncSettings();
-		}
-
-		public final boolean debug;
-		public final List<? extends String> debugOptions;
-
-		private AsyncSettings() {
-			this.debug = Settings.debug;
-			this.debugOptions = Collections.unmodifiableList(new ArrayList<>(Settings.debugOptions));
-		}
-	}
-
-	public static AsyncSettings async() {
-		return AsyncSettings.INSTANCE;
-	}
-
 	// Can also be called externally, when settings are changed externally.
 	public static void onSettingsChanged() {
 		// Update derived settings:
 		Currencies.load();
 		DerivedSettings.setup();
 
-		// Refresh async settings cache:
-		AsyncSettings.refresh();
+		// Update the debugging state:
+		Debug.setDebugging(debug);
+		Debug.setDebugOptions(debugOptions);
 
 		// The configured player shop expiration durations might have changed:
 		PlayerShopsExpiration.onSettingsChanged();
@@ -1146,8 +1126,8 @@ public class Settings extends Config {
 		String configKey = setting.getConfigKey();
 		try {
 			setting.setValue(newItemData);
-			Log.debug(DebugOptions.itemUpdates, this.getLogPrefix() + "Updated item for setting '"
-					+ configKey + "'.");
+			Log.debug(SKDebugOptions.ITEM_UPDATES, this.getLogPrefix()
+					+ "Updated item for setting '" + configKey + "'.");
 			return true;
 		} catch (ValueLoadException e) {
 			Log.warning(this.getLogPrefix() + "Could not update item for setting '" + configKey
@@ -1175,7 +1155,7 @@ public class Settings extends Config {
 			assert newItemData != null;
 
 			String configKey = setting.getConfigKey();
-			Log.debug(DebugOptions.itemUpdates, this.getLogPrefix() + "Updated item " + index
+			Log.debug(SKDebugOptions.ITEM_UPDATES, this.getLogPrefix() + "Updated item " + index
 					+ " for setting '" + configKey + "'.");
 
 			updatedItems += 1;

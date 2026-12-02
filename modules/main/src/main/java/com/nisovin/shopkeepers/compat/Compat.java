@@ -9,9 +9,9 @@ import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.util.bukkit.ServerUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.logging.Log;
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.bukkit.ServerUtils;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * Provides access to the {@link CompatProvider} implementation.

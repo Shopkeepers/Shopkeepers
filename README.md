@@ -66,7 +66,7 @@ Cloning and Building
 
 This section assumes that you have [Git](https://git-scm.com/) installed.
 
-We use Gradle to compile and build the plugin. This repository comes with Bash scripts to automatically install the required versions of Gradle and the Java SDK, build the required [Spigot](https://www.spigotmc.org/wiki/spigot/) dependencies, and then use Gradle to build Shopkeepers and produce a plugin, an API, and a 'main' jar. Unless you are a developer, you can ignore the latter two jars.
+We use Gradle to compile and build the plugin. This repository comes with Bash scripts to automatically install the required versions of Gradle and the Java SDK, build the required [Spigot](https://www.spigotmc.org/wiki/spigot/) dependencies, and then use Gradle to build Shopkeepers and produce a plugin and an API jar. Unless you are a developer, you can ignore the API jar.
 
 To build Shopkeepers, just execute the following commands from within a Bash console. If you are on Windows, you can install [Git-for-Windows](https://gitforwindows.org/) and then execute these commands from within the "Git Bash".
 
@@ -76,7 +76,7 @@ cd Shopkeepers
 ./build.sh
 ```
 
-If everything went well, the `build` folder will contain a plugin jar that you can install on your server, as well as an API and 'main' jar that can be used to by other plugin developers to develop addons. The API jar contains the more stable but limited public API, whereas the 'main' jar contains the far less stable internal plugin code, excluding any server version specific code.
+If everything went well, the `build` folder will contain a plugin jar that you can install on your server, as well as an API jar that can be used by other plugin developers to develop addons. The API jar contains the more stable but limited public API. Addons that require access to the far less stable internal plugin code can depend on the plugin jar instead (Maven artifact `Shopkeepers`). The plugin jar contains the BlaCommons library relocated to the package `com.nisovin.shopkeepers.libs.blacommons`.
 
 Pull Requests & Contributing
 ----------

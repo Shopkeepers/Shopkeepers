@@ -9,15 +9,16 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.checkerframework.checker.nullness.qual.PolyNull;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
-import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
 import com.nisovin.shopkeepers.config.Settings.DerivedSettings;
-import com.nisovin.shopkeepers.util.annotations.ReadOnly;
-import com.nisovin.shopkeepers.util.annotations.ReadWrite;
-import com.nisovin.shopkeepers.util.inventory.EnchantmentUtils;
-import com.nisovin.shopkeepers.util.inventory.EnchantmentUtils.EnchantmentWithLevel;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.inventory.PotionUtils;
+
+import de.blablubbabc.commons.annotations.ReadOnly;
+import de.blablubbabc.commons.annotations.ReadWrite;
+import de.blablubbabc.commons.util.inventory.EnchantmentUtils;
+import de.blablubbabc.commons.util.inventory.EnchantmentUtils.EnchantmentWithLevel;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.inventory.PotionUtils;
+import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 /**
  * Helper methods related to placeholder items.

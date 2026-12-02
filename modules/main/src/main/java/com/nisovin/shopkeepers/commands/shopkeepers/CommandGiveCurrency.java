@@ -9,21 +9,22 @@ import org.bukkit.inventory.PlayerInventory;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
-import com.nisovin.shopkeepers.commands.lib.Command;
-import com.nisovin.shopkeepers.commands.lib.CommandException;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.arguments.BoundedIntegerArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.PlayerArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.SenderPlayerFallback;
-import com.nisovin.shopkeepers.commands.lib.arguments.StringArgument;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
 import com.nisovin.shopkeepers.currency.Currencies;
 import com.nisovin.shopkeepers.currency.Currency;
 import com.nisovin.shopkeepers.lang.Messages;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.inventory.InventoryUtils;
-import com.nisovin.shopkeepers.util.java.StringUtils;
+
+import de.blablubbabc.commons.commands.Command;
+import de.blablubbabc.commons.commands.CommandException;
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.arguments.BoundedIntegerArgument;
+import de.blablubbabc.commons.commands.arguments.PlayerArgument;
+import de.blablubbabc.commons.commands.arguments.SenderPlayerFallback;
+import de.blablubbabc.commons.commands.arguments.StringArgument;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.inventory.InventoryUtils;
+import de.blablubbabc.commons.util.java.StringUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 class CommandGiveCurrency extends Command {
 
@@ -60,7 +61,7 @@ class CommandGiveCurrency extends Command {
 		if (currencyType != null) {
 			currency = Currencies.getById(StringUtils.normalize(currencyType));
 			if (currency == null) {
-				TextUtils.sendMessage(sender, Messages.unknownCurrency, "currency", currencyType);
+				TextHelpers.sendMessage(sender, Messages.unknownCurrency, "currency", currencyType);
 				return;
 			}
 		} else {
@@ -86,15 +87,15 @@ class CommandGiveCurrency extends Command {
 		// Success:
 		// TODO Show currency item via hover text?
 		// Inform target player:
-		TextUtils.sendMessage(targetPlayer, Messages.currencyItemsReceived,
+		TextHelpers.sendMessage(targetPlayer, Messages.currencyItemsReceived,
 				"amount", amount,
 				"currency", currency.getDisplayName(),
 				"currencyId", currency.getId()
 		);
 		if (!targetSelf) {
 			// Inform command executor:
-			TextUtils.sendMessage(sender, Messages.currencyItemsGiven,
-					"player", TextUtils.getPlayerText(targetPlayer),
+			TextHelpers.sendMessage(sender, Messages.currencyItemsGiven,
+					"player", TextHelpers.getPlayerText(targetPlayer),
 					"amount", amount,
 					"currency", currency.getDisplayName(),
 					"currencyId", currency.getId()

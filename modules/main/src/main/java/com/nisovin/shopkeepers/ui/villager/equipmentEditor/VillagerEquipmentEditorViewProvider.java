@@ -5,9 +5,10 @@ import org.bukkit.entity.Player;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.ui.SKDefaultUITypes;
-import com.nisovin.shopkeepers.ui.lib.UIState;
-import com.nisovin.shopkeepers.ui.lib.View;
 import com.nisovin.shopkeepers.ui.villager.AbstractVillagerViewProvider;
+
+import de.blablubbabc.commons.ui.UIState;
+import de.blablubbabc.commons.ui.View;
 
 public class VillagerEquipmentEditorViewProvider extends AbstractVillagerViewProvider {
 

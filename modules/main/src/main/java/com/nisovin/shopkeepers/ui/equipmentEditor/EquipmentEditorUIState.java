@@ -7,9 +7,9 @@ import java.util.function.BiConsumer;
 import org.bukkit.inventory.EquipmentSlot;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
-import com.nisovin.shopkeepers.ui.lib.UIState;
-import com.nisovin.shopkeepers.util.java.Validate;
+import de.blablubbabc.commons.ui.UIState;
+import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
+import de.blablubbabc.commons.util.java.Validate;
 
 public class EquipmentEditorUIState implements UIState {
 

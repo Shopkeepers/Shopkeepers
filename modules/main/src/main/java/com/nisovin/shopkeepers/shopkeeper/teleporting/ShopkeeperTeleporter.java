@@ -7,8 +7,10 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
 import com.nisovin.shopkeepers.lang.Messages;
-import com.nisovin.shopkeepers.util.bukkit.TeleportHelper;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
+import com.nisovin.shopkeepers.util.bukkit.SKTextUtils;
+
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.bukkit.TeleportHelper;
 
 /**
  * Helper for teleporting players to shopkeepers.
@@ -21,7 +23,7 @@ public final class ShopkeeperTeleporter {
 	public static boolean teleport(Player player, Shopkeeper shopkeeper, boolean force, @Nullable CommandSender sender) {
 		if (shopkeeper.isVirtual()) {
 			if (sender != null) {
-				TextUtils.sendMessage(sender, Messages.teleportVirtualShopkeeper);
+				TextHelpers.sendMessage(sender, Messages.teleportVirtualShopkeeper);
 			}
 			return false;
 		}
@@ -33,7 +35,7 @@ public final class ShopkeeperTeleporter {
 
 			if (shopkeeperLocation == null) {
 				if (sender != null) {
-					TextUtils.sendMessage(sender, Messages.teleportShopkeeperWorldNotLoaded);
+					TextHelpers.sendMessage(sender, Messages.teleportShopkeeperWorldNotLoaded);
 				}
 				return false;
 			}
@@ -64,7 +66,7 @@ public final class ShopkeeperTeleporter {
 		if (teleportLocation == null) {
 			if (!force) {
 				if (sender != null) {
-					TextUtils.sendMessage(sender, Messages.teleportNoSafeLocationFound);
+					TextHelpers.sendMessage(sender, Messages.teleportNoSafeLocationFound);
 				}
 				return false;
 			}
@@ -84,15 +86,15 @@ public final class ShopkeeperTeleporter {
 
 		if (!player.teleport(teleportLocation)) {
 			if (sender != null) {
-				TextUtils.sendMessage(sender, Messages.teleportFailed);
+				TextHelpers.sendMessage(sender, Messages.teleportFailed);
 			}
 			return false;
 		}
 
 		if (sender != null) {
-			TextUtils.sendMessage(sender, Messages.teleportSuccess,
-					"player", TextUtils.getPlayerText(player),
-					"shop", TextUtils.getShopText(shopkeeper)
+			TextHelpers.sendMessage(sender, Messages.teleportSuccess,
+					"player", TextHelpers.getPlayerText(player),
+					"shop", SKTextUtils.getShopText(shopkeeper)
 			);
 		}
 		return true;

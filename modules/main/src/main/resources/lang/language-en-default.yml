@@ -716,7 +716,6 @@ player-shop-information:
 
 missing-edit-villagers-perm: "&7You do not have the permission to edit villagers."
 missing-edit-wandering-traders-perm: "&7You do not have the permission to edit wandering traders."
-must-target-entity: "&7You have to target an entity."
 must-target-villager: "&7You have to target a villager."
 target-entity-is-no-villager: "&7The targeted entity is no regular villager."
 villager-no-longer-exists: "&7The villager no longer exists."
@@ -847,13 +846,6 @@ confirmation-ui-delete-villager-confirm-lore:
 - "remove this villager!"
 villager-removed: "&aThe villager has been removed."
 
-confirmation-ui-confirm: "&2Confirm"
-confirmation-ui-cancel: "&4Cancel"
-confirmation-ui-cancel-lore:
-- "This will abort the"
-- "current action."
-confirmation-ui-aborted: "&7Confirmation aborted."
-
 text-input-aborted: "&7Text input aborted."
 
 snapshot-list-header: "&9Shop &e{shop_id} &9has &e{snapshotsCount} &9snapshots: &e(Page {page} of {maxPage})"
@@ -891,18 +883,10 @@ history-entry-player-shop: "&e{owner}"
 history-entry-admin-shop: "&eAdmin Shop"
 history-entry-trade-count: "&7 (&6{count}x&7)"
 
-no-permission: "&cYou don't have the permission to do that."
 command-create-no-permission: |-
   &cYou don't have the permission to do that.
   &eIf you are trying to create a player shop, use the shop creation item instead.
 
-command-unknown: "&cUnknown command '&e{command}&c'!"
-command-argument-unexpected: "&cUnexpected argument '&e{argument}&c'."
-command-argument-requires-player: "&cArgument '&e{argumentFormat}&c' requires a player to execute the command."
-command-argument-missing: "&cMissing argument '&e{argumentFormat}&c'."
-command-argument-invalid: "&cInvalid argument '&e{argument}&c'."
-command-player-argument-missing: "&cNo player specified for '&e{argumentFormat}&c'."
-command-player-argument-invalid: "&cNo player found for '&e{argument}&c'."
 command-shop-type-argument-invalid: "&cUnknown shop type '&e{argument}&c'."
 command-shop-type-argument-no-admin-shop: "&cShop type '&e{argument}&c' is no admin shop."
 command-shop-type-argument-no-player-shop: "&cShop type '&e{argument}&c' is no player shop."
@@ -912,10 +896,6 @@ command-shopkeeper-argument-no-admin-shop: "&cShopkeeper '&e{argument}&c' is no 
 command-shopkeeper-argument-no-player-shop: "&cShopkeeper '&e{argument}&c' is no player shopkeeper."
 command-shopkeeper-argument-no-access: "&cYou do not have access to shopkeeper '&e{argument}&c'."
 command-entity-argument-no-villager: "&cEntity '&e{argument}&c' is no regular villager."
-
-ambiguous-player-name: "&cThere are multiple players for the name '&e{name}&c'!"
-ambiguous-player-name-entry: "&c  - '&e{name}&r&c' (&6{uuid}&c)"
-ambiguous-player-name-more: "&c  - ...."
 
 ambiguous-shopkeeper-name: "&cThere are multiple shopkeepers for the name '&e{name}&c'!"
 ambiguous-shopkeeper-name-entry: "&c  - &e{id})&c '&e{name}&r&c' (&6{uuid}&c)"
@@ -957,3 +937,25 @@ command-description-snapshot-remove: "Removes a specific or all snapshots of a s
 command-description-snapshot-restore: "Restores a specific shop snapshot."
 command-description-edit-villager: "Opens the editor for the target villager."
 command-description-replace-all-with-vanilla-villagers: "Replaces all shopkeepers with vanilla villagers without AI."
+
+no-permission: "&cYou don't have the permission to do that."
+must-target-entity: "&7You have to target an entity."
+
+command-unknown: "&cUnknown command '&e{command}&c'!"
+command-argument-unexpected: "&cUnexpected argument '&e{argument}&c'."
+command-argument-requires-player: "&cArgument '&e{argumentFormat}&c' requires a player to execute the command."
+command-argument-missing: "&cMissing argument '&e{argumentFormat}&c'."
+command-argument-invalid: "&cInvalid argument '&e{argument}&c'."
+command-player-argument-missing: "&cNo player specified for '&e{argumentFormat}&c'."
+command-player-argument-invalid: "&cNo player found for '&e{argument}&c'."
+
+ambiguous-player-name: "&cThere are multiple players for the name '&e{name}&c'!"
+ambiguous-player-name-entry: "&c  - '&e{name}&r&c' (&6{uuid}&c)"
+ambiguous-player-name-more: "&c  - ...."
+
+confirmation-ui-confirm: "&2Confirm"
+confirmation-ui-cancel: "&4Cancel"
+confirmation-ui-cancel-lore:
+- "This will abort the"
+- "current action."
+confirmation-ui-aborted: "&7Confirmation aborted."

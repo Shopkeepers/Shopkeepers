@@ -4,16 +4,17 @@ import org.bukkit.entity.AbstractVillager;
 import org.bukkit.entity.Entity;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.argument.CommandArgument;
-import com.nisovin.shopkeepers.commands.lib.argument.filter.ArgumentFilter;
-import com.nisovin.shopkeepers.commands.lib.arguments.TargetEntityArgument.TargetEntityFilter;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
 import com.nisovin.shopkeepers.dependencies.citizens.CitizensUtils;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopobjects.ShopkeeperMetadata;
-import com.nisovin.shopkeepers.text.Text;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.argument.CommandArgument;
+import de.blablubbabc.commons.commands.argument.filter.ArgumentFilter;
+import de.blablubbabc.commons.commands.arguments.TargetEntityArgument.TargetEntityFilter;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.text.Text;
+import de.blablubbabc.commons.util.java.Validate;
 
 public final class EntityFilter {
 

@@ -9,23 +9,24 @@ import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.events.PlayerDeleteShopkeeperEvent;
 import com.nisovin.shopkeepers.api.shopkeeper.player.PlayerShopkeeper;
 import com.nisovin.shopkeepers.api.shopkeeper.player.members.DefaultPlayerShopAccessLevels;
-import com.nisovin.shopkeepers.api.ui.DefaultUITypes;
 import com.nisovin.shopkeepers.commands.Confirmations;
 import com.nisovin.shopkeepers.commands.arguments.ShopkeeperArgument;
 import com.nisovin.shopkeepers.commands.arguments.ShopkeeperFilter;
 import com.nisovin.shopkeepers.commands.arguments.TargetShopkeeperFallback;
-import com.nisovin.shopkeepers.commands.lib.Command;
-import com.nisovin.shopkeepers.commands.lib.CommandException;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.NoPermissionException;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
 import com.nisovin.shopkeepers.commands.util.ShopkeeperArgumentUtils.TargetShopkeeperFilter;
 import com.nisovin.shopkeepers.events.ShopkeeperEventHelper;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
-import com.nisovin.shopkeepers.util.bukkit.PermissionUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.java.ObjectUtils;
+import com.nisovin.shopkeepers.ui.SKDefaultUITypes;
+
+import de.blablubbabc.commons.commands.Command;
+import de.blablubbabc.commons.commands.CommandException;
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.NoPermissionException;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.bukkit.PermissionUtils;
+import de.blablubbabc.commons.util.java.ObjectUtils;
 
 class CommandRemove extends Command {
 
@@ -49,7 +50,7 @@ class CommandRemove extends Command {
 		// shops owned by other players.
 		this.addArgument(new TargetShopkeeperFallback(
 				new ShopkeeperArgument(ARGUMENT_SHOPKEEPER,
-						ShopkeeperFilter.withAccess(DefaultUITypes.EDITOR())),
+						ShopkeeperFilter.withAccess(SKDefaultUITypes.EDITOR())),
 				TargetShopkeeperFilter.ANY
 		));
 	}
@@ -76,7 +77,7 @@ class CommandRemove extends Command {
 		confirmations.awaitConfirmation(sender, () -> {
 			if (!shopkeeper.isValid()) {
 				// The shopkeeper has been removed in the meantime.
-				TextUtils.sendMessage(sender, Messages.shopAlreadyRemoved);
+				TextHelpers.sendMessage(sender, Messages.shopAlreadyRemoved);
 				return;
 			}
 
@@ -86,7 +87,7 @@ class CommandRemove extends Command {
 					return;
 				}
 			} catch (NoPermissionException e) {
-				TextUtils.sendMessage(sender, e.getMessageText());
+				TextHelpers.sendMessage(sender, e.getMessageText());
 				return;
 			}
 
@@ -97,7 +98,7 @@ class CommandRemove extends Command {
 						senderPlayer
 				);
 				if (deleteEvent.isCancelled()) {
-					TextUtils.sendMessage(sender, Messages.shopRemovalCancelled);
+					TextHelpers.sendMessage(sender, Messages.shopRemovalCancelled);
 					return;
 				}
 			}
@@ -106,11 +107,11 @@ class CommandRemove extends Command {
 			shopkeeper.delete(senderPlayer);
 			shopkeeper.save();
 
-			TextUtils.sendMessage(sender, Messages.shopRemoved);
+			TextHelpers.sendMessage(sender, Messages.shopRemoved);
 		});
 
-		TextUtils.sendMessage(sender, Messages.confirmRemoveShop);
-		TextUtils.sendMessage(sender, Messages.confirmationRequired);
+		TextHelpers.sendMessage(sender, Messages.confirmRemoveShop);
+		TextHelpers.sendMessage(sender, Messages.confirmationRequired);
 	}
 
 	// Returns false if the player cannot delete this shopkeeper and was already notified, e.g.
@@ -132,7 +133,7 @@ class CommandRemove extends Command {
 		if (shopkeeper instanceof PlayerShopkeeper playerShop
 				&& playerShop.isHireable()
 				&& !PermissionUtils.hasPermission(sender, ShopkeepersPlugin.BYPASS_PERMISSION)) {
-			TextUtils.sendMessage(sender, Messages.cannotDeleteHiredShop);
+			TextHelpers.sendMessage(sender, Messages.cannotDeleteHiredShop);
 			return false;
 		}
 

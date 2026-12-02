@@ -7,8 +7,9 @@ import com.nisovin.shopkeepers.api.shopkeeper.player.members.DefaultPlayerShopAc
 import com.nisovin.shopkeepers.shopkeeper.player.AbstractPlayerShopkeeper;
 import com.nisovin.shopkeepers.ui.AbstractShopkeeperViewProvider;
 import com.nisovin.shopkeepers.ui.SKDefaultUITypes;
-import com.nisovin.shopkeepers.ui.lib.UIState;
-import com.nisovin.shopkeepers.ui.lib.View;
+
+import de.blablubbabc.commons.ui.UIState;
+import de.blablubbabc.commons.ui.View;
 
 public class PlayerShopMembersEditorViewProvider extends AbstractShopkeeperViewProvider {
 

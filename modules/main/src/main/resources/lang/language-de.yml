@@ -722,7 +722,6 @@ player-shop-information:
 
 missing-edit-villagers-perm: "&7Dir fehlt die nötige Berechtigung, um Dorfbewohner zu editieren."
 missing-edit-wandering-traders-perm: "&7Dir fehlt die nötige Berechtigung, um wandernde Händler zu editieren."
-must-target-entity: "&7Du musst ein Objekt anvisieren."
 must-target-villager: "&7Du musst einen Dorfbewohner anvisieren."
 target-entity-is-no-villager: "&7Das anvisierte Objekt ist kein normaler Dorfbewohner."
 villager-no-longer-exists: "&7Der Dorfbewohner existiert nicht mehr."
@@ -855,13 +854,6 @@ confirmation-ui-delete-villager-confirm-lore:
 - "unwiderruflich gelöscht!"
 villager-removed: "&aDer Dorfbewohner wurde entfernt."
 
-confirmation-ui-confirm: "&2Bestätigen "
-confirmation-ui-cancel: "&4Abbrechen"
-confirmation-ui-cancel-lore:
-- "Dadurch wird die aktuelle"
-- "Aktion abgebrochen."
-confirmation-ui-aborted: "&7Bestätigung abgebrochen."
-
 text-input-aborted: "&7Texteingabe abgebrochen."
 
 snapshot-list-header: "&9Shop &e{shop_id} &9hat &e{snapshotsCount} &9Snapshots: &e(Seite {page} von {maxPage})"
@@ -899,18 +891,10 @@ history-entry-player-shop: "&e{owner}"
 history-entry-admin-shop: "&eAdmin-Shop"
 history-entry-trade-count: "&7 (&6{count}x&7)"
 
-no-permission: "&cDafür hast du nicht die nötige Berechtigung."
 command-create-no-permission: |-
   &cDafür hast du nicht die nötige Berechtigung.
   &eFalls du versuchst einen Spieler-Shop zu erstellen, benutze stattdessen den Shop-Erstellungsgegenstand.
 
-command-unknown: "&cUnbekannter Befehl '&e{command}&c'!"
-command-argument-unexpected: "&cUnerwartetes Argument '&e{argument}&c'."
-command-argument-requires-player: "&cArgument '&e{argumentFormat}&c' benötigt einen Spieler zur Ausführung des Befehls."
-command-argument-missing: "&cFehlendes Argument '&e{argumentFormat}&c'."
-command-argument-invalid: "&cUngültiges Argument '&e{argument}&c'."
-command-player-argument-missing: "&cEs wurde kein Spieler angegeben für '&e{argumentFormat}&c'."
-command-player-argument-invalid: "&cEs wurde kein Spieler gefunden für '&e{argument}&c'."
 command-shop-type-argument-invalid: "&cUnbekannter Shop-Typ '&e{argument}&c'."
 command-shop-type-argument-no-admin-shop: "&cShop-Typ '&e{argument}&c' ist kein Admin-Shop."
 command-shop-type-argument-no-player-shop: "&cShop-Typ '&e{argument}&c' ist kein Spieler-Shop."
@@ -920,10 +904,6 @@ command-shopkeeper-argument-no-admin-shop: "&cShop '&e{argument}&c' ist kein Adm
 command-shopkeeper-argument-no-player-shop: "&cShop '&e{argument}&c' ist kein Spieler-Shop."
 command-shopkeeper-argument-no-access: "&cDu hast keinen Zugriff auf Shop '&e{argument}&c'."
 command-entity-argument-no-villager: "&cObjekt '&e{argument}&c' ist kein normaler Dorfbewohner."
-
-ambiguous-player-name: "&cEs gibt mehrere Spieler für den Namen '&e{name}&c'!"
-ambiguous-player-name-entry: "&c  - '&e{name}&r&c' (&6{uuid}&c)"
-ambiguous-player-name-more: "&c  - ...."
 
 ambiguous-shopkeeper-name: "&cEs gibt mehrere Shops für den Namen '&e{name}&c'!"
 ambiguous-shopkeeper-name-entry: "&c  - &e{id})&c '&e{name}&r&c' (&6{uuid}&c)"
@@ -965,3 +945,25 @@ command-description-snapshot-remove: "Löscht einen bestimmten oder alle Snapsho
 command-description-snapshot-restore: "Stellt einen Shop-Snapshot wieder her."
 command-description-edit-villager: "Öffnet den Editor für den ausgewählten Dorfbewohner."
 command-description-replace-all-with-vanilla-villagers: "Ersetzt all Shops mit normalen Dorfbewohnern ohne KI."
+
+no-permission: "&cDafür hast du nicht die nötige Berechtigung."
+must-target-entity: "&7Du musst ein Objekt anvisieren."
+
+command-unknown: "&cUnbekannter Befehl '&e{command}&c'!"
+command-argument-unexpected: "&cUnerwartetes Argument '&e{argument}&c'."
+command-argument-requires-player: "&cArgument '&e{argumentFormat}&c' benötigt einen Spieler zur Ausführung des Befehls."
+command-argument-missing: "&cFehlendes Argument '&e{argumentFormat}&c'."
+command-argument-invalid: "&cUngültiges Argument '&e{argument}&c'."
+command-player-argument-missing: "&cEs wurde kein Spieler angegeben für '&e{argumentFormat}&c'."
+command-player-argument-invalid: "&cEs wurde kein Spieler gefunden für '&e{argument}&c'."
+
+ambiguous-player-name: "&cEs gibt mehrere Spieler für den Namen '&e{name}&c'!"
+ambiguous-player-name-entry: "&c  - '&e{name}&r&c' (&6{uuid}&c)"
+ambiguous-player-name-more: "&c  - ...."
+
+confirmation-ui-confirm: "&2Bestätigen "
+confirmation-ui-cancel: "&4Abbrechen"
+confirmation-ui-cancel-lore:
+- "Dadurch wird die aktuelle"
+- "Aktion abgebrochen."
+confirmation-ui-aborted: "&7Bestätigung abgebrochen."

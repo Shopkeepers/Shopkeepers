@@ -1,9 +1,10 @@
 package com.nisovin.shopkeepers.shopkeeper;
 
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
-import com.nisovin.shopkeepers.util.data.property.value.AbstractPropertyValuesHolder;
-import com.nisovin.shopkeepers.util.data.property.value.PropertyValuesHolder;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.data.property.value.AbstractPropertyValuesHolder;
+import de.blablubbabc.commons.data.property.value.PropertyValuesHolder;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * A {@link PropertyValuesHolder} that is associated with a specific {@link Shopkeeper}.

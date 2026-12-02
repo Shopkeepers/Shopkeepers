@@ -4,12 +4,15 @@ import org.bukkit.inventory.ItemStack;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.TradingRecipe;
-import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
-import com.nisovin.shopkeepers.util.annotations.ReadOnly;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
+import com.nisovin.shopkeepers.util.inventory.SKItemUtils;
+import com.nisovin.shopkeepers.util.inventory.SKUnmodifiableItemStack;
+
+import de.blablubbabc.commons.annotations.ReadOnly;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 // Shares its implementation with TradingRecipeDraft.
 public class SKTradingRecipe extends TradingRecipeDraft implements TradingRecipe {
@@ -117,12 +120,12 @@ public class SKTradingRecipe extends TradingRecipeDraft implements TradingRecipe
 	}
 
 	@Override
-	public @NonNull UnmodifiableItemStack getResultItem() {
+	public @NonNull SKUnmodifiableItemStack getResultItem() {
 		return Unsafe.assertNonNull(resultItem);
 	}
 
 	@Override
-	public @NonNull UnmodifiableItemStack getItem1() {
+	public @NonNull SKUnmodifiableItemStack getItem1() {
 		return Unsafe.assertNonNull(item1);
 	}
 
@@ -139,6 +142,19 @@ public class SKTradingRecipe extends TradingRecipeDraft implements TradingRecipe
 	@Override
 	public final boolean isOutOfStock() {
 		return outOfStock;
+	}
+
+	@Override
+	public final boolean areItemsEqual(
+			com.nisovin.shopkeepers.api.util.@Nullable UnmodifiableItemStack resultItem,
+			com.nisovin.shopkeepers.api.util.@Nullable UnmodifiableItemStack item1,
+			com.nisovin.shopkeepers.api.util.@Nullable UnmodifiableItemStack item2
+	) {
+		return this.areItemsEqual(
+				SKItemUtils.asLib(resultItem),
+				SKItemUtils.asLib(item1),
+				SKItemUtils.asLib(item2)
+		);
 	}
 
 	@Override

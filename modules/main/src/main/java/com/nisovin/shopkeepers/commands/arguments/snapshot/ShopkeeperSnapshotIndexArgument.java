@@ -4,12 +4,13 @@ import java.util.Arrays;
 import java.util.List;
 
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.argument.ArgumentParseException;
-import com.nisovin.shopkeepers.commands.lib.argument.ArgumentsReader;
-import com.nisovin.shopkeepers.commands.lib.argument.CommandArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.TypedFirstOfArgument;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
+
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.argument.ArgumentParseException;
+import de.blablubbabc.commons.commands.argument.ArgumentsReader;
+import de.blablubbabc.commons.commands.argument.CommandArgument;
+import de.blablubbabc.commons.commands.arguments.TypedFirstOfArgument;
+import de.blablubbabc.commons.commands.context.CommandContextView;
 
 public class ShopkeeperSnapshotIndexArgument extends CommandArgument<Integer> {
 

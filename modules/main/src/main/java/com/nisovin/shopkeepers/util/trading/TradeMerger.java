@@ -11,9 +11,10 @@ import org.checkerframework.checker.initialization.qual.UnknownInitialization;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.api.events.ShopkeeperTradeEvent;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
-import com.nisovin.shopkeepers.util.bukkit.Ticks;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.util.bukkit.Ticks;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * Merges sequentially triggered shopkeeper trades that involve the same player, shopkeeper, and

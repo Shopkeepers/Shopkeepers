@@ -25,18 +25,19 @@ import org.bukkit.scheduler.BukkitTask;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
-import com.nisovin.shopkeepers.api.util.ChunkCoords;
 import com.nisovin.shopkeepers.compat.Compat;
 import com.nisovin.shopkeepers.config.Settings;
-import com.nisovin.shopkeepers.util.bukkit.EntityUtils;
-import com.nisovin.shopkeepers.util.bukkit.MutableChunkCoords;
-import com.nisovin.shopkeepers.util.bukkit.WorldUtils;
-import com.nisovin.shopkeepers.util.java.CyclicCounter;
-import com.nisovin.shopkeepers.util.java.RateLimiter;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.timer.Timer;
-import com.nisovin.shopkeepers.util.timer.Timings;
+
+import de.blablubbabc.commons.util.bukkit.ChunkCoords;
+import de.blablubbabc.commons.util.bukkit.EntityUtils;
+import de.blablubbabc.commons.util.bukkit.MutableChunkCoords;
+import de.blablubbabc.commons.util.bukkit.WorldUtils;
+import de.blablubbabc.commons.util.java.CyclicCounter;
+import de.blablubbabc.commons.util.java.RateLimiter;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
+import de.blablubbabc.commons.util.timer.Timer;
+import de.blablubbabc.commons.util.timer.Timings;
 
 /**
  * Handles the gravity and AI behavior, e.g. looking at nearby players, of

@@ -7,8 +7,9 @@ import org.bukkit.plugin.Plugin;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.shopkeeper.spawning.ShopkeeperSpawnState.State;
 import com.nisovin.shopkeepers.shopobjects.AbstractShopObject;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.taskqueue.TaskQueue;
+
+import de.blablubbabc.commons.util.java.Validate;
+import de.blablubbabc.commons.util.taskqueue.TaskQueue;
 
 /**
  * A queue for load balancing the spawning of shopkeepers.

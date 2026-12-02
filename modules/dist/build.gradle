@@ -28,9 +28,10 @@ configurations {
 }
 
 dependencies {
-	api project(':shopkeepers-main') // Includes the Shopkeepers API
+	shaded project(':shopkeepers-main') // Includes the Shopkeepers API and the BlaCommons library
 	// Paper-specific features, compiled against the lowest supported Paper API version:
 	shaded project(':shopkeepers-paper')
+	shaded libs.bstats.bukkit
 	// Separate 'shaded' configuration: Omits these dependencies from the transitively inherited
 	// apiElements and runtimeElements (as well as from the generated POM).
 	// We cannot use compileOnly for this, because the java-library plugin would then cause this
@@ -60,7 +61,11 @@ shadowJar {
 		nmsModules.each { module ->
 			include(project(path: module, configuration: 'remapped'))
 		}
+		include(dependency('de.blablubbabc:.*'))
+		include(dependency('org.bstats:.*'))
 	}
+	relocate 'de.blablubbabc.commons', "${project.group}.libs.blacommons"
+	relocate 'org.bstats.bukkit', "${project.group}.libs.bstats"
 	manifest {
 		attributes["paperweight-mappings-namespace"] = "mojang"
 	}

@@ -3,9 +3,10 @@ package com.nisovin.shopkeepers.commands.arguments;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
-import com.nisovin.shopkeepers.commands.lib.argument.ambiguity.AmbiguousInputHandler;
 import com.nisovin.shopkeepers.lang.Messages;
-import com.nisovin.shopkeepers.text.Text;
+
+import de.blablubbabc.commons.commands.argument.ambiguity.AmbiguousInputHandler;
+import de.blablubbabc.commons.text.Text;
 
 public class AmbiguousShopkeeperNameHandler extends AmbiguousInputHandler<Shopkeeper> {
 

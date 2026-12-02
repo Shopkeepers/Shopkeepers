@@ -6,15 +6,16 @@ import org.checkerframework.checker.initialization.qual.UnknownInitialization;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.api.user.User;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.argument.ArgumentParseException;
-import com.nisovin.shopkeepers.commands.lib.argument.filter.ArgumentFilter;
-import com.nisovin.shopkeepers.commands.lib.arguments.ObjectByIdArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.ObjectIdArgument;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
 import com.nisovin.shopkeepers.commands.util.UserArgumentUtils;
-import com.nisovin.shopkeepers.lang.Messages;
-import com.nisovin.shopkeepers.text.Text;
+
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.CommandMessages;
+import de.blablubbabc.commons.commands.argument.ArgumentParseException;
+import de.blablubbabc.commons.commands.argument.filter.ArgumentFilter;
+import de.blablubbabc.commons.commands.arguments.ObjectByIdArgument;
+import de.blablubbabc.commons.commands.arguments.ObjectIdArgument;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.text.Text;
 
 /**
  * Determines a (potentially offline) user by the given UUID input.
@@ -66,7 +67,7 @@ public class UserByUUIDArgument extends ObjectByIdArgument<UUID, User> {
 
 	@Override
 	protected Text getInvalidArgumentErrorMsgText() {
-		return Messages.commandPlayerArgumentInvalid;
+		return CommandMessages.commandPlayerArgumentInvalid;
 	}
 
 	@Override

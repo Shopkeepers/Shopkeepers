@@ -16,26 +16,27 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.events.ShopkeeperTradeCompletedEvent;
 import com.nisovin.shopkeepers.api.events.ShopkeeperTradeEvent;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
 import com.nisovin.shopkeepers.api.shopkeeper.TradingRecipe;
 import com.nisovin.shopkeepers.api.shopkeeper.player.PlayerShopkeeper;
-import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
 import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.currency.Currencies;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
-import com.nisovin.shopkeepers.text.ClickEventText.Action;
-import com.nisovin.shopkeepers.text.Text;
-import com.nisovin.shopkeepers.util.bukkit.PermissionUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.java.Lazy;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.text.MessageArguments;
 import com.nisovin.shopkeepers.util.trading.MergedTrades;
 import com.nisovin.shopkeepers.util.trading.TradeMerger;
 import com.nisovin.shopkeepers.util.trading.TradeMerger.MergeMode;
+
+import de.blablubbabc.commons.text.ClickEventText.Action;
+import de.blablubbabc.commons.text.Text;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.bukkit.PermissionUtils;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
+import de.blablubbabc.commons.util.java.Lazy;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
+import de.blablubbabc.commons.util.text.MessageArguments;
 
 /**
  * Informs certain players and/or shop owners/members about trades that take place.
@@ -141,7 +142,7 @@ public class TradeNotifications implements Listener {
 		);
 		msgArgs.put(
 				"resultItem",
-				(Supplier<Object>) () -> TextUtils.getItemText(tradeContext.getResultItem())
+				(Supplier<Object>) () -> TextHelpers.getItemText(tradeContext.getResultItem())
 		);
 		msgArgs.put(
 				"resultItemAmount",
@@ -150,7 +151,7 @@ public class TradeNotifications implements Listener {
 		msgArgs.put(
 				"item1",
 				(Supplier<Object>) () -> {
-					return TextUtils.getItemText(tradeContext.getOfferedItem1());
+					return TextHelpers.getItemText(tradeContext.getOfferedItem1());
 				}
 		);
 		msgArgs.put(
@@ -159,7 +160,7 @@ public class TradeNotifications implements Listener {
 		);
 		msgArgs.put(
 				"item2",
-				(Supplier<Object>) () -> TextUtils.getItemText(tradeContext.getOfferedItem2())
+				(Supplier<Object>) () -> TextHelpers.getItemText(tradeContext.getOfferedItem2())
 		);
 		msgArgs.put(
 				"item2Amount",
@@ -252,7 +253,7 @@ public class TradeNotifications implements Listener {
 
 			// Note: We also send trade notifications for own trades (i.e. when the trading player
 			// matches the recipient of the notification).
-			TextUtils.sendMessage(player, tradeNotification.get());
+			TextHelpers.sendMessage(player, tradeNotification.get());
 			Settings.tradeNotificationSound.play(player);
 			this.sendDisableTradeNotificationsHint(player);
 		}
@@ -359,7 +360,7 @@ public class TradeNotifications implements Listener {
 	private void sendShopMemberTradeNotification(Player shopMember, Text message) {
 		// Note: We also send trade notifications for own trades (i.e. when the trading player
 		// matches the recipient of the notification).
-		TextUtils.sendMessage(shopMember, message);
+		TextHelpers.sendMessage(shopMember, message);
 		Settings.shopMemberTradeNotificationSound.play(shopMember);
 		this.sendDisableTradeNotificationsHint(shopMember);
 	}
@@ -421,7 +422,7 @@ public class TradeNotifications implements Listener {
 		Text command = Messages.disableTradeNotificationsHintCommand.copy(); // TODO Avoid copy
 		Text commandText = Text.clickEvent(Action.SUGGEST_COMMAND, command.toPlainText())
 				.next(command).getRoot();
-		TextUtils.sendMessage(player, Messages.disableTradeNotificationsHint,
+		TextHelpers.sendMessage(player, Messages.disableTradeNotificationsHint,
 				"command", commandText
 		);
 	}

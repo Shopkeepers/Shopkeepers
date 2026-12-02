@@ -12,19 +12,21 @@ import java.util.Set;
 
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
-import com.nisovin.shopkeepers.api.util.ChunkCoords;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
-import com.nisovin.shopkeepers.util.java.Validate;
+import com.nisovin.shopkeepers.util.bukkit.SKChunkCoords;
+
+import de.blablubbabc.commons.util.bukkit.ChunkCoords;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 final class WorldShopkeepers {
 
 	private final String worldName;
-	private final Map<ChunkCoords, ChunkShopkeepers> shopkeepersByChunk = new HashMap<>();
+	private final Map<SKChunkCoords, ChunkShopkeepers> shopkeepersByChunk = new HashMap<>();
 	// Unmodifiable entries:
-	private final Map<ChunkCoords, List<? extends AbstractShopkeeper>> shopkeeperViewsByChunk = new LinkedHashMap<>();
+	private final Map<SKChunkCoords, List<? extends AbstractShopkeeper>> shopkeeperViewsByChunk = new LinkedHashMap<>();
 	// Unmodifiable map with unmodifiable entries:
-	private final Map<ChunkCoords, List<? extends AbstractShopkeeper>> shopkeepersByChunkView = Collections.unmodifiableMap(shopkeeperViewsByChunk);
+	private final Map<SKChunkCoords, List<? extends AbstractShopkeeper>> shopkeepersByChunkView = Collections.unmodifiableMap(shopkeeperViewsByChunk);
 	private int shopkeeperCount = 0;
 
 	// Note: Already unmodifiable.
@@ -65,7 +67,7 @@ final class WorldShopkeepers {
 	ChunkShopkeepers addShopkeeper(AbstractShopkeeper shopkeeper) {
 		assert shopkeeper != null;
 		assert shopkeeper.getLastChunkCoords() == null;
-		ChunkCoords chunkCoords = Unsafe.assertNonNull(shopkeeper.getChunkCoords());
+		SKChunkCoords chunkCoords = Unsafe.assertNonNull(shopkeeper.getChunkCoords());
 		assert chunkCoords.getWorldName().equals(this.getWorldName());
 		ChunkShopkeepers chunkShopkeepers = shopkeepersByChunk.computeIfAbsent(
 				chunkCoords,
@@ -107,7 +109,7 @@ final class WorldShopkeepers {
 		return shopkeepersView;
 	}
 
-	public Map<? extends ChunkCoords, ? extends List<? extends AbstractShopkeeper>> getShopkeepersByChunk() {
+	public Map<? extends SKChunkCoords, ? extends List<? extends AbstractShopkeeper>> getShopkeepersByChunk() {
 		return shopkeepersByChunkView;
 	}
 }

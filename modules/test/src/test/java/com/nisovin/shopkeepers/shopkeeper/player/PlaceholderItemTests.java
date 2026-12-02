@@ -10,11 +10,12 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 import org.junit.Assert;
 import org.junit.Test;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.testutil.AbstractBukkitTest;
-import com.nisovin.shopkeepers.util.bukkit.RegistryUtils;
-import com.nisovin.shopkeepers.util.inventory.EnchantmentUtils;
-import com.nisovin.shopkeepers.util.inventory.PotionUtils;
+
+import de.blablubbabc.commons.util.bukkit.RegistryUtils;
+import de.blablubbabc.commons.util.inventory.EnchantmentUtils;
+import de.blablubbabc.commons.util.inventory.PotionUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 public class PlaceholderItemTests extends AbstractBukkitTest {
 

@@ -6,7 +6,8 @@ import org.bukkit.Material;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.compat.MC_26_3;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.util.java.Validate;
 
 public enum SignType {
 

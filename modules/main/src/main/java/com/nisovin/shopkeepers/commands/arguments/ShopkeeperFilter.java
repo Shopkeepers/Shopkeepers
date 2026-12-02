@@ -8,17 +8,18 @@ import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
 import com.nisovin.shopkeepers.api.shopkeeper.admin.AdminShopkeeper;
 import com.nisovin.shopkeepers.api.shopkeeper.player.PlayerShopkeeper;
 import com.nisovin.shopkeepers.api.shopkeeper.player.members.PlayerShopAccessLevel;
-import com.nisovin.shopkeepers.api.ui.UIType;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.argument.CommandArgument;
-import com.nisovin.shopkeepers.commands.lib.argument.filter.ArgumentFilter;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.shopkeeper.player.AbstractPlayerShopkeeper;
-import com.nisovin.shopkeepers.text.Text;
-import com.nisovin.shopkeepers.util.bukkit.PermissionUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.argument.CommandArgument;
+import de.blablubbabc.commons.commands.argument.filter.ArgumentFilter;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.text.Text;
+import de.blablubbabc.commons.ui.UIType;
+import de.blablubbabc.commons.util.bukkit.PermissionUtils;
+import de.blablubbabc.commons.util.java.Validate;
 
 public final class ShopkeeperFilter {
 

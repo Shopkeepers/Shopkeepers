@@ -12,7 +12,6 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.ItemStack;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopCreationData;
 import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.lang.Messages;
@@ -24,17 +23,19 @@ import com.nisovin.shopkeepers.shopobjects.entity.base.EntityAI;
 import com.nisovin.shopkeepers.shopobjects.living.SKLivingShopObject;
 import com.nisovin.shopkeepers.ui.editor.Button;
 import com.nisovin.shopkeepers.ui.editor.ShopkeeperActionButton;
-import com.nisovin.shopkeepers.util.bukkit.BlockFaceUtils;
-import com.nisovin.shopkeepers.util.bukkit.EntityUtils;
-import com.nisovin.shopkeepers.util.data.property.BasicProperty;
-import com.nisovin.shopkeepers.util.data.property.Property;
-import com.nisovin.shopkeepers.util.data.property.value.PropertyValue;
-import com.nisovin.shopkeepers.util.data.serialization.InvalidDataException;
-import com.nisovin.shopkeepers.util.data.serialization.java.EnumSerializers;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.java.EnumUtils;
-import com.nisovin.shopkeepers.util.java.MathUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.data.property.BasicProperty;
+import de.blablubbabc.commons.data.property.Property;
+import de.blablubbabc.commons.data.property.value.PropertyValue;
+import de.blablubbabc.commons.data.serialization.InvalidDataException;
+import de.blablubbabc.commons.data.serialization.java.EnumSerializers;
+import de.blablubbabc.commons.util.bukkit.BlockFaceUtils;
+import de.blablubbabc.commons.util.bukkit.EntityUtils;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.java.EnumUtils;
+import de.blablubbabc.commons.util.java.MathUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 public class ShulkerShop extends SKLivingShopObject<Shulker> {
 

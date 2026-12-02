@@ -6,16 +6,17 @@ import org.bukkit.entity.Player;
 
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
 import com.nisovin.shopkeepers.commands.arguments.EntityFilter;
-import com.nisovin.shopkeepers.commands.lib.CommandException;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.arguments.EntityArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.TargetEntityFallback;
-import com.nisovin.shopkeepers.commands.lib.commands.PlayerCommand;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
 import com.nisovin.shopkeepers.lang.Messages;
-import com.nisovin.shopkeepers.ui.lib.UISessionManager;
 import com.nisovin.shopkeepers.ui.villager.editor.VillagerEditorViewProvider;
-import com.nisovin.shopkeepers.util.bukkit.PermissionUtils;
+
+import de.blablubbabc.commons.commands.CommandException;
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.PlayerCommand;
+import de.blablubbabc.commons.commands.arguments.EntityArgument;
+import de.blablubbabc.commons.commands.arguments.TargetEntityFallback;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.ui.UISessionManager;
+import de.blablubbabc.commons.util.bukkit.PermissionUtils;
 
 /**
  * Opens the villager editor for the targeted (regular) villager or wandering trader.

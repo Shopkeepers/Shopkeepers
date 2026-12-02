@@ -1,15 +1,13 @@
 package com.nisovin.shopkeepers.ui.editor;
 
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
+import com.nisovin.shopkeepers.ui.SKAbstractUIType;
 import com.nisovin.shopkeepers.ui.ShopkeeperViewContext;
-import com.nisovin.shopkeepers.ui.ShopkeeperViewProvider;
-import com.nisovin.shopkeepers.ui.lib.AbstractUIType;
 
-public abstract class ShopkeeperEditorViewProvider extends AbstractEditorViewProvider
-		implements ShopkeeperViewProvider {
+public abstract class ShopkeeperEditorViewProvider extends AbstractEditorViewProvider {
 
 	protected ShopkeeperEditorViewProvider(
-			AbstractUIType uiType,
+			SKAbstractUIType uiType,
 			AbstractShopkeeper shopkeeper,
 			TradingRecipesAdapter tradingRecipesAdapter
 	) {
@@ -21,7 +19,6 @@ public abstract class ShopkeeperEditorViewProvider extends AbstractEditorViewPro
 		return (ShopkeeperViewContext) super.getContext();
 	}
 
-	@Override
 	public AbstractShopkeeper getShopkeeper() {
 		return this.getContext().getObject();
 	}

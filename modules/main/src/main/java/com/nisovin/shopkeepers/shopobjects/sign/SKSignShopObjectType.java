@@ -15,8 +15,9 @@ import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.shopobjects.block.base.BaseBlockShopObjectType;
 import com.nisovin.shopkeepers.shopobjects.block.base.BaseBlockShops;
-import com.nisovin.shopkeepers.util.bukkit.BlockFaceUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
+
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.bukkit.BlockFaceUtils;
 
 public final class SKSignShopObjectType extends BaseBlockShopObjectType<SKSignShopObject>
 		implements SignShopObjectType<SKSignShopObject> {
@@ -58,7 +59,7 @@ public final class SKSignShopObjectType extends BaseBlockShopObjectType<SKSignSh
 		Block spawnBlock = spawnLocation.getBlock();
 		if (!spawnBlock.isEmpty()) {
 			if (player != null) {
-				TextUtils.sendMessage(player, Messages.spawnBlockNotEmpty);
+				TextHelpers.sendMessage(player, Messages.spawnBlockNotEmpty);
 			}
 			return false;
 		}
@@ -68,7 +69,7 @@ public final class SKSignShopObjectType extends BaseBlockShopObjectType<SKSignSh
 				|| (attachedBlockFace == BlockFace.UP && !Settings.enableSignPostShops)
 				|| (attachedBlockFace != null && !BlockFaceUtils.isBlockSide(attachedBlockFace))) {
 			if (player != null) {
-				TextUtils.sendMessage(player, Messages.invalidSpawnBlockFace);
+				TextHelpers.sendMessage(player, Messages.invalidSpawnBlockFace);
 			}
 			return false;
 		}

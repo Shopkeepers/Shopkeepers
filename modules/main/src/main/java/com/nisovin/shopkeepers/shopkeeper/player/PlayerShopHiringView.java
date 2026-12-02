@@ -11,20 +11,20 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.events.PlayerShopkeeperHireEvent;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
-import com.nisovin.shopkeepers.api.shopkeeper.player.PlayerShopkeeper;
-import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
 import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.config.Settings.DerivedSettings;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.playershops.PlayerShopsLimit;
 import com.nisovin.shopkeepers.ui.hiring.HiringView;
-import com.nisovin.shopkeepers.ui.lib.UIState;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.inventory.InventoryUtils;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.logging.Log;
+
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.ui.UIState;
+import de.blablubbabc.commons.util.inventory.InventoryUtils;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 public class PlayerShopHiringView extends HiringView {
 
@@ -51,7 +51,7 @@ public class PlayerShopHiringView extends HiringView {
 	}
 
 	private void updateInventory(Inventory inventory) {
-		PlayerShopkeeper shopkeeper = this.getShopkeeperNonNull();
+		var shopkeeper = this.getShopkeeperNonNull();
 
 		ItemStack hireItem = DerivedSettings.hireButtonItem.createItemStack();
 		inventory.setItem(HIRE_BUTTON_1_SLOT, hireItem);
@@ -100,7 +100,7 @@ public class PlayerShopHiringView extends HiringView {
 			// Check if the player can hire (create) this type of shopkeeper:
 			if (!this.canPlayerHireShopType(player, shopkeeper)) {
 				// Missing permission to hire this type of shopkeeper:
-				TextUtils.sendMessage(player, Messages.cannotHireShopType);
+				TextHelpers.sendMessage(player, Messages.cannotHireShopType);
 				this.abortDelayed();
 				return;
 			}
@@ -122,7 +122,7 @@ public class PlayerShopHiringView extends HiringView {
 			@Nullable ItemStack[] newPlayerInventoryContents = Unsafe.castNonNull(playerInventory.getContents());
 			if (InventoryUtils.removeItems(newPlayerInventoryContents, hireCost) != 0) {
 				// The player cannot afford to hire the shopkeeper:
-				TextUtils.sendMessage(player, Messages.cannotHire);
+				TextHelpers.sendMessage(player, Messages.cannotHire);
 				// Close the view for this player:
 				this.abortDelayed();
 				return;
@@ -151,7 +151,7 @@ public class PlayerShopHiringView extends HiringView {
 			if (maxShopsLimit != Integer.MAX_VALUE) {
 				int ownedShopsCount = PlayerShopsLimit.getOwnedShopsCount(player.getUniqueId());
 				if (ownedShopsCount >= maxShopsLimit) {
-					TextUtils.sendMessage(player, Messages.tooManyShops);
+					TextHelpers.sendMessage(player, Messages.tooManyShops);
 					this.abortDelayed();
 					return;
 				}
@@ -171,7 +171,7 @@ public class PlayerShopHiringView extends HiringView {
 			shopkeeper.setHired();
 			shopkeeper.setOwner(player);
 			shopkeeper.save();
-			TextUtils.sendMessage(player, Messages.hired);
+			TextHelpers.sendMessage(player, Messages.hired);
 
 			// Additionally inform the new owner about the shop's expiration, if applicable:
 			SKShopkeepersPlugin.getInstance()

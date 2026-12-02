@@ -12,10 +12,11 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
-import com.nisovin.shopkeepers.util.bukkit.PermissionUtils;
-import com.nisovin.shopkeepers.util.java.ConversionUtils;
-import com.nisovin.shopkeepers.util.java.StringUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.util.bukkit.PermissionUtils;
+import de.blablubbabc.commons.util.java.ConversionUtils;
+import de.blablubbabc.commons.util.java.StringUtils;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * A permission node associated with a maximum player shops limit.

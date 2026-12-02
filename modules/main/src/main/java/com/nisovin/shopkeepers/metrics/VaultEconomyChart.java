@@ -4,8 +4,8 @@ import org.bstats.bukkit.Metrics;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.RegisteredServiceProvider;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
-import com.nisovin.shopkeepers.util.java.StringUtils;
+import de.blablubbabc.commons.util.java.StringUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 import net.milkbowl.vault.economy.Economy;
 

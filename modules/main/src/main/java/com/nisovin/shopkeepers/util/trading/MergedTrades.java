@@ -7,9 +7,11 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.api.events.ShopkeeperTradeEvent;
 import com.nisovin.shopkeepers.api.shopkeeper.TradingRecipe;
-import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
+import com.nisovin.shopkeepers.util.inventory.SKItemUtils;
+
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * Represents a number of consecutive trades that involved the same player, the same shopkeeper, and
@@ -58,7 +60,7 @@ public class MergedTrades {
 	 * @return an unmodifiable view on the result item, not <code>null</code> or empty
 	 */
 	public UnmodifiableItemStack getResultItem() {
-		return initialTrade.getTradingRecipe().getResultItem();
+		return SKItemUtils.asLibNonNull(initialTrade.getTradingRecipe().getResultItem());
 	}
 
 	/**
@@ -68,7 +70,7 @@ public class MergedTrades {
 	 * @return an unmodifiable view on the first offered item, not <code>null</code> or empty
 	 */
 	public UnmodifiableItemStack getOfferedItem1() {
-		return initialTrade.getOfferedItem1();
+		return SKItemUtils.asLibNonNull(initialTrade.getOfferedItem1());
 	}
 
 	/**
@@ -78,7 +80,7 @@ public class MergedTrades {
 	 * @return an unmodifiable view on the second offered item, can be <code>null</code>
 	 */
 	public @Nullable UnmodifiableItemStack getOfferedItem2() {
-		return initialTrade.getOfferedItem2();
+		return SKItemUtils.asLib(initialTrade.getOfferedItem2());
 	}
 
 	/**
@@ -116,18 +118,38 @@ public class MergedTrades {
 	public boolean canMerge(ShopkeeperTradeEvent tradeEvent, boolean requireSameClickEvent) {
 		Validate.notNull(tradeEvent, "tradeEvent is null");
 		if (initialTrade.getClickEvent() != tradeEvent.getClickEvent()) {
-			if (requireSameClickEvent) return false;
-			if (initialTrade.getPlayer() != tradeEvent.getPlayer()) return false;
-			if (initialTrade.getShopkeeper() != tradeEvent.getShopkeeper()) return false;
+			if (requireSameClickEvent) {
+				return false;
+			}
+
+			if (initialTrade.getPlayer() != tradeEvent.getPlayer()) {
+				return false;
+			}
+
+			if (initialTrade.getShopkeeper() != tradeEvent.getShopkeeper()) {
+				return false;
+			}
 
 			// Note: We do not compare the trading recipes here, because the items offered by the
 			// player might be different to those of the trading recipe, and therefore also among
 			// trades that use the same trading recipe.
 			// Items are compared with equals instead of isSimilar to also take stack sizes into
 			// account:
-			if (!Objects.equals(this.getResultItem(), tradeEvent.getTradingRecipe().getResultItem())) return false;
-			if (!Objects.equals(this.getOfferedItem1(), tradeEvent.getOfferedItem1())) return false;
-			if (!Objects.equals(this.getOfferedItem2(), tradeEvent.getOfferedItem2())) return false;
+
+			var tradeResultItem = SKItemUtils.asLib(tradeEvent.getTradingRecipe().getResultItem());
+			if (!Objects.equals(this.getResultItem(), tradeResultItem)) {
+				return false;
+			}
+
+			var tradeOfferedItem1 = SKItemUtils.asLib(tradeEvent.getOfferedItem1());
+			if (!Objects.equals(this.getOfferedItem1(), tradeOfferedItem1)) {
+				return false;
+			}
+
+			var tradeOfferedItem2 = SKItemUtils.asLib(tradeEvent.getOfferedItem2());
+			if (!Objects.equals(this.getOfferedItem2(), tradeOfferedItem2)) {
+				return false;
+			}
 		} else {
 			// We assume that the player, shopkeeper, and the involved items (offered items and the
 			// result item) remain the same throughout the same click event (this avoids costly item
@@ -136,16 +158,23 @@ public class MergedTrades {
 			// (i.e. of the offered items and the result items) might have changed. We consider
 			// these to be a separate kinds of trades then.
 			int resultItemAmount = this.getResultItem().getAmount();
-			int otherResultItemAmount = tradeEvent.getTradingRecipe().getResultItem().getAmount();
-			if (resultItemAmount != otherResultItemAmount) return false;
+			int tradeResultItemAmount = tradeEvent.getTradingRecipe().getResultItem().getAmount();
+			if (resultItemAmount != tradeResultItemAmount) {
+				return false;
+			}
 
 			int offeredItem1Amount = this.getOfferedItem1().getAmount();
-			int otherOfferedItem1Amount = tradeEvent.getOfferedItem1().getAmount();
-			if (offeredItem1Amount != otherOfferedItem1Amount) return false;
+			int tradeOfferedItem1Amount = tradeEvent.getOfferedItem1().getAmount();
+			if (offeredItem1Amount != tradeOfferedItem1Amount) {
+				return false;
+			}
 
 			int offeredItem2Amount = ItemUtils.getItemStackAmount(this.getOfferedItem2());
-			int otherOfferedItem2Amount = ItemUtils.getItemStackAmount(tradeEvent.getOfferedItem2());
-			if (offeredItem2Amount != otherOfferedItem2Amount) return false;
+			var tradeOfferedItem2 = SKItemUtils.asLib(tradeEvent.getOfferedItem2());
+			int tradeOfferedItem2Amount = ItemUtils.getItemStackAmount(tradeOfferedItem2);
+			if (offeredItem2Amount != tradeOfferedItem2Amount) {
+				return false;
+			}
 		}
 		return true;
 	}

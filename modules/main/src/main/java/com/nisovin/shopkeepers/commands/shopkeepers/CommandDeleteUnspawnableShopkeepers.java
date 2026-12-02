@@ -6,15 +6,17 @@ import org.bukkit.command.CommandSender;
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
 import com.nisovin.shopkeepers.commands.Confirmations;
-import com.nisovin.shopkeepers.commands.lib.Command;
-import com.nisovin.shopkeepers.commands.lib.CommandException;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.registry.SKShopkeeperRegistry;
 import com.nisovin.shopkeepers.shopobjects.AbstractShopObject;
-import com.nisovin.shopkeepers.text.Text;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
+
+import de.blablubbabc.commons.commands.Command;
+import de.blablubbabc.commons.commands.CommandException;
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.text.Text;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.bukkit.TextUtils;
 
 class CommandDeleteUnspawnableShopkeepers extends Command {
 
@@ -97,6 +99,6 @@ class CommandDeleteUnspawnableShopkeepers extends Command {
 
 		TextUtils.sendMessage(sender, ChatColor.RED
 				+ "Do you want to irrevocably delete these shopkeepers?");
-		TextUtils.sendMessage(sender, Messages.confirmationRequired);
+		TextHelpers.sendMessage(sender, Messages.confirmationRequired);
 	}
 }

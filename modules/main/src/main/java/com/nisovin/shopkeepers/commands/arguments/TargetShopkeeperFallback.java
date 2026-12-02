@@ -1,11 +1,12 @@
 package com.nisovin.shopkeepers.commands.arguments;
 
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
-import com.nisovin.shopkeepers.commands.lib.argument.CommandArgument;
-import com.nisovin.shopkeepers.commands.lib.argument.fallback.FallbackArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.TypedFallbackArgument;
 import com.nisovin.shopkeepers.commands.util.ShopkeeperArgumentUtils.TargetShopkeeperFilter;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.commands.argument.CommandArgument;
+import de.blablubbabc.commons.commands.argument.fallback.FallbackArgument;
+import de.blablubbabc.commons.commands.arguments.TypedFallbackArgument;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * A {@link FallbackArgument} that returns the targeted shopkeeper without consuming any arguments.

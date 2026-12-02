@@ -4,10 +4,10 @@ import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
-import com.nisovin.shopkeepers.util.annotations.ReadOnly;
-import com.nisovin.shopkeepers.util.data.container.DataContainer;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
+import de.blablubbabc.commons.annotations.ReadOnly;
+import de.blablubbabc.commons.data.container.DataContainer;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 /**
  * Utility functions related to loading and saving Bukkit, Minecraft, and plugin related objects

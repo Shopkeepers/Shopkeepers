@@ -10,17 +10,18 @@ import org.bukkit.entity.Player;
 
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.util.ChunkCoords;
-import com.nisovin.shopkeepers.commands.lib.CommandException;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.arguments.BoundedIntegerArgument;
-import com.nisovin.shopkeepers.commands.lib.commands.PlayerCommand;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
-import com.nisovin.shopkeepers.text.Text;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.java.MathUtils;
-import com.nisovin.shopkeepers.util.java.TimeUtils;
+
+import de.blablubbabc.commons.commands.CommandException;
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.PlayerCommand;
+import de.blablubbabc.commons.commands.arguments.BoundedIntegerArgument;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.text.Text;
+import de.blablubbabc.commons.util.bukkit.ChunkCoords;
+import de.blablubbabc.commons.util.bukkit.TextUtils;
+import de.blablubbabc.commons.util.java.MathUtils;
+import de.blablubbabc.commons.util.java.TimeUtils;
 
 /**
  * Measures the time it takes to despawn and respawn the active shopkeepers within the current

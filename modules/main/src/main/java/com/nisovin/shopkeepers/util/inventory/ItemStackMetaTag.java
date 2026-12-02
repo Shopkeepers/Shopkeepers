@@ -6,7 +6,8 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.compat.Compat;
 import com.nisovin.shopkeepers.compat.CompatProvider;
-import com.nisovin.shopkeepers.util.annotations.ReadOnly;
+
+import de.blablubbabc.commons.annotations.ReadOnly;
 
 /**
  * Represents the {@link ItemMeta} portion of an {@link ItemStack}'s serialized NMS tag, i.e. the

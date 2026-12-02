@@ -11,17 +11,18 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.api.shopkeeper.ShopCreationData;
-import com.nisovin.shopkeepers.api.shopobjects.living.LivingShopEquipment;
-import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.shopkeeper.player.PlaceholderItems;
 import com.nisovin.shopkeepers.shopobjects.ShopObjectData;
 import com.nisovin.shopkeepers.shopobjects.entity.base.BaseEntityShopObjectCreationContext;
 import com.nisovin.shopkeepers.shopobjects.entity.base.BaseEntityShopObjectType;
+import com.nisovin.shopkeepers.shopobjects.living.SKLivingShopEquipment;
 import com.nisovin.shopkeepers.shopobjects.living.SKLivingShopObject;
 import com.nisovin.shopkeepers.ui.editor.Button;
-import com.nisovin.shopkeepers.util.data.serialization.InvalidDataException;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
+
+import de.blablubbabc.commons.data.serialization.InvalidDataException;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
 
 public class EndermanShop extends SKLivingShopObject<Enderman> {
 
@@ -74,7 +75,7 @@ public class EndermanShop extends SKLivingShopObject<Enderman> {
 
 		@Nullable BlockData blockData = null;
 
-		LivingShopEquipment equipment = this.getEquipment();
+		SKLivingShopEquipment equipment = this.getEquipment();
 		@Nullable UnmodifiableItemStack item = equipment.getItem(EquipmentSlot.HAND);
 		if (!ItemUtils.isEmpty(item)) {
 			assert item != null;

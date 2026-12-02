@@ -12,7 +12,6 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.events.PlayerCreateShopkeeperEvent;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopCreationData;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopType;
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
@@ -23,12 +22,16 @@ import com.nisovin.shopkeepers.shopcreation.ShopkeeperPlacement;
 import com.nisovin.shopkeepers.shopkeeper.player.AbstractPlayerShopkeeper;
 import com.nisovin.shopkeepers.shopkeeper.registry.SKShopkeeperRegistry;
 import com.nisovin.shopkeepers.shopobjects.AbstractShopObjectType;
-import com.nisovin.shopkeepers.text.Text;
 import com.nisovin.shopkeepers.types.AbstractSelectableType;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.data.serialization.InvalidDataException;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.logging.Log;
+
+import de.blablubbabc.commons.commands.CommandMessages;
+import de.blablubbabc.commons.data.serialization.InvalidDataException;
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.text.Text;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.bukkit.TextUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 public abstract class AbstractShopType<T extends AbstractShopkeeper>
 		extends AbstractSelectableType implements ShopType<T> {
@@ -74,7 +77,7 @@ public abstract class AbstractShopType<T extends AbstractShopkeeper>
 
 	@Override
 	protected void onSelect(Player player) {
-		TextUtils.sendMessage(player, Messages.selectedShopType,
+		TextHelpers.sendMessage(player, Messages.selectedShopType,
 				"type", this.getDisplayName(),
 				"description", this.getDescriptionText()
 		);
@@ -219,12 +222,12 @@ public abstract class AbstractShopType<T extends AbstractShopkeeper>
 
 		// Can the selected shop type be used?
 		if (!shopType.hasPermission(creator)) {
-			TextUtils.sendMessage(creator, Messages.noPermission);
+			TextHelpers.sendMessage(creator, CommandMessages.noPermission);
 			return null;
 		}
 
 		if (!shopType.isEnabled()) {
-			TextUtils.sendMessage(creator, Messages.shopTypeDisabled,
+			TextHelpers.sendMessage(creator, Messages.shopTypeDisabled,
 					"type", shopType.getIdentifier()
 			);
 			return null;
@@ -232,12 +235,12 @@ public abstract class AbstractShopType<T extends AbstractShopkeeper>
 
 		// Can the selected shop object type be used?
 		if (!shopObjectType.hasPermission(creator)) {
-			TextUtils.sendMessage(creator, Messages.noPermission);
+			TextHelpers.sendMessage(creator, CommandMessages.noPermission);
 			return null;
 		}
 
 		if (!shopObjectType.isEnabled()) {
-			TextUtils.sendMessage(creator, Messages.shopObjectTypeDisabled,
+			TextHelpers.sendMessage(creator, Messages.shopObjectTypeDisabled,
 					"type", shopObjectType.getIdentifier()
 			);
 			return null;
@@ -294,12 +297,12 @@ public abstract class AbstractShopType<T extends AbstractShopkeeper>
 				// to actually save.
 				SKShopkeepersPlugin.getInstance().getShopkeeperStorage().saveIfDirty();
 
-				TextUtils.sendMessage(creator, Messages.cannotSpawn);
+				TextHelpers.sendMessage(creator, Messages.cannotSpawn);
 				return null;
 			}
 
 			// Send creation message to creator:
-			TextUtils.sendMessage(creator, this.getCreatedMessage());
+			TextHelpers.sendMessage(creator, this.getCreatedMessage());
 
 			// Additionally inform the creator about the shop's expiration, if applicable:
 			if (shopkeeper instanceof AbstractPlayerShopkeeper playerShopkeeper) {

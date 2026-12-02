@@ -5,14 +5,15 @@ import java.util.HashMap;
 import org.bukkit.block.Sign;
 import org.checkerframework.checker.nullness.qual.NonNull;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
 import com.nisovin.shopkeepers.api.shopkeeper.admin.AdminShopkeeper;
 import com.nisovin.shopkeepers.api.shopkeeper.player.PlayerShopkeeper;
 import com.nisovin.shopkeepers.api.shopobjects.ShopObject;
 import com.nisovin.shopkeepers.lang.Messages;
-import com.nisovin.shopkeepers.util.bukkit.SignUtils;
-import com.nisovin.shopkeepers.util.java.StringUtils;
+
+import de.blablubbabc.commons.util.bukkit.SignUtils;
+import de.blablubbabc.commons.util.java.StringUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 /**
  * Helpers related to sign and hanging sign shops.

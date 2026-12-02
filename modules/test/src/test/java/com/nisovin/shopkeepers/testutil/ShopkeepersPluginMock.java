@@ -10,19 +10,23 @@ import com.nisovin.shopkeepers.SKShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.internal.ApiInternals;
 import com.nisovin.shopkeepers.api.internal.InternalShopkeepersAPI;
 import com.nisovin.shopkeepers.api.internal.InternalShopkeepersPlugin;
+import com.nisovin.shopkeepers.blacommons.SKBlaCommons;
 import com.nisovin.shopkeepers.compat.Compat;
 import com.nisovin.shopkeepers.internals.SKApiInternals;
-import com.nisovin.shopkeepers.util.logging.Log;
+
+import de.blablubbabc.commons.logging.Log;
 
 /**
  * Mocks the Shopkeepers plugin functionality that is required during tests.
  */
 class ShopkeepersPluginMock extends ProxyHandler<InternalShopkeepersPlugin> {
 
+	private static final Logger LOGGER = Logger.getLogger(SKShopkeepersPlugin.class.getCanonicalName());
+
 	// Static initializer: Ensures that this is only setup once across all tests.
 	static {
 		// Set up and test the Log:
-		Log.setLogger(Logger.getLogger(SKShopkeepersPlugin.class.getCanonicalName()));
+		Log.setLogger(LOGGER);
 		Log.info("Setting up the Shopkeepers plugin mock for tests...");
 
 		// Set up the plugin mock:
@@ -30,6 +34,9 @@ class ShopkeepersPluginMock extends ProxyHandler<InternalShopkeepersPlugin> {
 
 		// Create the plugin's data folder:
 		pluginMock.getDataFolder().mkdirs();
+
+		// Set up the BlaCommons libraries:
+		SKBlaCommons.setupOnLoad(pluginMock);
 
 		// Enable the API:
 		InternalShopkeepersAPI.enable(pluginMock);
@@ -53,6 +60,12 @@ class ShopkeepersPluginMock extends ProxyHandler<InternalShopkeepersPlugin> {
 				InternalShopkeepersPlugin.class.getMethod("getApiInternals"),
 				(proxy, args) -> {
 					return apiInternals;
+				}
+		);
+		this.addHandler(
+				InternalShopkeepersPlugin.class.getMethod("getLogger"),
+				(proxy, args) -> {
+					return LOGGER;
 				}
 		);
 		this.addHandler(

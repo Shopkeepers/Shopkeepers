@@ -18,11 +18,13 @@ import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.checkerframework.checker.nullness.qual.NonNull;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.lang.Messages;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.logging.Log;
+
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.bukkit.TextUtils;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 /**
  * Handles container protection. Can be disabled via a config setting.
@@ -53,7 +55,7 @@ class ContainerProtectionListener implements Listener {
 			// TODO Always allow access to own shop containers, even if cancelled by other plugins?
 			Log.debug(() -> "Cancelled container interaction by '" + player.getName() + "' at '"
 					+ TextUtils.getLocationString(block) + "': Protected container.");
-			TextUtils.sendMessage(player, Messages.cannotInteractShopContainer);
+			TextHelpers.sendMessage(player, Messages.cannotInteractShopContainer);
 			event.setCancelled(true);
 		}
 	}
@@ -70,7 +72,7 @@ class ContainerProtectionListener implements Listener {
 			var message = (protectionResult == ContainerProtectionResult.PROTECTED_HIREABLE)
 					? Messages.cannotBreakHiredShopContainer
 					: Messages.cannotBreakShopContainer;
-			TextUtils.sendMessage(player, message);
+			TextHelpers.sendMessage(player, message);
 
 			event.setCancelled(true);
 		}
@@ -121,7 +123,7 @@ class ContainerProtectionListener implements Listener {
 			var message = (protectionResult == ContainerProtectionResult.PROTECTED_HIREABLE)
 					? Messages.cannotPlaceBlockNearHiredShopContainer
 					: Messages.cannotPlaceBlockNearShopContainer;
-			TextUtils.sendMessage(player, message);
+			TextHelpers.sendMessage(player, message);
 
 			event.setCancelled(true);
 			return;

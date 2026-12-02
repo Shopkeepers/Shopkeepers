@@ -10,7 +10,6 @@ import org.bukkit.util.RayTraceResult;
 
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.DefaultShopTypes;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopCreationData;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopType;
@@ -22,21 +21,24 @@ import com.nisovin.shopkeepers.api.shopobjects.ShopObjectType;
 import com.nisovin.shopkeepers.commands.Confirmations;
 import com.nisovin.shopkeepers.commands.arguments.ShopObjectTypeArgument;
 import com.nisovin.shopkeepers.commands.arguments.ShopTypeArgument;
-import com.nisovin.shopkeepers.commands.lib.BaseCommand;
-import com.nisovin.shopkeepers.commands.lib.CommandException;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.CommandRegistry;
-import com.nisovin.shopkeepers.commands.lib.NoPermissionException;
-import com.nisovin.shopkeepers.commands.lib.commands.PlayerCommand;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
 import com.nisovin.shopkeepers.commands.shopkeepers.snapshot.CommandSnapshot;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopcreation.ShopkeeperPlacement;
 import com.nisovin.shopkeepers.shopkeeper.registry.SKShopkeeperRegistry;
-import com.nisovin.shopkeepers.util.bukkit.PermissionUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.java.ObjectUtils;
+
+import de.blablubbabc.commons.commands.BaseCommand;
+import de.blablubbabc.commons.commands.CommandException;
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.CommandMessages;
+import de.blablubbabc.commons.commands.CommandRegistry;
+import de.blablubbabc.commons.commands.NoPermissionException;
+import de.blablubbabc.commons.commands.PlayerCommand;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.bukkit.PermissionUtils;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.java.ObjectUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 public class ShopkeepersCommand extends BaseCommand {
 
@@ -154,7 +156,7 @@ public class ShopkeepersCommand extends BaseCommand {
 
 		// Check for valid targeted block:
 		if (targetBlockInfo == null) {
-			TextUtils.sendMessage(player, Messages.mustTargetBlock);
+			TextHelpers.sendMessage(player, Messages.mustTargetBlock);
 			return;
 		}
 
@@ -188,7 +190,7 @@ public class ShopkeepersCommand extends BaseCommand {
 		}
 		if (shopType == null || shopObjectType == null) {
 			// The player cannot create shops at all:
-			TextUtils.sendMessage(player, Messages.noPermission);
+			TextHelpers.sendMessage(player, CommandMessages.noPermission);
 			return;
 		}
 		assert shopType != null && shopObjectType != null;
@@ -196,7 +198,7 @@ public class ShopkeepersCommand extends BaseCommand {
 
 		if (isPlayerShopType) {
 			if (!containerTargeted) {
-				TextUtils.sendMessage(player, Messages.mustTargetContainer);
+				TextHelpers.sendMessage(player, Messages.mustTargetContainer);
 				return;
 			}
 			// Note: We check if the targeted container is valid / supported during shop creation.

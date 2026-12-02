@@ -21,18 +21,19 @@ import org.bukkit.plugin.PluginManager;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopCreationData;
 import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.shopobjects.entity.AbstractEntityShopObjectType;
-import com.nisovin.shopkeepers.util.bukkit.BlockFaceUtils;
-import com.nisovin.shopkeepers.util.bukkit.EntityUtils;
-import com.nisovin.shopkeepers.util.bukkit.PermissionUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.java.StringUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.bukkit.BlockFaceUtils;
+import de.blablubbabc.commons.util.bukkit.EntityUtils;
+import de.blablubbabc.commons.util.bukkit.PermissionUtils;
+import de.blablubbabc.commons.util.java.StringUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * An {@link AbstractEntityShopObjectType} whose entity shops inherit the default behaviors of
@@ -224,7 +225,7 @@ public abstract class BaseEntityShopObjectType<T extends BaseEntityShopObject<?>
 		if (EntityUtils.isRemovedOnPeacefulDifficulty(entityType)) {
 			if (world.getDifficulty() == Difficulty.PEACEFUL) {
 				if (player != null) {
-					TextUtils.sendMessage(player, Messages.mobCannotSpawnOnPeacefulDifficulty);
+					TextHelpers.sendMessage(player, Messages.mobCannotSpawnOnPeacefulDifficulty);
 				}
 				return false;
 			}
@@ -234,7 +235,7 @@ public abstract class BaseEntityShopObjectType<T extends BaseEntityShopObject<?>
 				&& !Settings.allowEndCrystalShopsInTheEnd
 				&& world.getEnvironment() == Environment.THE_END) {
 			if (player != null) {
-				TextUtils.sendMessage(player, Messages.endCrystalDisabledInTheEnd);
+				TextHelpers.sendMessage(player, Messages.endCrystalDisabledInTheEnd);
 			}
 			return false;
 		}
@@ -242,7 +243,7 @@ public abstract class BaseEntityShopObjectType<T extends BaseEntityShopObject<?>
 		if ((attachedBlockFace == BlockFace.DOWN && !this.isDownValidAttachedBlockFace())
 				|| (attachedBlockFace != null && !BlockFaceUtils.isBlockSide(attachedBlockFace))) {
 			if (player != null) {
-				TextUtils.sendMessage(player, Messages.invalidSpawnBlockFace);
+				TextHelpers.sendMessage(player, Messages.invalidSpawnBlockFace);
 			}
 			return false;
 		}
@@ -252,7 +253,7 @@ public abstract class BaseEntityShopObjectType<T extends BaseEntityShopObject<?>
 		// placed on non-empty blocks just fine (the block is preserved).
 		if (!spawnBlock.isPassable()) {
 			if (player != null) {
-				TextUtils.sendMessage(player, Messages.spawnBlockNotEmpty);
+				TextHelpers.sendMessage(player, Messages.spawnBlockNotEmpty);
 			}
 			return false;
 		}
@@ -261,7 +262,7 @@ public abstract class BaseEntityShopObjectType<T extends BaseEntityShopObject<?>
 			Location standingLocation = EntityUtils.getStandingLocation(entityType, spawnBlock);
 			if (standingLocation == null) {
 				if (player != null) {
-					TextUtils.sendMessage(player, Messages.cannotSpawnMidair);
+					TextHelpers.sendMessage(player, Messages.cannotSpawnMidair);
 				}
 				return false;
 			}

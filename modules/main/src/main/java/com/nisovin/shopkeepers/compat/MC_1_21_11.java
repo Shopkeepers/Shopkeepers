@@ -5,8 +5,8 @@ import java.util.Optional;
 import org.bukkit.Material;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.util.java.ClassUtils;
-import com.nisovin.shopkeepers.util.logging.Log;
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.java.ClassUtils;
 
 // TODO This can be removed once we only support Bukkit 1.21.11 upwards.
 public final class MC_1_21_11 {

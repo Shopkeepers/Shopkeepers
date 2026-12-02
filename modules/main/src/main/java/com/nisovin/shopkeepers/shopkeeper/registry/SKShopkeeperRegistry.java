@@ -24,14 +24,12 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.events.ShopkeeperAddedEvent;
 import com.nisovin.shopkeepers.api.events.ShopkeeperRemoveEvent;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopCreationData;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopType;
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopkeeperCreateException;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopkeeperRegistry;
 import com.nisovin.shopkeepers.api.shopkeeper.player.PlayerShopkeeper;
-import com.nisovin.shopkeepers.api.util.ChunkCoords;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopType;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.shopkeeper.ShopkeeperData;
@@ -44,12 +42,16 @@ import com.nisovin.shopkeepers.shopobjects.AbstractShopObjectType;
 import com.nisovin.shopkeepers.shopobjects.block.BlockShopObjectIds;
 import com.nisovin.shopkeepers.shopobjects.entity.EntityShopObjectIds;
 import com.nisovin.shopkeepers.storage.SKShopkeeperStorage;
-import com.nisovin.shopkeepers.util.bukkit.LocationUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.data.serialization.InvalidDataException;
-import com.nisovin.shopkeepers.util.java.StringUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.logging.Log;
+import com.nisovin.shopkeepers.util.bukkit.SKChunkCoords;
+
+import de.blablubbabc.commons.data.serialization.InvalidDataException;
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.bukkit.ChunkCoords;
+import de.blablubbabc.commons.util.bukkit.LocationUtils;
+import de.blablubbabc.commons.util.bukkit.TextUtils;
+import de.blablubbabc.commons.util.java.StringUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 public class SKShopkeeperRegistry implements ShopkeeperRegistry {
 
@@ -553,7 +555,7 @@ public class SKShopkeeperRegistry implements ShopkeeperRegistry {
 	}
 
 	@Override
-	public Map<? extends ChunkCoords, ? extends Collection<? extends AbstractShopkeeper>> getShopkeepersByChunks(
+	public Map<? extends SKChunkCoords, ? extends Collection<? extends AbstractShopkeeper>> getShopkeepersByChunks(
 			String worldName
 	) {
 		WorldShopkeepers worldShopkeepers = chunkMap.getWorldShopkeepers(worldName);
@@ -566,11 +568,16 @@ public class SKShopkeeperRegistry implements ShopkeeperRegistry {
 	// ACTIVE CHUNKS
 
 	@Override
-	public Collection<? extends ChunkCoords> getActiveChunks(String worldName) {
+	public Collection<? extends SKChunkCoords> getActiveChunks(String worldName) {
 		return activeChunkQueries.getActiveChunks(worldName);
 	}
 
 	@Override
+	public boolean isChunkActive(com.nisovin.shopkeepers.api.util.ChunkCoords chunkCoords) {
+		ChunkCoords libChunkCoords = SKChunkCoords.asSKNonNull(chunkCoords);
+		return this.isChunkActive(libChunkCoords);
+	}
+
 	public boolean isChunkActive(ChunkCoords chunkCoords) {
 		return chunkActivator.isChunkActive(chunkCoords);
 	}
@@ -591,8 +598,14 @@ public class SKShopkeeperRegistry implements ShopkeeperRegistry {
 
 	@Override
 	public Collection<? extends AbstractShopkeeper> getShopkeepersInChunk(
-			ChunkCoords chunkCoords
+			com.nisovin.shopkeepers.api.util.ChunkCoords chunkCoords
 	) {
+		Validate.notNull(chunkCoords, "chunkCoords is null");
+		ChunkCoords libChunkCoords = SKChunkCoords.asSKNonNull(chunkCoords);
+		return this.getShopkeepersInChunk(libChunkCoords);
+	}
+
+	public Collection<? extends AbstractShopkeeper> getShopkeepersInChunk(ChunkCoords chunkCoords) {
 		Validate.notNull(chunkCoords, "chunkCoords is null");
 		ChunkShopkeepers chunkShopkeepers = chunkMap.getChunkShopkeepers(chunkCoords);
 		if (chunkShopkeepers == null) return Collections.emptySet();

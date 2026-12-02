@@ -17,9 +17,11 @@ import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.player.AbstractPlayerShopkeeper;
 import com.nisovin.shopkeepers.shopkeeper.registry.SKShopkeeperRegistry;
-import com.nisovin.shopkeepers.util.bukkit.PermissionUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
+import com.nisovin.shopkeepers.util.bukkit.SKTextUtils;
+
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.bukkit.PermissionUtils;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * Sends shop expiration notifications.
@@ -61,7 +63,7 @@ public class ShopExpirationNotifier {
 
 		// Note: An already reached expiration is unexpected here, because the expiration is usually
 		// reset when a shop is acquired. If encountered, it is displayed as no remaining time.
-		TextUtils.sendMessage(player, Messages.shopExpirationInfo,
+		TextHelpers.sendMessage(player, Messages.shopExpirationInfo,
 				"timeLeft", ShopExpirationTimeFormat.getTimeLeftText(expiration, now)
 		);
 	}
@@ -85,14 +87,14 @@ public class ShopExpirationNotifier {
 		Validate.notNull(user, "user is null");
 		Instant now = Instant.now();
 
-		var playerText = TextUtils.getPlayerText(user);
+		var playerText = SKTextUtils.getPlayerText(user);
 		List<ExpiringShop> expiringShops = this.collectExpiringShops(user.getUniqueId());
 		if (expiringShops.isEmpty()) {
-			TextUtils.sendMessage(recipient, Messages.noExpiringShops, "player", playerText);
+			TextHelpers.sendMessage(recipient, Messages.noExpiringShops, "player", playerText);
 			return;
 		}
 
-		TextUtils.sendMessage(recipient, Messages.listExpiringShopsHeader,
+		TextHelpers.sendMessage(recipient, Messages.listExpiringShopsHeader,
 				"player", playerText,
 				"shopsCount", expiringShops.size()
 		);
@@ -133,12 +135,12 @@ public class ShopExpirationNotifier {
 	 *            the current timestamp
 	 */
 	void sendExpirationReminders(Player player, List<ExpiringShop> expiringShops, Instant now) {
-		TextUtils.sendMessage(player, Messages.shopExpirationNotificationHeader);
+		TextHelpers.sendMessage(player, Messages.shopExpirationNotificationHeader);
 
 		this.sendExpiringShopsListEntries(player, expiringShops, now);
 
 		if (PermissionUtils.hasPermission(player, ShopkeepersPlugin.EXPIRATION_OWN_PERMISSION)) {
-			TextUtils.sendMessage(player, Messages.shopExpirationNotificationHint);
+			TextHelpers.sendMessage(player, Messages.shopExpirationNotificationHint);
 		}
 	}
 
@@ -158,7 +160,7 @@ public class ShopExpirationNotifier {
 			AbstractPlayerShopkeeper shop = expiringShop.shopkeeper;
 			Instant expiration = expiringShop.expiration;
 			String shopName = shop.getName();
-			TextUtils.sendMessage(recipient, Messages.shopExpirationNotificationEntry,
+			TextHelpers.sendMessage(recipient, Messages.shopExpirationNotificationEntry,
 					"shopId", shop.getId(),
 					"shopName", (shopName.isEmpty() ? "" : (shopName + " ")),
 					"location", shop.getPositionString(),
@@ -168,7 +170,7 @@ public class ShopExpirationNotifier {
 
 		int remaining = expiringShops.size() - listedShops;
 		if (remaining > 0) {
-			TextUtils.sendMessage(recipient, Messages.shopExpirationNotificationMore,
+			TextHelpers.sendMessage(recipient, Messages.shopExpirationNotificationMore,
 					"count", remaining
 			);
 		}
@@ -177,7 +179,7 @@ public class ShopExpirationNotifier {
 	// Informs the given player that the given shop has expired.
 	void sendShopExpired(Player player, AbstractPlayerShopkeeper shop) {
 		String shopName = shop.getName();
-		TextUtils.sendMessage(player, Messages.shopExpired,
+		TextHelpers.sendMessage(player, Messages.shopExpired,
 				"shopName", (shopName.isEmpty() ? "" : (shopName + " ")),
 				"location", shop.getPositionString()
 		);

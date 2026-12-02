@@ -15,11 +15,12 @@ import com.nisovin.shopkeepers.api.shopkeeper.player.PlayerShopkeeper;
 import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.container.SKShopContainerType;
 import com.nisovin.shopkeepers.lang.Messages;
-import com.nisovin.shopkeepers.ui.lib.View;
-import com.nisovin.shopkeepers.util.bukkit.PermissionUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.java.StringUtils;
+
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.ui.View;
+import de.blablubbabc.commons.util.bukkit.PermissionUtils;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.java.StringUtils;
 
 /**
  * Editor helpers related to the shop containers.
@@ -194,7 +195,7 @@ public final class ShopContainerEditorUtils {
 	) {
 		// Keep the editor open if the container is missing:
 		if (container.getInventory() == null) {
-			TextUtils.sendMessage(player, Messages.shopContainerMissing);
+			TextHelpers.sendMessage(player, Messages.shopContainerMissing);
 			return;
 		}
 
@@ -202,7 +203,7 @@ public final class ShopContainerEditorUtils {
 			if (!player.isValid() || !shopkeeper.isValid()) return;
 
 			if (!container.openInventoryView(player)) {
-				TextUtils.sendMessage(player, Messages.shopContainerMissing);
+				TextHelpers.sendMessage(player, Messages.shopContainerMissing);
 			}
 		});
 	}

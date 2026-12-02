@@ -11,7 +11,6 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.events.PlayerCreatePlayerShopkeeperEvent;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopCreationData;
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
 import com.nisovin.shopkeepers.api.shopkeeper.container.ShopContainer;
@@ -28,12 +27,14 @@ import com.nisovin.shopkeepers.playershops.PlayerShopsLimit;
 import com.nisovin.shopkeepers.shopcreation.ContainerSelection;
 import com.nisovin.shopkeepers.shopcreation.ShopkeeperCreation;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopType;
-import com.nisovin.shopkeepers.util.bukkit.BlockLocation;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.interaction.InteractionUtils;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.logging.Log;
+
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.bukkit.BlockLocation;
+import de.blablubbabc.commons.util.interaction.InteractionUtils;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 public abstract class AbstractPlayerShopType<T extends AbstractPlayerShopkeeper>
 		extends AbstractShopType<T> implements PlayerShopType<T> {
@@ -69,9 +70,9 @@ public abstract class AbstractPlayerShopType<T extends AbstractPlayerShopkeeper>
 		if (!ShopContainers.isSupportedContainer(containerBlock.getType())) {
 			// The block is not / no longer a supported type of container:
 			if (ItemUtils.isContainer(containerBlock.getType())) {
-				TextUtils.sendMessage(creator, Messages.unsupportedContainer);
+				TextHelpers.sendMessage(creator, Messages.unsupportedContainer);
 			} else {
-				TextUtils.sendMessage(creator, Messages.invalidContainer);
+				TextHelpers.sendMessage(creator, Messages.invalidContainer);
 			}
 			return false;
 		}
@@ -100,7 +101,7 @@ public abstract class AbstractPlayerShopType<T extends AbstractPlayerShopkeeper>
 		if (maxShopsLimit != Integer.MAX_VALUE) {
 			int count = PlayerShopsLimit.getOwnedShopsCount(creator.getUniqueId());
 			if (count >= maxShopsLimit) {
-				TextUtils.sendMessage(creator, Messages.tooManyShops);
+				TextHelpers.sendMessage(creator, Messages.tooManyShops);
 				return false;
 			}
 		}
@@ -132,7 +133,7 @@ public abstract class AbstractPlayerShopType<T extends AbstractPlayerShopkeeper>
 			BlockLocation containerLocation = BlockLocation.of(playerShopCreationData.getShopContainer());
 			if (containerLocation.getBlockCenterDistanceSquared(spawnLocation) > maxContainerDistanceSq) {
 				if (player != null) {
-					TextUtils.sendMessage(player, Messages.containerTooFarAway);
+					TextHelpers.sendMessage(player, Messages.containerTooFarAway);
 				}
 				return false;
 			}
@@ -144,7 +145,7 @@ public abstract class AbstractPlayerShopType<T extends AbstractPlayerShopkeeper>
 				BlockLocation containerLocation = ((SKShopContainer) container).getLocation();
 				if (containerLocation.getBlockCenterDistanceSquared(spawnLocation) > maxContainerDistanceSq) {
 					if (player != null) {
-						TextUtils.sendMessage(player, Messages.containerTooFarAway);
+						TextHelpers.sendMessage(player, Messages.containerTooFarAway);
 					}
 					return false;
 				}
@@ -155,7 +156,7 @@ public abstract class AbstractPlayerShopType<T extends AbstractPlayerShopkeeper>
 		if (Settings.enableWorldGuardRestrictions) {
 			if (!WorldGuardDependency.isShopAllowed(player, spawnLocation)) {
 				if (player != null) {
-					TextUtils.sendMessage(player, Messages.restrictedArea);
+					TextHelpers.sendMessage(player, Messages.restrictedArea);
 				}
 				return false;
 			}
@@ -165,7 +166,7 @@ public abstract class AbstractPlayerShopType<T extends AbstractPlayerShopkeeper>
 		if (Settings.enableTownyRestrictions) {
 			if (!TownyDependency.isCommercialArea(spawnLocation)) {
 				if (player != null) {
-					TextUtils.sendMessage(player, Messages.restrictedArea);
+					TextHelpers.sendMessage(player, Messages.restrictedArea);
 				}
 				return false;
 			}
@@ -175,7 +176,7 @@ public abstract class AbstractPlayerShopType<T extends AbstractPlayerShopkeeper>
 		if (Settings.checkSpawnLocationInteractionResult && player != null) {
 			var spawnLocationBlock = spawnLocation.getBlock();
 			if (!InteractionUtils.checkBlockInteract(player, spawnLocationBlock, true)) {
-				TextUtils.sendMessage(player, Messages.restrictedArea);
+				TextHelpers.sendMessage(player, Messages.restrictedArea);
 				return false;
 			}
 		}

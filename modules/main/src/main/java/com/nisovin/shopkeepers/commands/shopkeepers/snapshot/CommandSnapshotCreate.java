@@ -8,21 +8,22 @@ import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopkeeperSnapshot;
 import com.nisovin.shopkeepers.api.shopkeeper.player.PlayerShopkeeper;
 import com.nisovin.shopkeepers.api.shopkeeper.player.members.DefaultPlayerShopAccessLevels;
-import com.nisovin.shopkeepers.api.ui.DefaultUITypes;
 import com.nisovin.shopkeepers.commands.arguments.ShopkeeperArgument;
 import com.nisovin.shopkeepers.commands.arguments.ShopkeeperFilter;
 import com.nisovin.shopkeepers.commands.arguments.TargetShopkeeperFallback;
-import com.nisovin.shopkeepers.commands.lib.Command;
-import com.nisovin.shopkeepers.commands.lib.CommandException;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.arguments.StringArgument;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
 import com.nisovin.shopkeepers.commands.util.ShopkeeperArgumentUtils.TargetShopkeeperFilter;
 import com.nisovin.shopkeepers.config.Settings.DerivedSettings;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.shopkeeper.player.AbstractPlayerShopkeeper;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
+import com.nisovin.shopkeepers.ui.SKDefaultUITypes;
+
+import de.blablubbabc.commons.commands.Command;
+import de.blablubbabc.commons.commands.CommandException;
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.arguments.StringArgument;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.text.util.TextHelpers;
 
 class CommandSnapshotCreate extends Command {
 
@@ -41,7 +42,7 @@ class CommandSnapshotCreate extends Command {
 		// Arguments:
 		this.addArgument(new TargetShopkeeperFallback(
 				new ShopkeeperArgument(ARGUMENT_SHOPKEEPER,
-						ShopkeeperFilter.withAccess(DefaultUITypes.EDITOR())),
+						ShopkeeperFilter.withAccess(SKDefaultUITypes.EDITOR())),
 				TargetShopkeeperFilter.ANY
 		));
 		// Snapshot names can consist of multiple words (i.e. contain spaces), but only when created
@@ -66,21 +67,21 @@ class CommandSnapshotCreate extends Command {
 		}
 
 		if (snapshotName.length() > ShopkeeperSnapshot.getMaxNameLength()) {
-			TextUtils.sendMessage(sender, Messages.snapshotNameTooLong,
+			TextHelpers.sendMessage(sender, Messages.snapshotNameTooLong,
 					"maxLength", ShopkeeperSnapshot.getMaxNameLength(),
 					"name", snapshotName
 			);
 			return;
 		}
 		if (!ShopkeeperSnapshot.isNameValid(snapshotName)) {
-			TextUtils.sendMessage(sender, Messages.snapshotNameInvalid,
+			TextHelpers.sendMessage(sender, Messages.snapshotNameInvalid,
 					"name", snapshotName
 			);
 			return;
 		}
 
 		if (shopkeeper.getSnapshot(snapshotName) != null) {
-			TextUtils.sendMessage(sender, Messages.snapshotNameAlreadyExists, "name", snapshotName);
+			TextHelpers.sendMessage(sender, Messages.snapshotNameAlreadyExists, "name", snapshotName);
 			return;
 		}
 
@@ -88,7 +89,7 @@ class CommandSnapshotCreate extends Command {
 		shopkeeper.addSnapshot(snapshot);
 		shopkeeper.save();
 
-		TextUtils.sendMessage(sender, Messages.snapshotCreated,
+		TextHelpers.sendMessage(sender, Messages.snapshotCreated,
 				"name", snapshotName,
 				"id", shopkeeper.getSnapshots().size(),
 				"timestamp", (Supplier<?>) () -> DerivedSettings.dateTimeFormatter.format(

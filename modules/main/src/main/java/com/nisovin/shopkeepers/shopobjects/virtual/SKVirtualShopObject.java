@@ -11,7 +11,8 @@ import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.shopobjects.AbstractShopObject;
 import com.nisovin.shopkeepers.shopobjects.ShopObjectData;
 import com.nisovin.shopkeepers.ui.editor.Button;
-import com.nisovin.shopkeepers.util.data.serialization.InvalidDataException;
+
+import de.blablubbabc.commons.data.serialization.InvalidDataException;
 
 // TODO Not yet used.
 public class SKVirtualShopObject extends AbstractShopObject implements VirtualShopObject {

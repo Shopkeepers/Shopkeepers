@@ -7,20 +7,21 @@ import org.bukkit.entity.Player;
 
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
-import com.nisovin.shopkeepers.api.ui.DefaultUITypes;
 import com.nisovin.shopkeepers.commands.arguments.ShopkeeperArgument;
 import com.nisovin.shopkeepers.commands.arguments.ShopkeeperFilter;
 import com.nisovin.shopkeepers.commands.arguments.TargetShopkeeperFallback;
-import com.nisovin.shopkeepers.commands.lib.Command;
-import com.nisovin.shopkeepers.commands.lib.CommandException;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.arguments.LiteralArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.PlayerArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.SenderPlayerFallback;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
 import com.nisovin.shopkeepers.commands.util.ShopkeeperArgumentUtils.TargetShopkeeperFilter;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.teleporting.ShopkeeperTeleporter;
+import com.nisovin.shopkeepers.ui.SKDefaultUITypes;
+
+import de.blablubbabc.commons.commands.Command;
+import de.blablubbabc.commons.commands.CommandException;
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.arguments.LiteralArgument;
+import de.blablubbabc.commons.commands.arguments.PlayerArgument;
+import de.blablubbabc.commons.commands.arguments.SenderPlayerFallback;
+import de.blablubbabc.commons.commands.context.CommandContextView;
 
 class CommandTeleport extends Command {
 
@@ -42,7 +43,7 @@ class CommandTeleport extends Command {
 		// non-player command senders.
 		this.addArgument(new TargetShopkeeperFallback(
 				new ShopkeeperArgument(ARGUMENT_SHOPKEEPER,
-						ShopkeeperFilter.withAccess(DefaultUITypes.TRADING())),
+						ShopkeeperFilter.withAccess(SKDefaultUITypes.TRADING())),
 				TargetShopkeeperFilter.ANY
 		));
 		this.addArgument(new SenderPlayerFallback(new PlayerArgument(ARGUMENT_PLAYER)));

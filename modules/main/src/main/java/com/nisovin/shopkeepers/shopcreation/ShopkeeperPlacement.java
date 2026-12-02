@@ -12,10 +12,11 @@ import com.nisovin.shopkeepers.api.shopkeeper.ShopkeeperRegistry;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopType;
 import com.nisovin.shopkeepers.shopobjects.AbstractShopObjectType;
-import com.nisovin.shopkeepers.util.bukkit.BlockFaceUtils;
-import com.nisovin.shopkeepers.util.bukkit.LocationUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.bukkit.BlockFaceUtils;
+import de.blablubbabc.commons.util.bukkit.LocationUtils;
+import de.blablubbabc.commons.util.java.Validate;
 
 public class ShopkeeperPlacement {
 
@@ -102,7 +103,7 @@ public class ShopkeeperPlacement {
 		if (spawnLocation != null) {
 			if (!shopkeeperRegistry.getShopkeepersAtLocation(spawnLocation).isEmpty()) {
 				if (player != null) {
-					TextUtils.sendMessage(player, Messages.locationAlreadyInUse);
+					TextHelpers.sendMessage(player, Messages.locationAlreadyInUse);
 				}
 				return false;
 			}

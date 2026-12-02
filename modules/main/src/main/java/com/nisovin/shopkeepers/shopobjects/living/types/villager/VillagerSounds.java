@@ -17,26 +17,27 @@ import org.bukkit.scheduler.BukkitTask;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.ShopkeepersAPI;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
 import com.nisovin.shopkeepers.api.shopobjects.living.LivingShopObject;
-import com.nisovin.shopkeepers.api.ui.DefaultUITypes;
-import com.nisovin.shopkeepers.api.ui.UISession;
 import com.nisovin.shopkeepers.config.Settings;
-import com.nisovin.shopkeepers.debug.DebugOptions;
+import com.nisovin.shopkeepers.debug.SKDebugOptions;
 import com.nisovin.shopkeepers.shopobjects.AbstractShopObject;
 import com.nisovin.shopkeepers.shopobjects.living.SKLivingShopObject;
+import com.nisovin.shopkeepers.ui.SKDefaultUITypes;
 import com.nisovin.shopkeepers.ui.trading.Trade;
 import com.nisovin.shopkeepers.ui.trading.TradingContext;
 import com.nisovin.shopkeepers.ui.trading.TradingListener;
-import com.nisovin.shopkeepers.util.bukkit.LocationUtils;
-import com.nisovin.shopkeepers.util.bukkit.Ticks;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.java.MathUtils;
-import com.nisovin.shopkeepers.util.java.TimeUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.logging.Log;
+
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.ui.UISessionManager;
+import de.blablubbabc.commons.ui.View;
+import de.blablubbabc.commons.util.bukkit.LocationUtils;
+import de.blablubbabc.commons.util.bukkit.Ticks;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.java.MathUtils;
+import de.blablubbabc.commons.util.java.TimeUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * Mimics the ambient and trading sound effects of vanilla villagers.
@@ -92,9 +93,9 @@ public class VillagerSounds extends TradingListener {
 	}
 
 	protected final boolean isShopkeeperTrading() {
-		return !ShopkeepersAPI.getUIRegistry().getUISessions(
+		return !UISessionManager.getInstance().getUISessionsForContext(
 				shopkeeper,
-				DefaultUITypes.TRADING()
+				SKDefaultUITypes.TRADING()
 		).isEmpty();
 	}
 
@@ -201,7 +202,7 @@ public class VillagerSounds extends TradingListener {
 			);
 		}
 
-		Log.debug(DebugOptions.regularTickActivities,
+		Log.debug(SKDebugOptions.REGULAR_TICK_ACTIVITIES,
 				() -> shopkeeper.getLogPrefix() + "Playing " + context + " sound: " + sound);
 	}
 
@@ -210,7 +211,7 @@ public class VillagerSounds extends TradingListener {
 	// afterwards. Similar as in vanilla Minecraft, this may even play a sound if none of the input
 	// or result items have actually changed.
 	@Override
-	public void onInventoryClick(UISession uiSession, InventoryClickEvent event) {
+	public void onInventoryClick(View view, InventoryClickEvent event) {
 		if (event.isCancelled()) return; // Ignore the cancelled inventory interaction
 
 		// We are only interested in interactions with the trading slots (inputs or result):
@@ -218,47 +219,47 @@ public class VillagerSounds extends TradingListener {
 		if (slot != INPUT_SLOT_1 && slot != INPUT_SLOT_2 && slot != RESULT_SLOT) return;
 		assert event.getClickedInventory() instanceof MerchantInventory;
 
-		this.onTradeInteraction(uiSession);
+		this.onTradeInteraction(view);
 	}
 
 	@Override
-	public void onTradeSelect(UISession uiSession, TradeSelectEvent event) {
+	public void onTradeSelect(View view, TradeSelectEvent event) {
 		assert event.getView().getTopInventory() instanceof MerchantInventory;
-		this.onTradeInteraction(uiSession);
+		this.onTradeInteraction(view);
 	}
 
-	private void onTradeInteraction(UISession uiSession) {
+	private void onTradeInteraction(View view) {
 		if (tradeInteractionTask != null) {
 			// We are already about to process another inventory interaction.
 			return;
 		}
 		tradeInteractionTask = Bukkit.getScheduler().runTask(
 				SKShopkeepersPlugin.getInstance(),
-				new ProcessTradeInteractionTask(uiSession)
+				new ProcessTradeInteractionTask(view)
 		);
 	}
 
 	private class ProcessTradeInteractionTask implements Runnable {
 
-		private final UISession uiSession;
+		private final View view;
 
-		private ProcessTradeInteractionTask(UISession uiSession) {
-			assert uiSession != null;
-			this.uiSession = uiSession;
+		private ProcessTradeInteractionTask(View view) {
+			assert view != null;
+			this.view = view;
 		}
 
 		@Override
 		public void run() {
 			tradeInteractionTask = null; // Reset the task
-			if (!uiSession.isValid()) return; // The UI session is no longer valid
+			if (!view.isValid()) return; // The UI session is no longer valid
 
-			onPostTradeInteraction(uiSession);
+			onPostTradeInteraction(view);
 		}
 	}
 
-	private void onPostTradeInteraction(UISession uiSession) {
-		assert uiSession.isValid();
-		Player player = uiSession.getPlayer();
+	private void onPostTradeInteraction(View view) {
+		assert view.isValid();
+		Player player = view.getPlayer();
 		MerchantInventory merchantInventory = (MerchantInventory) player.getOpenInventory().getTopInventory();
 
 		// We don't play any sound if there are no input items:

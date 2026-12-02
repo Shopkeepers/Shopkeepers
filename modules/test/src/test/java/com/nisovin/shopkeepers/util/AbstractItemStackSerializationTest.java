@@ -7,8 +7,9 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 import org.junit.Assert;
 import org.junit.Test;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.testutil.AbstractBukkitTest;
+
+import de.blablubbabc.commons.util.java.Unsafe;
 
 public abstract class AbstractItemStackSerializationTest<@Nullable S> extends AbstractBukkitTest {
 

@@ -20,19 +20,20 @@ import org.bukkit.scheduler.BukkitTask;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
-import com.nisovin.shopkeepers.api.util.ChunkCoords;
-import com.nisovin.shopkeepers.debug.DebugOptions;
+import com.nisovin.shopkeepers.debug.SKDebugOptions;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.shopkeeper.registry.SKShopkeeperRegistry;
 import com.nisovin.shopkeepers.shopkeeper.spawning.ShopkeeperSpawner;
 import com.nisovin.shopkeepers.shopkeeper.ticking.ShopkeeperTicker;
-import com.nisovin.shopkeepers.util.bukkit.MutableChunkCoords;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.logging.Log;
-import com.nisovin.shopkeepers.util.timer.Timer;
-import com.nisovin.shopkeepers.util.timer.Timings;
+
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.bukkit.ChunkCoords;
+import de.blablubbabc.commons.util.bukkit.MutableChunkCoords;
+import de.blablubbabc.commons.util.bukkit.TextUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
+import de.blablubbabc.commons.util.timer.Timer;
+import de.blablubbabc.commons.util.timer.Timings;
 
 /**
  * Updates and keeps track of chunk activations for chunks that contain shopkeepers.
@@ -275,13 +276,13 @@ public class ShopkeeperChunkActivator {
 		// that the server orders the chunk load and unload events consistently, and that we handle
 		// them correctly):
 		if (chunkData.isActive()) {
-			Log.debug(DebugOptions.shopkeeperActivation,
+			Log.debug(SKDebugOptions.SHOPKEEPER_ACTIVATION,
 					() -> "Detected chunk load for already active chunk: "
 							+ TextUtils.getChunkString(chunk)
 			);
 			return;
 		} else if (chunkData.isActivationDelayed()) {
-			Log.debug(DebugOptions.shopkeeperActivation,
+			Log.debug(SKDebugOptions.SHOPKEEPER_ACTIVATION,
 					() -> "Detected chunk load for chunk with already delayed activation: "
 							+ TextUtils.getChunkString(chunk)
 			);
@@ -419,14 +420,14 @@ public class ShopkeeperChunkActivator {
 				// deferredChunkActivations queue (e.g. when multiple chunks are activated in a
 				// single batch, they are all marked as 'should-be-active', but not added to the
 				// deferred chunk activations queue).
-				Log.debug(DebugOptions.shopkeeperActivation,
+				Log.debug(SKDebugOptions.SHOPKEEPER_ACTIVATION,
 						() -> "Ignoring activation request of chunk " + chunkCoords
 								+ ": The chunk is already pending activation.");
 				return;
 			}
 			assert !this.isActivationDeferred(chunkData);
 
-			Log.debug(DebugOptions.shopkeeperActivation,
+			Log.debug(SKDebugOptions.SHOPKEEPER_ACTIVATION,
 					() -> "Another chunk activation is already in progress. "
 							+ "Deferring activation of chunk " + chunkCoords);
 			deferredChunkActivations.add(chunkData);
@@ -442,7 +443,7 @@ public class ShopkeeperChunkActivator {
 		// Get the chunk shopkeepers:
 		Collection<? extends AbstractShopkeeper> shopkeepers = shopkeeperRegistry.getShopkeepersInChunkSnapshot(chunkCoords);
 
-		Log.debug(DebugOptions.shopkeeperActivation,
+		Log.debug(SKDebugOptions.SHOPKEEPER_ACTIVATION,
 				() -> "Activating " + shopkeepers.size() + " shopkeepers in chunk "
 						+ TextUtils.getChunkString(chunkCoords)
 		);
@@ -539,7 +540,7 @@ public class ShopkeeperChunkActivator {
 		// Get the chunk shopkeepers:
 		Collection<? extends AbstractShopkeeper> shopkeepers = shopkeeperRegistry.getShopkeepersInChunkSnapshot(chunkCoords);
 
-		Log.debug(DebugOptions.shopkeeperActivation,
+		Log.debug(SKDebugOptions.SHOPKEEPER_ACTIVATION,
 				() -> "Deactivating " + shopkeepers.size() + " shopkeepers in chunk "
 						+ TextUtils.getChunkString(chunkCoords)
 		);
@@ -608,7 +609,7 @@ public class ShopkeeperChunkActivator {
 		int shopkeeperCount = shopkeeperRegistry.getShopkeepersInWorld(worldName).size();
 		if (shopkeeperCount == 0) return; // There are no shopkeepers in this world
 
-		Log.debug(DebugOptions.shopkeeperActivation,
+		Log.debug(SKDebugOptions.SHOPKEEPER_ACTIVATION,
 				() -> "Activating " + shopkeeperCount + " shopkeepers in world '" + worldName + "'"
 		);
 
@@ -659,7 +660,7 @@ public class ShopkeeperChunkActivator {
 		int shopkeeperCount = shopkeeperRegistry.getShopkeepersInWorld(worldName).size();
 		if (shopkeeperCount == 0) return; // There are no shopkeepers in this world
 
-		Log.debug(DebugOptions.shopkeeperActivation,
+		Log.debug(SKDebugOptions.SHOPKEEPER_ACTIVATION,
 				() -> "Deactivating " + shopkeeperCount + " shopkeepers in world '" + worldName + "'"
 		);
 

@@ -3,7 +3,7 @@ package com.nisovin.shopkeepers.ui.trading;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.TradeSelectEvent;
 
-import com.nisovin.shopkeepers.api.ui.UISession;
+import de.blablubbabc.commons.ui.View;
 
 /**
  * {@link TradingListener}s can be registered via
@@ -16,24 +16,24 @@ public abstract class TradingListener {
 	 * This is called very early, prior to the {@link TradingViewProvider}'s own processing, for
 	 * every {@link InventoryClickEvent} forwarded to the {@link TradingViewProvider}.
 	 * 
-	 * @param uiSession
-	 *            the {@link UISession}, not <code>null</code>
+	 * @param view
+	 *            the {@link View}, not <code>null</code>
 	 * @param event
 	 *            the inventory click event, not <code>null</code>
 	 */
-	public void onInventoryClick(UISession uiSession, InventoryClickEvent event) {
+	public void onInventoryClick(View view, InventoryClickEvent event) {
 	}
 
 	/**
 	 * This is called very early, prior to the {@link TradingViewProvider}'s own processing, for
 	 * every {@link TradeSelectEvent} forwarded to the {@link TradingViewProvider}.
 	 * 
-	 * @param uiSession
-	 *            the {@link UISession}, not <code>null</code>
+	 * @param view
+	 *            the {@link View}, not <code>null</code>
 	 * @param event
 	 *            the trade select event, not <code>null</code>
 	 */
-	public void onTradeSelect(UISession uiSession, TradeSelectEvent event) {
+	public void onTradeSelect(View view, TradeSelectEvent event) {
 	}
 
 	/**

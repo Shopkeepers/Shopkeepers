@@ -3,10 +3,11 @@ package com.nisovin.shopkeepers.config.migration;
 import java.util.Arrays;
 import java.util.List;
 
-import com.nisovin.shopkeepers.config.lib.ConfigLoadException;
-import com.nisovin.shopkeepers.util.data.container.DataContainer;
-import com.nisovin.shopkeepers.util.java.ConversionUtils;
-import com.nisovin.shopkeepers.util.logging.Log;
+import de.blablubbabc.commons.config.ConfigLoadException;
+import de.blablubbabc.commons.config.migration.ConfigMigration;
+import de.blablubbabc.commons.data.container.DataContainer;
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.java.ConversionUtils;
 
 public class ConfigMigrations {
 

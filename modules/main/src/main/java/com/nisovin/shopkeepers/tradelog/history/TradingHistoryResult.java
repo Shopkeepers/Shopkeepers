@@ -3,7 +3,8 @@ package com.nisovin.shopkeepers.tradelog.history;
 import java.util.List;
 
 import com.nisovin.shopkeepers.tradelog.data.TradeRecord;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.util.java.Validate;
 
 public class TradingHistoryResult {
 

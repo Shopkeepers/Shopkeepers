@@ -20,25 +20,27 @@ import com.nisovin.shopkeepers.api.shopkeeper.player.PlayerShopkeeper;
 import com.nisovin.shopkeepers.api.shopkeeper.player.members.DefaultPlayerShopAccessLevels;
 import com.nisovin.shopkeepers.api.shopkeeper.player.members.PlayerShopAccessLevel;
 import com.nisovin.shopkeepers.api.shopkeeper.player.members.PlayerShopMember;
-import com.nisovin.shopkeepers.api.ui.DefaultUITypes;
 import com.nisovin.shopkeepers.api.user.User;
 import com.nisovin.shopkeepers.commands.util.UserArgumentUtils;
 import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.player.AbstractPlayerShopkeeper;
 import com.nisovin.shopkeepers.shopkeeper.player.members.SKPlayerShopAccessLevel;
-import com.nisovin.shopkeepers.ui.confirmations.ConfirmationUI;
-import com.nisovin.shopkeepers.ui.confirmations.ConfirmationUIState;
-import com.nisovin.shopkeepers.ui.lib.UIState;
-import com.nisovin.shopkeepers.ui.lib.View;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.inventory.ChestLayout;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.java.CollectionUtils;
-import com.nisovin.shopkeepers.util.java.ConversionUtils;
-import com.nisovin.shopkeepers.util.java.StringUtils;
+import com.nisovin.shopkeepers.ui.SKDefaultUITypes;
+import com.nisovin.shopkeepers.ui.SKView;
 
-public class PlayerShopMembersEditorView extends View {
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.ui.UIState;
+import de.blablubbabc.commons.ui.confirmations.ConfirmationUI;
+import de.blablubbabc.commons.ui.confirmations.ConfirmationUIState;
+import de.blablubbabc.commons.util.bukkit.TextUtils;
+import de.blablubbabc.commons.util.inventory.ChestLayout;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.java.CollectionUtils;
+import de.blablubbabc.commons.util.java.ConversionUtils;
+import de.blablubbabc.commons.util.java.StringUtils;
+
+public class PlayerShopMembersEditorView extends SKView {
 
 	// Reserve two inventory rows for potential future additions (page navigation or additional
 	// buttons).
@@ -197,7 +199,7 @@ public class PlayerShopMembersEditorView extends View {
 			SKShopkeepersPlugin.getInstance().getChatInput().request(player, message -> {
 				this.addShopMember(shopkeeper, player, message);
 			});
-			TextUtils.sendMessage(player, Messages.enterNewShopMember);
+			TextHelpers.sendMessage(player, Messages.enterNewShopMember);
 		});
 	}
 
@@ -210,7 +212,7 @@ public class PlayerShopMembersEditorView extends View {
 		normalizedInput = TextUtils.stripColor(normalizedInput);
 
 		if (input.isEmpty() || input.equals("!")) {
-			TextUtils.sendMessage(player, Messages.textInputAborted);
+			TextHelpers.sendMessage(player, Messages.textInputAborted);
 			return;
 		}
 
@@ -226,7 +228,7 @@ public class PlayerShopMembersEditorView extends View {
 		}
 
 		if (shopkeeper.isOwner(targetUser.getUniqueId())) {
-			TextUtils.sendMessage(player, Messages.cannotAddShopMemberAlreadyOwner,
+			TextHelpers.sendMessage(player, Messages.cannotAddShopMemberAlreadyOwner,
 					"player_name", targetUser.getName()
 			);
 			return;
@@ -234,7 +236,7 @@ public class PlayerShopMembersEditorView extends View {
 
 		// Also accounts for the shop owner:
 		if (shopkeeper.isMember(targetUser.getUniqueId())) {
-			TextUtils.sendMessage(player, Messages.cannotAddShopMemberAlreadyMember,
+			TextHelpers.sendMessage(player, Messages.cannotAddShopMemberAlreadyMember,
 					"player_name", targetUser.getName()
 			);
 			return;
@@ -247,7 +249,7 @@ public class PlayerShopMembersEditorView extends View {
 				DefaultPlayerShopAccessLevels.CONTAINER()
 		);
 
-		TextUtils.sendMessage(player, Messages.shopMemberAdded,
+		TextHelpers.sendMessage(player, Messages.shopMemberAdded,
 				"member_name", targetUser.getName()
 		);
 
@@ -272,13 +274,13 @@ public class PlayerShopMembersEditorView extends View {
 
 		// Players with full access rights: Prevent editing their own membership.
 		if (memberId.equals(player.getUniqueId())) {
-			TextUtils.sendMessage(player, Messages.cannotEditShopMemberSelf);
+			TextHelpers.sendMessage(player, Messages.cannotEditShopMemberSelf);
 			return;
 		}
 
 		// The shop shop members or owner might have changed in the meantime:
 		if (shopkeeper.isOwner(memberId) || !shopkeeper.isMember(memberId)) {
-			TextUtils.sendMessage(player, Messages.cannotEditShopMemberNoLongerAMember);
+			TextHelpers.sendMessage(player, Messages.cannotEditShopMemberNoLongerAMember);
 			this.updateAllViews();
 			return;
 		}
@@ -304,7 +306,7 @@ public class PlayerShopMembersEditorView extends View {
 			// Close any open view for the affected shop member:
 			var memberPlayer = member.getUser().getPlayer();
 			if (memberPlayer != null && shopkeeper.closeView(memberPlayer)) {
-				TextUtils.sendMessage(player, Messages.yourShopMembershipHasChanged);
+				TextHelpers.sendMessage(player, Messages.yourShopMembershipHasChanged);
 			}
 
 			// Call event:
@@ -334,14 +336,14 @@ public class PlayerShopMembersEditorView extends View {
 					if (!player.isValid()) return;
 					if (!shopkeeper.isValid()) {
 						// The shopkeeper has already been removed in the meantime.
-						TextUtils.sendMessage(player, Messages.shopNoLongerExists);
+						TextHelpers.sendMessage(player, Messages.shopNoLongerExists);
 						return;
 					}
 
 					// The player's access permission might have changed in the meantime:
 					// Freshly retrieve the view provider, because it might have changed in the
 					// meantime:
-					var viewProvider = shopkeeper.getViewProvider(DefaultUITypes.SHOP_MEMBERS_EDITOR());
+					var viewProvider = shopkeeper.getViewProvider(SKDefaultUITypes.SHOP_MEMBERS_EDITOR());
 					if (viewProvider == null || !viewProvider.canAccess(player, false)) {
 						return;
 					}
@@ -350,7 +352,7 @@ public class PlayerShopMembersEditorView extends View {
 
 					// The shop shop members or owner might have changed in the meantime:
 					if (shopkeeper.isOwner(memberId) || !shopkeeper.isMember(memberId)) {
-						TextUtils.sendMessage(player, Messages.cannotEditShopMemberNoLongerAMember);
+						TextHelpers.sendMessage(player, Messages.cannotEditShopMemberNoLongerAMember);
 						return;
 					}
 
@@ -360,10 +362,10 @@ public class PlayerShopMembersEditorView extends View {
 					// Close any open view for the affected shop member:
 					var memberPlayer = member.getUser().getPlayer();
 					if (memberPlayer != null && shopkeeper.closeView(memberPlayer)) {
-						TextUtils.sendMessage(memberPlayer, Messages.yourShopMembershipHasChanged);
+						TextHelpers.sendMessage(memberPlayer, Messages.yourShopMembershipHasChanged);
 					}
 
-					TextUtils.sendMessage(player, Messages.shopMemberRemoved,
+					TextHelpers.sendMessage(player, Messages.shopMemberRemoved,
 							"member_name", member.getUser().getName()
 					);
 

@@ -15,14 +15,16 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.user.User;
 import com.nisovin.shopkeepers.commands.arguments.AmbiguousUserNameHandler;
-import com.nisovin.shopkeepers.commands.lib.util.ObjectMatcher;
-import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.user.SKUser;
-import com.nisovin.shopkeepers.util.bukkit.EntityUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.java.StreamUtils;
-import com.nisovin.shopkeepers.util.java.StringUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.commands.CommandMessages;
+import de.blablubbabc.commons.commands.util.ObjectMatcher;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.bukkit.EntityUtils;
+import de.blablubbabc.commons.util.bukkit.TextUtils;
+import de.blablubbabc.commons.util.java.StreamUtils;
+import de.blablubbabc.commons.util.java.StringUtils;
+import de.blablubbabc.commons.util.java.Validate;
 
 public final class UserArgumentUtils {
 
@@ -321,7 +323,7 @@ public final class UserArgumentUtils {
 		if (ambiguousUserNameHandler.isInputAmbiguous()) {
 			var errorMsg = ambiguousUserNameHandler.getErrorMsg();
 			assert errorMsg != null;
-			TextUtils.sendMessage(sender, errorMsg);
+			TextHelpers.sendMessage(sender, errorMsg);
 			return true;
 		}
 
@@ -341,7 +343,7 @@ public final class UserArgumentUtils {
 		if (userUniqueId != null) {
 			var user = findUser(userUniqueId);
 			if (user == null) {
-				TextUtils.sendMessage(sender, Messages.commandPlayerArgumentInvalid,
+				TextHelpers.sendMessage(sender, CommandMessages.commandPlayerArgumentInvalid,
 						"argument", userUniqueId.toString()
 				);
 				return null;
@@ -361,7 +363,7 @@ public final class UserArgumentUtils {
 		// Also checks for offline players:
 		var matchingUsers = UserNameMatcher.EXACT.match(userName, true).toList();
 		if (matchingUsers.isEmpty()) {
-			TextUtils.sendMessage(sender, Messages.commandPlayerArgumentInvalid,
+			TextHelpers.sendMessage(sender, CommandMessages.commandPlayerArgumentInvalid,
 					"argument", userName
 			);
 			return null;

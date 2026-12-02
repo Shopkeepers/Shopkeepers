@@ -7,16 +7,17 @@ import java.util.stream.Stream;
 import org.bukkit.command.CommandSender;
 
 import com.nisovin.shopkeepers.api.ShopkeepersAPI;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.argument.filter.ArgumentFilter;
-import com.nisovin.shopkeepers.commands.lib.arguments.IntegerArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.ObjectIdArgument;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
 import com.nisovin.shopkeepers.commands.util.ShopkeeperArgumentUtils;
 import com.nisovin.shopkeepers.commands.util.ShopkeeperArgumentUtils.TargetShopkeeperFilter;
-import com.nisovin.shopkeepers.util.java.ConversionUtils;
+
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.argument.filter.ArgumentFilter;
+import de.blablubbabc.commons.commands.arguments.IntegerArgument;
+import de.blablubbabc.commons.commands.arguments.ObjectIdArgument;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.util.java.ConversionUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 /**
  * Provides suggestions for the ids of existing shopkeepers.

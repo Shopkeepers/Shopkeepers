@@ -1,7 +1,7 @@
 package com.nisovin.shopkeepers.tradelog.history;
 
-import com.nisovin.shopkeepers.util.java.Range;
-import com.nisovin.shopkeepers.util.java.Validate;
+import de.blablubbabc.commons.util.java.Range;
+import de.blablubbabc.commons.util.java.Validate;
 
 public class TradingHistoryRequest {
 

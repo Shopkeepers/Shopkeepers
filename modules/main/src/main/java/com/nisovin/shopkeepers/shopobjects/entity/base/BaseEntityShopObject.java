@@ -17,31 +17,32 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopCreationData;
 import com.nisovin.shopkeepers.api.shopobjects.entity.EntityShopObject;
-import com.nisovin.shopkeepers.api.util.ChunkCoords;
 import com.nisovin.shopkeepers.compat.Compat;
 import com.nisovin.shopkeepers.config.Settings;
-import com.nisovin.shopkeepers.debug.DebugOptions;
-import com.nisovin.shopkeepers.debug.events.DebugListener;
-import com.nisovin.shopkeepers.debug.events.EventDebugListener;
+import com.nisovin.shopkeepers.debug.SKDebugOptions;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.shopobjects.ShopObjectData;
 import com.nisovin.shopkeepers.shopobjects.ShopkeeperMetadata;
 import com.nisovin.shopkeepers.shopobjects.entity.AbstractEntityShopObject;
 import com.nisovin.shopkeepers.ui.editor.Button;
-import com.nisovin.shopkeepers.util.annotations.ReadWrite;
-import com.nisovin.shopkeepers.util.bukkit.EntityUtils;
-import com.nisovin.shopkeepers.util.bukkit.LocationUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.bukkit.Ticks;
-import com.nisovin.shopkeepers.util.bukkit.WorldUtils;
-import com.nisovin.shopkeepers.util.data.serialization.InvalidDataException;
-import com.nisovin.shopkeepers.util.java.CyclicCounter;
-import com.nisovin.shopkeepers.util.java.RateLimiter;
-import com.nisovin.shopkeepers.util.logging.Log;
+
+import de.blablubbabc.commons.annotations.ReadWrite;
+import de.blablubbabc.commons.data.serialization.InvalidDataException;
+import de.blablubbabc.commons.debug.events.DebugListener;
+import de.blablubbabc.commons.debug.events.EventDebugListener;
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.bukkit.ChunkCoords;
+import de.blablubbabc.commons.util.bukkit.EntityUtils;
+import de.blablubbabc.commons.util.bukkit.LocationUtils;
+import de.blablubbabc.commons.util.bukkit.TextUtils;
+import de.blablubbabc.commons.util.bukkit.Ticks;
+import de.blablubbabc.commons.util.bukkit.WorldUtils;
+import de.blablubbabc.commons.util.java.CyclicCounter;
+import de.blablubbabc.commons.util.java.RateLimiter;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 /**
  * Extension of {@link AbstractEntityShopObject} with additional common entity spawning and setup
@@ -481,7 +482,7 @@ public abstract class BaseEntityShopObject<E extends Entity>
 		super.onTick();
 		if (checkLimiter.request()) {
 			if (this.isSpawningScheduled()) {
-				Log.debug(DebugOptions.regularTickActivities, () -> shopkeeper.getLogPrefix()
+				Log.debug(SKDebugOptions.REGULAR_TICK_ACTIVITIES, () -> shopkeeper.getLogPrefix()
 						+ "Spawning is scheduled. Skipping entity check.");
 				return;
 			}
@@ -540,9 +541,10 @@ public abstract class BaseEntityShopObject<E extends Entity>
 			Location shopkeeperLocation = shopkeeper.getLocation();
 			if (shopkeeperLocation != null
 					&& LocationUtils.getWorld(shopkeeperLocation).getDifficulty() == Difficulty.PEACEFUL) {
-				Log.debug(DebugOptions.regularTickActivities, () -> shopkeeper.getLocatedLogPrefix()
-						+ this.getEntityType() + " is missing. "
-						+ "Skipping respawn attempt due to peaceful difficulty.");
+				Log.debug(SKDebugOptions.REGULAR_TICK_ACTIVITIES,
+						() -> shopkeeper.getLocatedLogPrefix()
+								+ this.getEntityType() + " is missing. "
+								+ "Skipping respawn attempt due to peaceful difficulty.");
 				return false;
 			} else {
 				skipRespawnAttemptsIfPeaceful = false;
@@ -625,7 +627,7 @@ public abstract class BaseEntityShopObject<E extends Entity>
 			// the entity at the center of the spawn block, this ensures that we teleport it back
 			// into place whenever it changes its block.
 			// Teleport back:
-			Log.debug(DebugOptions.regularTickActivities, () -> shopkeeper.getLocatedLogPrefix()
+			Log.debug(SKDebugOptions.REGULAR_TICK_ACTIVITIES, () -> shopkeeper.getLocatedLogPrefix()
 					+ "Entity moved (" + TextUtils.getLocationString(entityLoc)
 					+ "). Teleporting back.");
 			// We freshly determine a potentially new spawn location:

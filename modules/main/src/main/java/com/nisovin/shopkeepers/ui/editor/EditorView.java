@@ -14,17 +14,18 @@ import org.bukkit.inventory.InventoryView;
 import org.bukkit.inventory.ItemStack;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
-import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
 import com.nisovin.shopkeepers.shopkeeper.TradingRecipeDraft;
-import com.nisovin.shopkeepers.ui.lib.UISessionManager;
-import com.nisovin.shopkeepers.ui.lib.UIState;
-import com.nisovin.shopkeepers.ui.lib.View;
+import com.nisovin.shopkeepers.ui.SKView;
 import com.nisovin.shopkeepers.ui.villager.editor.VillagerEditorView;
-import com.nisovin.shopkeepers.util.annotations.ReadOnly;
-import com.nisovin.shopkeepers.util.inventory.InventoryViewUtils;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.annotations.ReadOnly;
+import de.blablubbabc.commons.ui.UISessionManager;
+import de.blablubbabc.commons.ui.UIState;
+import de.blablubbabc.commons.util.inventory.InventoryViewUtils;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * Base class for editor UIs that support editing multiple pages of trades and offer additional
@@ -32,7 +33,7 @@ import com.nisovin.shopkeepers.util.java.Validate;
  * <p>
  * For example used by {@link ShopkeeperEditorView} and {@link VillagerEditorView}.
  */
-public abstract class EditorView extends View {
+public abstract class EditorView extends SKView {
 
 	protected static final String AREA_BUTTONS = "buttons";
 

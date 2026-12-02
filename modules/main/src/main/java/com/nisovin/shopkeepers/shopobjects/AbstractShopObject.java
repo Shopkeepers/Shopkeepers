@@ -27,19 +27,20 @@ import com.nisovin.shopkeepers.shopkeeper.registry.ShopObjectRegistry;
 import com.nisovin.shopkeepers.shopkeeper.spawning.ShopkeeperSpawnState;
 import com.nisovin.shopkeepers.ui.editor.Button;
 import com.nisovin.shopkeepers.ui.editor.ShopkeeperEditorLayout;
-import com.nisovin.shopkeepers.util.annotations.ReadWrite;
-import com.nisovin.shopkeepers.util.bukkit.BlockFaceUtils;
-import com.nisovin.shopkeepers.util.bukkit.LocationUtils;
-import com.nisovin.shopkeepers.util.data.property.BasicProperty;
-import com.nisovin.shopkeepers.util.data.property.Property;
-import com.nisovin.shopkeepers.util.data.property.validation.java.StringValidators;
-import com.nisovin.shopkeepers.util.data.property.value.PropertyValue;
-import com.nisovin.shopkeepers.util.data.property.value.PropertyValuesHolder;
-import com.nisovin.shopkeepers.util.data.serialization.DataSerializer;
-import com.nisovin.shopkeepers.util.data.serialization.InvalidDataException;
-import com.nisovin.shopkeepers.util.data.serialization.java.BooleanSerializers;
-import com.nisovin.shopkeepers.util.data.serialization.java.StringSerializers;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.annotations.ReadWrite;
+import de.blablubbabc.commons.data.property.BasicProperty;
+import de.blablubbabc.commons.data.property.Property;
+import de.blablubbabc.commons.data.property.validation.java.StringValidators;
+import de.blablubbabc.commons.data.property.value.PropertyValue;
+import de.blablubbabc.commons.data.property.value.PropertyValuesHolder;
+import de.blablubbabc.commons.data.serialization.DataSerializer;
+import de.blablubbabc.commons.data.serialization.InvalidDataException;
+import de.blablubbabc.commons.data.serialization.java.BooleanSerializers;
+import de.blablubbabc.commons.data.serialization.java.StringSerializers;
+import de.blablubbabc.commons.util.bukkit.BlockFaceUtils;
+import de.blablubbabc.commons.util.bukkit.LocationUtils;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * Abstract base class for all shop object implementations.

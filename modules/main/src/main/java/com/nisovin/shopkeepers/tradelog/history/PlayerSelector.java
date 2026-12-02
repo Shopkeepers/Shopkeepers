@@ -4,7 +4,7 @@ import java.util.UUID;
 
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.util.java.Validate;
+import de.blablubbabc.commons.util.java.Validate;
 
 public interface PlayerSelector {
 

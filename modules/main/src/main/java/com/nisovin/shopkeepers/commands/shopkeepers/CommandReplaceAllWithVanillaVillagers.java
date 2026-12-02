@@ -16,26 +16,27 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
-import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
-import com.nisovin.shopkeepers.api.shopkeeper.TradingRecipe;
 import com.nisovin.shopkeepers.api.shopkeeper.player.PlayerShopkeeper;
 import com.nisovin.shopkeepers.commands.Confirmations;
-import com.nisovin.shopkeepers.commands.lib.Command;
-import com.nisovin.shopkeepers.commands.lib.CommandException;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
 import com.nisovin.shopkeepers.compat.Compat;
 import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
+import com.nisovin.shopkeepers.shopkeeper.SKTradingRecipe;
 import com.nisovin.shopkeepers.shopkeeper.registry.SKShopkeeperRegistry;
 import com.nisovin.shopkeepers.shopobjects.AbstractShopObject;
 import com.nisovin.shopkeepers.shopobjects.living.types.VillagerShop;
-import com.nisovin.shopkeepers.util.bukkit.MerchantUtils;
-import com.nisovin.shopkeepers.util.bukkit.PermissionUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.logging.Log;
+import com.nisovin.shopkeepers.util.bukkit.SKMerchantUtils;
+
+import de.blablubbabc.commons.commands.Command;
+import de.blablubbabc.commons.commands.CommandException;
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.bukkit.PermissionUtils;
+import de.blablubbabc.commons.util.bukkit.TextUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 class CommandReplaceAllWithVanillaVillagers extends Command {
 
@@ -78,7 +79,7 @@ class CommandReplaceAllWithVanillaVillagers extends Command {
 
 		int shopsCount = shopkeeperRegistry.getAllShopkeepers().size();
 		if (shopsCount == 0) {
-			TextUtils.sendMessage(sender, Messages.noShopsFound);
+			TextHelpers.sendMessage(sender, Messages.noShopsFound);
 			return;
 		}
 
@@ -86,17 +87,17 @@ class CommandReplaceAllWithVanillaVillagers extends Command {
 		confirmations.awaitConfirmation(sender, () -> replaceAllShopsWithVillagers(sender));
 
 		// Inform the player on how to confirm the action:
-		TextUtils.sendMessage(sender, Messages.confirmReplaceAllShopsWithVanillaVillagers,
+		TextHelpers.sendMessage(sender, Messages.confirmReplaceAllShopsWithVanillaVillagers,
 				"shopsCount", shopsCount
 		);
 		// TODO Add clickable command suggestion?
-		TextUtils.sendMessage(sender, Messages.confirmationRequired);
+		TextHelpers.sendMessage(sender, Messages.confirmationRequired);
 	}
 
 	private void replaceAllShopsWithVillagers(CommandSender sender) {
 		List<? extends AbstractShopkeeper> shopkeepers = new ArrayList<>(shopkeeperRegistry.getAllShopkeepers());
 		if (shopkeepers.isEmpty()) {
-			TextUtils.sendMessage(sender, Messages.noShopsFound);
+			TextHelpers.sendMessage(sender, Messages.noShopsFound);
 			return;
 		}
 
@@ -138,11 +139,11 @@ class CommandReplaceAllWithVanillaVillagers extends Command {
 
 		// Print the result messages:
 		if (invalidShops > 0) {
-			TextUtils.sendMessage(sender, Messages.shopsAlreadyRemoved,
+			TextHelpers.sendMessage(sender, Messages.shopsAlreadyRemoved,
 					"shopsCount", invalidShops
 			);
 		}
-		TextUtils.sendMessage(sender, Messages.allShopsReplacedWithVanillaVillagers,
+		TextHelpers.sendMessage(sender, Messages.allShopsReplacedWithVanillaVillagers,
 				"adminShopsCount", deletedAdminShopsCount,
 				"playerShopsCount", deletedPlayerShopsCount,
 				"skippedShopsCount", skippedShopsCount
@@ -218,7 +219,7 @@ class CommandReplaceAllWithVanillaVillagers extends Command {
 	}
 
 	// Similar preparations as when spawning a villager shopkeeper:
-	private void prepareEntity(Villager entity, Shopkeeper shopkeeper) {
+	private void prepareEntity(Villager entity, AbstractShopkeeper shopkeeper) {
 		// Apply name:
 		this.applyName(entity, shopkeeper.getName());
 
@@ -273,9 +274,9 @@ class CommandReplaceAllWithVanillaVillagers extends Command {
 		}
 	}
 
-	private void applyTradingRecipes(Villager entity, Shopkeeper shopkeeper) {
-		List<? extends TradingRecipe> tradingRecipes = shopkeeper.getTradingRecipes(null);
-		List<MerchantRecipe> merchantRecipes = MerchantUtils.createMerchantRecipes(tradingRecipes);
+	private void applyTradingRecipes(Villager entity, AbstractShopkeeper shopkeeper) {
+		List<? extends SKTradingRecipe> tradingRecipes = shopkeeper.getTradingRecipes(null);
+		List<MerchantRecipe> merchantRecipes = SKMerchantUtils.createMerchantRecipes(tradingRecipes);
 		entity.setRecipes(merchantRecipes);
 	}
 }

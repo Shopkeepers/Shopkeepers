@@ -8,19 +8,20 @@ import org.bukkit.inventory.ItemStack;
 import com.nisovin.shopkeepers.api.ShopkeepersAPI;
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.shopkeeper.player.PlayerShopkeeper;
-import com.nisovin.shopkeepers.commands.lib.CommandException;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.arguments.StringArgument;
-import com.nisovin.shopkeepers.commands.lib.commands.PlayerCommand;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
 import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.currency.Currencies;
 import com.nisovin.shopkeepers.currency.Currency;
 import com.nisovin.shopkeepers.lang.Messages;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
 import com.nisovin.shopkeepers.util.inventory.ItemData;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.java.StringUtils;
+
+import de.blablubbabc.commons.commands.CommandException;
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.PlayerCommand;
+import de.blablubbabc.commons.commands.arguments.StringArgument;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.java.StringUtils;
 
 class CommandSetCurrency extends PlayerCommand {
 
@@ -50,7 +51,7 @@ class CommandSetCurrency extends PlayerCommand {
 		if (currencyType != null) {
 			currency = Currencies.getById(StringUtils.normalize(currencyType));
 			if (currency == null) {
-				TextUtils.sendMessage(player, Messages.unknownCurrency, "currency", currencyType);
+				TextHelpers.sendMessage(player, Messages.unknownCurrency, "currency", currencyType);
 				return;
 			}
 		} else {
@@ -63,7 +64,7 @@ class CommandSetCurrency extends PlayerCommand {
 
 		// Note: The high currency item can be set to AIR to disable the high currency.
 		if (baseCurrency && ItemUtils.isEmpty(newCurrencyItem)) {
-			TextUtils.sendMessage(player, Messages.mustHoldItemInMainHand);
+			TextHelpers.sendMessage(player, Messages.mustHoldItemInMainHand);
 			return;
 		}
 
@@ -88,7 +89,7 @@ class CommandSetCurrency extends PlayerCommand {
 		Settings.onSettingsChanged();
 		Settings.saveConfig();
 
-		TextUtils.sendMessage(player, Messages.currencyItemSetToMainHandItem,
+		TextHelpers.sendMessage(player, Messages.currencyItemSetToMainHandItem,
 				"currency", currency.getDisplayName(),
 				"currencyId", currency.getId());
 	}

@@ -14,21 +14,22 @@ import org.bukkit.event.HandlerList;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
-import com.nisovin.shopkeepers.api.util.ChunkCoords;
 import com.nisovin.shopkeepers.config.Settings;
-import com.nisovin.shopkeepers.debug.DebugOptions;
+import com.nisovin.shopkeepers.debug.SKDebugOptions;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.shopkeeper.activation.ShopkeeperChunkActivator;
 import com.nisovin.shopkeepers.shopkeeper.registry.SKShopkeeperRegistry;
 import com.nisovin.shopkeepers.shopkeeper.spawning.ShopkeeperSpawnState.State;
 import com.nisovin.shopkeepers.shopobjects.AbstractShopObject;
 import com.nisovin.shopkeepers.shopobjects.AbstractShopObjectType;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.logging.Log;
-import com.nisovin.shopkeepers.util.taskqueue.TaskQueueStatistics;
+
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.bukkit.ChunkCoords;
+import de.blablubbabc.commons.util.bukkit.TextUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
+import de.blablubbabc.commons.util.taskqueue.TaskQueueStatistics;
 
 /**
  * Responsible for the spawning of shopkeepers.
@@ -277,14 +278,16 @@ public class ShopkeeperSpawner {
 		if (worldData.isWorldSaveRespawnPending() && shopObjectType.mustDespawnDuringWorldSave()) {
 			SpawnResult result;
 			if (alreadySpawned) {
-				Log.debug(DebugOptions.shopkeeperActivation, () -> shopkeeper.getLocatedLogPrefix()
-						+ "Despawn due to pending respawn after world save.");
+				Log.debug(SKDebugOptions.SHOPKEEPER_ACTIVATION,
+						() -> shopkeeper.getLocatedLogPrefix()
+								+ "Despawn due to pending respawn after world save.");
 				// Note: This also updates the shopkeeper's spawn state.
 				this.doDespawnShopkeeper(shopkeeper);
 				result = SpawnResult.DESPAWNED_AND_AWAITING_WORLD_SAVE_RESPAWN;
 			} else {
-				Log.debug(DebugOptions.shopkeeperActivation, () -> shopkeeper.getLocatedLogPrefix()
-						+ "Skipping spawning due to pending respawn after world save.");
+				Log.debug(SKDebugOptions.SHOPKEEPER_ACTIVATION,
+						() -> shopkeeper.getLocatedLogPrefix()
+								+ "Skipping spawning due to pending respawn after world save.");
 				result = SpawnResult.AWAITING_WORLD_SAVE_RESPAWN;
 			}
 
@@ -394,7 +397,7 @@ public class ShopkeeperSpawner {
 		// TODO Handle dynamic disabling of shop object types by despawning the corresponding shop
 		// objects.
 		if (!shopObjectType.isEnabled()) {
-			Log.debug(DebugOptions.shopkeeperActivation, () -> shopkeeper.getLogPrefix()
+			Log.debug(SKDebugOptions.SHOPKEEPER_ACTIVATION, () -> shopkeeper.getLogPrefix()
 					+ "Object type '" + shopObjectType.getIdentifier()
 					+ "' is disabled. Skipping spawning.");
 			return false;
@@ -484,7 +487,7 @@ public class ShopkeeperSpawner {
 		if (shopkeepers.isEmpty()) return;
 		if (!shopkeeperRegistry.isChunkActive(chunkCoords)) return;
 
-		Log.debug(DebugOptions.shopkeeperActivation,
+		Log.debug(SKDebugOptions.SHOPKEEPER_ACTIVATION,
 				() -> "Spawning " + shopkeepers.size() + " shopkeepers in chunk "
 						+ TextUtils.getChunkString(chunkCoords)
 						+ (spawnReason.isEmpty() ? "" : " (" + spawnReason + ")")
@@ -560,12 +563,12 @@ public class ShopkeeperSpawner {
 		}
 
 		int spawnedFinal = spawned;
-		Log.debug(DebugOptions.shopkeeperActivation,
+		Log.debug(SKDebugOptions.SHOPKEEPER_ACTIVATION,
 				() -> "  Actually spawned: " + spawnedFinal + (spawnImmediately ? "" : " (queued)"));
 
 		if (awaitingWorldSaveRespawn > 0) {
 			int awaitingWorldSaveRespawnFinal = awaitingWorldSaveRespawn;
-			Log.debug(DebugOptions.shopkeeperActivation,
+			Log.debug(SKDebugOptions.SHOPKEEPER_ACTIVATION,
 					() -> "  Skipped due to a pending respawn after world save: "
 							+ awaitingWorldSaveRespawnFinal
 			);
@@ -599,7 +602,7 @@ public class ShopkeeperSpawner {
 		assert chunkCoords != null && despawnReason != null && shopkeepers != null && filter != null;
 		if (shopkeepers.isEmpty()) return;
 
-		Log.debug(DebugOptions.shopkeeperActivation,
+		Log.debug(SKDebugOptions.SHOPKEEPER_ACTIVATION,
 				() -> "Despawning " + shopkeepers.size() + " shopkeepers in chunk "
 						+ TextUtils.getChunkString(chunkCoords)
 						+ (despawnReason.isEmpty() ? "" : " (" + despawnReason + ")")
@@ -670,7 +673,7 @@ public class ShopkeeperSpawner {
 		}
 
 		int actuallyDespawned = despawned;
-		Log.debug(DebugOptions.shopkeeperActivation, () -> "  Actually despawned: "
+		Log.debug(SKDebugOptions.SHOPKEEPER_ACTIVATION, () -> "  Actually despawned: "
 				+ actuallyDespawned);
 
 		// If dirty, trigger a delayed save:
@@ -689,7 +692,7 @@ public class ShopkeeperSpawner {
 	) {
 		assert worldName != null && spawnReason != null && shopkeeperFilter != null;
 
-		Log.debug(DebugOptions.shopkeeperActivation,
+		Log.debug(SKDebugOptions.SHOPKEEPER_ACTIVATION,
 				() -> "Spawning " + shopkeeperRegistry.getShopkeepersInWorld(worldName).size()
 						+ " shopkeepers in world '" + worldName + "'"
 						+ (spawnReason.isEmpty() ? "" : " (" + spawnReason + ")")
@@ -742,7 +745,7 @@ public class ShopkeeperSpawner {
 	) {
 		assert worldName != null && despawnReason != null && shopkeeperFilter != null;
 
-		Log.debug(DebugOptions.shopkeeperActivation,
+		Log.debug(SKDebugOptions.SHOPKEEPER_ACTIVATION,
 				() -> "Despawning " + shopkeeperRegistry.getShopkeepersInWorld(worldName).size()
 						+ " shopkeepers in world '" + worldName + "'"
 						+ (despawnReason.isEmpty() ? "" : " (" + despawnReason + ")")

@@ -22,14 +22,12 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.api.events.ShopkeeperEditedEvent;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopCreationData;
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
-import com.nisovin.shopkeepers.api.shopobjects.living.LivingShopEquipment;
 import com.nisovin.shopkeepers.api.shopobjects.living.LivingShopObject;
 import com.nisovin.shopkeepers.compat.Compat;
 import com.nisovin.shopkeepers.config.Settings;
-import com.nisovin.shopkeepers.debug.DebugOptions;
+import com.nisovin.shopkeepers.debug.SKDebugOptions;
 import com.nisovin.shopkeepers.items.ItemUpdates;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
@@ -42,29 +40,31 @@ import com.nisovin.shopkeepers.ui.editor.EditorView;
 import com.nisovin.shopkeepers.ui.editor.ShopkeeperActionButton;
 import com.nisovin.shopkeepers.ui.equipmentEditor.EquipmentEditorUI;
 import com.nisovin.shopkeepers.ui.equipmentEditor.EquipmentEditorUIState;
-import com.nisovin.shopkeepers.util.annotations.ReadOnly;
-import com.nisovin.shopkeepers.util.annotations.ReadWrite;
-import com.nisovin.shopkeepers.util.bukkit.EntityUtils;
-import com.nisovin.shopkeepers.util.bukkit.EquipmentUtils;
-import com.nisovin.shopkeepers.util.data.property.BasicProperty;
-import com.nisovin.shopkeepers.util.data.property.Property;
-import com.nisovin.shopkeepers.util.data.property.value.PropertyValue;
-import com.nisovin.shopkeepers.util.data.serialization.InvalidDataException;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.inventory.PotionUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.logging.Log;
+
+import de.blablubbabc.commons.annotations.ReadOnly;
+import de.blablubbabc.commons.annotations.ReadWrite;
+import de.blablubbabc.commons.data.property.BasicProperty;
+import de.blablubbabc.commons.data.property.Property;
+import de.blablubbabc.commons.data.property.value.PropertyValue;
+import de.blablubbabc.commons.data.serialization.InvalidDataException;
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.bukkit.EntityUtils;
+import de.blablubbabc.commons.util.bukkit.EquipmentUtils;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.inventory.PotionUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 public class SKLivingShopObject<E extends LivingEntity>
 		extends BaseEntityShopObject<E> implements LivingShopObject {
 
-	public static final Property<LivingShopEquipment> EQUIPMENT = new BasicProperty<LivingShopEquipment>()
+	public static final Property<SKLivingShopEquipment> EQUIPMENT = new BasicProperty<SKLivingShopEquipment>()
 			.dataKeyAccessor("equipment", SKLivingShopEquipment.SERIALIZER)
 			.defaultValueSupplier(SKLivingShopEquipment::new)
 			.omitIfDefault()
 			.build();
 
-	private final PropertyValue<LivingShopEquipment> equipmentProperty = new PropertyValue<>(EQUIPMENT)
+	private final PropertyValue<SKLivingShopEquipment> equipmentProperty = new PropertyValue<>(EQUIPMENT)
 			.onValueChanged(Unsafe.initialized(this)::onEquipmentPropertyChanged)
 			.build(properties);
 
@@ -119,7 +119,7 @@ public class SKLivingShopObject<E extends LivingEntity>
 			String logPrefix,
 			@ReadWrite ShopObjectData shopObjectData
 	) {
-		LivingShopEquipment shopEquipment;
+		SKLivingShopEquipment shopEquipment;
 		try {
 			shopEquipment = shopObjectData.get(EQUIPMENT);
 		} catch (InvalidDataException e) {
@@ -136,7 +136,7 @@ public class SKLivingShopObject<E extends LivingEntity>
 			var newItem = ItemUpdates.updateItem(item);
 			if (newItem == item) continue; // Not changed
 
-			Log.debug(DebugOptions.itemUpdates, logPrefix + "Updated equipment item for slot "
+			Log.debug(SKDebugOptions.ITEM_UPDATES, logPrefix + "Updated equipment item for slot "
 					+ slot.name());
 			shopEquipment.setItem(slot, newItem);
 			updatedItems += 1;
@@ -383,7 +383,7 @@ public class SKLivingShopObject<E extends LivingEntity>
 	}
 
 	@Override
-	public LivingShopEquipment getEquipment() {
+	public SKLivingShopEquipment getEquipment() {
 		return equipmentProperty.getValue();
 	}
 
@@ -396,7 +396,7 @@ public class SKLivingShopObject<E extends LivingEntity>
 	}
 
 	private void setEquipmentChangedListener() {
-		((SKLivingShopEquipment) this.getEquipment()).setChangedListener(this::handleEquipmentChanged);
+		this.getEquipment().setChangedListener(this::handleEquipmentChanged);
 	}
 
 	private void handleEquipmentChanged() {
@@ -416,7 +416,7 @@ public class SKLivingShopObject<E extends LivingEntity>
 		@Nullable EntityEquipment entityEquipment = entity.getEquipment();
 		if (entityEquipment == null) return;
 
-		LivingShopEquipment shopEquipment = this.getEquipment();
+		SKLivingShopEquipment shopEquipment = this.getEquipment();
 
 		// Iterate over all equipment slots, to also clear any no longer equipped slots:
 		for (EquipmentSlot slot : EquipmentUtils.EQUIPMENT_SLOTS) {

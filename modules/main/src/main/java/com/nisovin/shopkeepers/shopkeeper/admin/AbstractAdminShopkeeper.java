@@ -7,20 +7,21 @@ import com.nisovin.shopkeepers.api.shopkeeper.ShopCreationData;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopkeeperCreateException;
 import com.nisovin.shopkeepers.api.shopkeeper.admin.AdminShopCreationData;
 import com.nisovin.shopkeepers.api.shopkeeper.admin.AdminShopkeeper;
-import com.nisovin.shopkeepers.api.ui.DefaultUITypes;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.shopkeeper.ShopkeeperData;
+import com.nisovin.shopkeepers.ui.SKDefaultUITypes;
 import com.nisovin.shopkeepers.ui.trading.TradingViewProvider;
-import com.nisovin.shopkeepers.util.bukkit.PermissionUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.data.property.BasicProperty;
-import com.nisovin.shopkeepers.util.data.property.DataKeyAccessor;
-import com.nisovin.shopkeepers.util.data.property.EmptyDataPredicates;
-import com.nisovin.shopkeepers.util.data.property.Property;
-import com.nisovin.shopkeepers.util.data.serialization.InvalidDataException;
-import com.nisovin.shopkeepers.util.data.serialization.java.StringSerializers;
-import com.nisovin.shopkeepers.util.java.StringUtils;
+
+import de.blablubbabc.commons.data.property.BasicProperty;
+import de.blablubbabc.commons.data.property.DataKeyAccessor;
+import de.blablubbabc.commons.data.property.EmptyDataPredicates;
+import de.blablubbabc.commons.data.property.Property;
+import de.blablubbabc.commons.data.serialization.InvalidDataException;
+import de.blablubbabc.commons.data.serialization.java.StringSerializers;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.bukkit.PermissionUtils;
+import de.blablubbabc.commons.util.java.StringUtils;
 
 public abstract class AbstractAdminShopkeeper
 		extends AbstractShopkeeper implements AdminShopkeeper {
@@ -46,7 +47,7 @@ public abstract class AbstractAdminShopkeeper
 				if (!silent) {
 					this.debugNotOpeningUI(player, "Player is missing the custom trade permission '"
 							+ tradePermission + "'.");
-					TextUtils.sendMessage(player, Messages.missingCustomTradePerm);
+					TextHelpers.sendMessage(player, Messages.missingCustomTradePerm);
 				}
 				return false;
 			}
@@ -77,7 +78,7 @@ public abstract class AbstractAdminShopkeeper
 
 	@Override
 	protected void setup() {
-		this.registerViewProviderIfMissing(DefaultUITypes.TRADING(), () -> {
+		this.registerViewProviderIfMissing(SKDefaultUITypes.TRADING(), () -> {
 			return new AdminShopTradingViewProvider(this);
 		});
 		super.setup();

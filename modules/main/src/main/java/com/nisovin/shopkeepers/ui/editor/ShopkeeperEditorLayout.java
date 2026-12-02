@@ -17,7 +17,6 @@ import com.nisovin.shopkeepers.api.shopkeeper.player.PlayerShopType;
 import com.nisovin.shopkeepers.api.shopkeeper.player.PlayerShopkeeper;
 import com.nisovin.shopkeepers.api.shopkeeper.player.members.DefaultPlayerShopAccessLevels;
 import com.nisovin.shopkeepers.api.shopobjects.DefaultShopObjectTypes;
-import com.nisovin.shopkeepers.api.ui.DefaultUITypes;
 import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.config.Settings.DerivedSettings;
 import com.nisovin.shopkeepers.events.ShopkeeperEventHelper;
@@ -26,13 +25,16 @@ import com.nisovin.shopkeepers.moving.ShopkeeperMoving;
 import com.nisovin.shopkeepers.naming.ShopkeeperNaming;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.shopkeeper.player.AbstractPlayerShopkeeper;
-import com.nisovin.shopkeepers.ui.confirmations.ConfirmationUI;
-import com.nisovin.shopkeepers.ui.confirmations.ConfirmationUIState;
-import com.nisovin.shopkeepers.ui.lib.UIState;
-import com.nisovin.shopkeepers.util.bukkit.PermissionUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.java.StringUtils;
+import com.nisovin.shopkeepers.ui.SKDefaultUITypes;
+
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.ui.UIState;
+import de.blablubbabc.commons.ui.confirmations.ConfirmationUI;
+import de.blablubbabc.commons.ui.confirmations.ConfirmationUIState;
+import de.blablubbabc.commons.util.bukkit.PermissionUtils;
+import de.blablubbabc.commons.util.bukkit.TextUtils;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.java.StringUtils;
 
 public class ShopkeeperEditorLayout extends EditorLayout {
 
@@ -131,7 +133,7 @@ public class ShopkeeperEditorLayout extends EditorLayout {
 				var hireableShop = getHireableShop();
 				if (hireableShop != null && hireableShop.isForHire()) {
 					var player = editorView.getPlayer();
-					TextUtils.sendMessage(player, Messages.shopAlreadyForHire);
+					TextHelpers.sendMessage(player, Messages.shopAlreadyForHire);
 					sendSetNotForHireToDeleteHint(player);
 					return true;
 				}
@@ -159,7 +161,7 @@ public class ShopkeeperEditorLayout extends EditorLayout {
 	// item first in order to then fully delete the shop.
 	private static void sendSetNotForHireToDeleteHint(Player player) {
 		if (PermissionUtils.hasPermission(player, ShopkeepersPlugin.SET_FOR_HIRE_PERMISSION)) {
-			TextUtils.sendMessage(player, Messages.setNotForHireToDeleteHint);
+			TextHelpers.sendMessage(player, Messages.setNotForHireToDeleteHint);
 		}
 	}
 
@@ -178,7 +180,7 @@ public class ShopkeeperEditorLayout extends EditorLayout {
 					if (!player.isValid()) return;
 					if (!shopkeeper.isValid()) {
 						// The shopkeeper has already been removed in the meantime.
-						TextUtils.sendMessage(player, Messages.shopAlreadyRemoved);
+						TextHelpers.sendMessage(player, Messages.shopAlreadyRemoved);
 						return;
 					}
 
@@ -203,7 +205,7 @@ public class ShopkeeperEditorLayout extends EditorLayout {
 						// Save:
 						shopkeeper.save();
 
-						TextUtils.sendMessage(player, Messages.shopRestoredForHire);
+						TextHelpers.sendMessage(player, Messages.shopRestoredForHire);
 						sendSetNotForHireToDeleteHint(player);
 						return;
 					}
@@ -219,7 +221,7 @@ public class ShopkeeperEditorLayout extends EditorLayout {
 						shopkeeper.delete(player);
 						shopkeeper.save();
 
-						TextUtils.sendMessage(player, Messages.shopRemoved);
+						TextHelpers.sendMessage(player, Messages.shopRemoved);
 					}
 					// Else: Cancelled by another plugin.
 					// Note: We don't send a message in this case here, because we expect that the
@@ -235,7 +237,7 @@ public class ShopkeeperEditorLayout extends EditorLayout {
 					// shopkeeper, because it might have been replaced in the meantime.
 					// We currently assume here that the captured UI state is compatible with the
 					// current (potentially different) editor view provider.
-					shopkeeper.openWindow(DefaultUITypes.EDITOR(), player, previousUIState);
+					shopkeeper.openView(SKDefaultUITypes.EDITOR(), player, previousUIState);
 				}
 		);
 		ConfirmationUI.requestConfirmation(player, config);
@@ -296,7 +298,7 @@ public class ShopkeeperEditorLayout extends EditorLayout {
 				ShopkeeperNaming shopkeeperNaming = SKShopkeepersPlugin.getInstance().getShopkeeperNaming();
 				shopkeeperNaming.startNaming(player, shopkeeper);
 
-				TextUtils.sendMessage(player, Messages.typeNewName);
+				TextHelpers.sendMessage(player, Messages.typeNewName);
 				return true;
 			}
 		};
@@ -322,7 +324,7 @@ public class ShopkeeperEditorLayout extends EditorLayout {
 				// permission:
 				if (getHireableShop() != null
 						&& !PermissionUtils.hasPermission(player, ShopkeepersPlugin.SET_FOR_HIRE_PERMISSION)) {
-					TextUtils.sendMessage(player, Messages.cannotMoveHiredShop);
+					TextHelpers.sendMessage(player, Messages.cannotMoveHiredShop);
 					return true;
 				}
 
@@ -333,7 +335,7 @@ public class ShopkeeperEditorLayout extends EditorLayout {
 				ShopkeeperMoving shopkeeperMoving = SKShopkeepersPlugin.getInstance().getShopkeeperMoving();
 				shopkeeperMoving.startMoving(player, shopkeeper);
 
-				TextUtils.sendMessage(player, Messages.clickNewShopLocation);
+				TextHelpers.sendMessage(player, Messages.clickNewShopLocation);
 				return true;
 			}
 		};

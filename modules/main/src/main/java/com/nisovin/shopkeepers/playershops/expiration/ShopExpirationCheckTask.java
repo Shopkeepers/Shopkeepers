@@ -18,9 +18,10 @@ import com.nisovin.shopkeepers.api.events.PlayerShopkeeperExpireEvent;
 import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.config.Settings.DerivedSettings;
 import com.nisovin.shopkeepers.shopkeeper.player.AbstractPlayerShopkeeper;
-import com.nisovin.shopkeepers.util.bukkit.Ticks;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.logging.Log;
+
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.bukkit.Ticks;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * Periodically checks for expired player shops, handles their expiration, and notifies online shop

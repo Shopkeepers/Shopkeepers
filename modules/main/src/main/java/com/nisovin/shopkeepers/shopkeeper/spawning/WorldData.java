@@ -3,7 +3,8 @@ package com.nisovin.shopkeepers.shopkeeper.spawning;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.shopkeeper.spawning.WorldSaveDespawner.RespawnShopkeepersAfterWorldSaveTask;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.util.java.Validate;
 
 final class WorldData {
 

@@ -5,11 +5,13 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.Set;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
-import com.nisovin.shopkeepers.api.util.ChunkCoords;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.shopkeeper.activation.ShopkeeperChunkActivator;
-import com.nisovin.shopkeepers.util.java.Validate;
+import com.nisovin.shopkeepers.util.bukkit.SKChunkCoords;
+
+import de.blablubbabc.commons.util.bukkit.ChunkCoords;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * Queries that combine information from the {@link ShopkeeperChunkMap} and the
@@ -66,14 +68,14 @@ public class ActiveChunkQueries {
 
 	// TODO Cache these query objects per world?
 
-	public Set<? extends ChunkCoords> getActiveChunks(String worldName) {
+	public Set<? extends SKChunkCoords> getActiveChunks(String worldName) {
 		WorldShopkeepers worldShopkeepers = shopkeeperChunkMap.getWorldShopkeepers(worldName);
 		if (worldShopkeepers == null) return Collections.emptySet();
 
 		// Note: Already unmodifiable.
-		Set<? extends ChunkCoords> activeChunksView = new AbstractSet<ChunkCoords>() {
+		Set<? extends SKChunkCoords> activeChunksView = new AbstractSet<SKChunkCoords>() {
 			@Override
-			public Iterator<ChunkCoords> iterator() {
+			public Iterator<SKChunkCoords> iterator() {
 				return Unsafe.cast(worldShopkeepers.getShopkeepersByChunk().keySet().stream()
 						.filter(ActiveChunkQueries.this::isChunkActive)
 						.iterator());

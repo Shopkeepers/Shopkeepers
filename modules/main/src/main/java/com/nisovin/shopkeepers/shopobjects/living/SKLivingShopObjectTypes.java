@@ -17,7 +17,6 @@ import org.bukkit.entity.TraderLlama;
 import org.bukkit.entity.Zombie;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopobjects.living.LivingShopObjectTypes;
 import com.nisovin.shopkeepers.config.Settings.DerivedSettings;
 import com.nisovin.shopkeepers.shopobjects.entity.base.BaseEntityShops;
@@ -62,7 +61,9 @@ import com.nisovin.shopkeepers.shopobjects.living.types.WolfShop;
 import com.nisovin.shopkeepers.shopobjects.living.types.ZombieNautilusShop;
 import com.nisovin.shopkeepers.shopobjects.living.types.ZombieShop;
 import com.nisovin.shopkeepers.shopobjects.living.types.ZombieVillagerShop;
-import com.nisovin.shopkeepers.util.java.ClassUtils;
+
+import de.blablubbabc.commons.util.java.ClassUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 /**
  * Notes about individual differences and issues for specific entity types: All non-listed entity

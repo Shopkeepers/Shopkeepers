@@ -3,7 +3,8 @@ package com.nisovin.shopkeepers.commands.shopkeepers.snapshot;
 import java.util.Arrays;
 
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
-import com.nisovin.shopkeepers.commands.lib.commands.HelpCommand;
+
+import de.blablubbabc.commons.commands.help.HelpCommand;
 
 public class CommandSnapshotHelp extends HelpCommand {
 

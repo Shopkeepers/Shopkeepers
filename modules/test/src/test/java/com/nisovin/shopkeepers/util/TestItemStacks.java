@@ -37,10 +37,10 @@ import org.bukkit.potion.PotionType;
 import org.bukkit.tag.DamageTypeTags;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
-import com.nisovin.shopkeepers.util.bukkit.NamespacedKeyUtils;
-import com.nisovin.shopkeepers.util.bukkit.RegistryUtils;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.bukkit.NamespacedKeyUtils;
+import de.blablubbabc.commons.util.bukkit.RegistryUtils;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 /**
  * ItemStack definitions for test cases.

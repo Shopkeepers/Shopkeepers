@@ -9,23 +9,29 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
 import com.nisovin.shopkeepers.config.Settings;
-import com.nisovin.shopkeepers.config.lib.Config;
-import com.nisovin.shopkeepers.config.lib.ConfigData;
-import com.nisovin.shopkeepers.config.lib.ConfigLoadException;
-import com.nisovin.shopkeepers.config.lib.annotation.WithDefaultValueType;
-import com.nisovin.shopkeepers.config.lib.annotation.WithValueTypeProvider;
-import com.nisovin.shopkeepers.config.lib.value.ValueLoadException;
-import com.nisovin.shopkeepers.config.lib.value.types.ColoredStringListValue;
-import com.nisovin.shopkeepers.config.lib.value.types.ColoredStringValue;
-import com.nisovin.shopkeepers.text.Text;
-import com.nisovin.shopkeepers.util.data.persistence.DataStore;
-import com.nisovin.shopkeepers.util.data.persistence.bukkit.BukkitConfigDataStore;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.logging.Log;
 
+import de.blablubbabc.commons.commands.CommandMessages;
+import de.blablubbabc.commons.config.ConfigData;
+import de.blablubbabc.commons.config.ConfigLoadException;
+import de.blablubbabc.commons.config.annotation.ConfigSection;
+import de.blablubbabc.commons.config.annotation.WithDefaultValueType;
+import de.blablubbabc.commons.config.annotation.WithValueTypeProvider;
+import de.blablubbabc.commons.config.bukkit.BukkitConfig;
+import de.blablubbabc.commons.config.bukkit.values.ColoredStringListValue;
+import de.blablubbabc.commons.config.bukkit.values.ColoredStringValue;
+import de.blablubbabc.commons.config.value.ValueLoadException;
+import de.blablubbabc.commons.data.persistence.DataStore;
+import de.blablubbabc.commons.data.persistence.bukkit.BukkitConfigDataStore;
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.text.Text;
+import de.blablubbabc.commons.ui.UIMessages;
+import de.blablubbabc.commons.util.java.Validate;
+
+@ConfigSection(type = CommandMessages.class)
+@ConfigSection(type = UIMessages.class)
 @WithDefaultValueType(fieldType = String.class, valueType = ColoredStringValue.class)
 @WithValueTypeProvider(ColoredStringListValue.Provider.class)
-public class Messages extends Config {
+public class Messages extends BukkitConfig {
 
 	// TODO Replace all with Text? Will require converting back to String, especially for texts used
 	// by items.
@@ -850,7 +856,6 @@ public class Messages extends Config {
 
 	public static Text missingEditVillagersPerm = Text.parse("&7You do not have the permission to edit villagers.");
 	public static Text missingEditWanderingTradersPerm = Text.parse("&7You do not have the permission to edit wandering traders.");
-	public static Text mustTargetEntity = Text.parse("&7You have to target an entity.");
 	public static Text mustTargetVillager = Text.parse("&7You have to target a villager.");
 	public static Text targetEntityIsNoVillager = Text.parse("&7The targeted entity is no regular villager.");
 	public static Text villagerNoLongerExists = Text.parse("&7The villager no longer exists.");
@@ -992,14 +997,6 @@ public class Messages extends Config {
 	));
 	public static Text villagerRemoved = Text.parse("&aThe villager has been removed.");
 
-	public static String confirmationUiConfirm = c("&2Confirm");
-	public static String confirmationUiCancel = c("&4Cancel");
-	public static List<String> confirmationUiCancelLore = c(Arrays.asList(
-			"This will abort the",
-			"current action."
-	));
-	public static Text confirmationUiAborted = Text.parse("&7Confirmation aborted.");
-
 	public static Text textInputAborted = Text.parse("&7Text input aborted.");
 
 	public static Text snapshotListHeader = Text.parse("&9Shop &e{shop_id} &9has &e{snapshotsCount} &9snapshots: &e(Page {page} of {maxPage})");
@@ -1037,17 +1034,9 @@ public class Messages extends Config {
 	public static Text historyEntryAdminShop = Text.parse("&eAdmin Shop");
 	public static Text historyEntryTradeCount = Text.parse("&7 (&6{count}x&7)");
 
-	public static Text noPermission = Text.parse("&cYou don't have the permission to do that.");
 	public static Text commandCreateNoPermission = Text.parse("&cYou don't have the permission to do that.\n"
 			+ "&eIf you are trying to create a player shop, use the shop creation item instead.");
 
-	public static Text commandUnknown = Text.parse("&cUnknown command '&e{command}&c'!");
-	public static Text commandArgumentUnexpected = Text.parse("&cUnexpected argument '&e{argument}&c'.");
-	public static Text commandArgumentRequiresPlayer = Text.parse("&cArgument '&e{argumentFormat}&c' requires a player to execute the command.");
-	public static Text commandArgumentMissing = Text.parse("&cMissing argument '&e{argumentFormat}&c'.");
-	public static Text commandArgumentInvalid = Text.parse("&cInvalid argument '&e{argument}&c'.");
-	public static Text commandPlayerArgumentMissing = Text.parse("&cNo player specified for '&e{argumentFormat}&c'.");
-	public static Text commandPlayerArgumentInvalid = Text.parse("&cNo player found for '&e{argument}&c'.");
 	public static Text commandShopTypeArgumentInvalid = Text.parse("&cUnknown shop type '&e{argument}&c'.");
 	public static Text commandShopTypeArgumentNoAdminShop = Text.parse("&cShop type '&e{argument}&c' is no admin shop.");
 	public static Text commandShopTypeArgumentNoPlayerShop = Text.parse("&cShop type '&e{argument}&c' is no player shop.");
@@ -1057,10 +1046,6 @@ public class Messages extends Config {
 	public static Text commandShopkeeperArgumentNoPlayerShop = Text.parse("&cShopkeeper '&e{argument}&c' is no player shopkeeper.");
 	public static Text commandShopkeeperArgumentNoAccess = Text.parse("&cYou do not have access to shopkeeper '&e{argument}&c'.");
 	public static Text commandEntityArgumentNoVillager = Text.parse("&cEntity '&e{argument}&c' is no regular villager.");
-
-	public static Text ambiguousPlayerName = Text.parse("&cThere are multiple players for the name '&e{name}&c'!");
-	public static Text ambiguousPlayerNameEntry = Text.parse("&c  - '&e{name}&r&c' (&6{uuid}&c)");
-	public static Text ambiguousPlayerNameMore = Text.parse("&c  - ....");
 
 	public static Text ambiguousShopkeeperName = Text.parse("&cThere are multiple shopkeepers for the name '&e{name}&c'!");
 	public static Text ambiguousShopkeeperNameEntry = Text.parse("&c  - &e{id})&c '&e{name}&r&c' (&6{uuid}&c)");

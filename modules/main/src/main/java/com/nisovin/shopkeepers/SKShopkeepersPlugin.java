@@ -20,9 +20,9 @@ import com.nisovin.shopkeepers.api.events.ShopkeepersStartupEvent;
 import com.nisovin.shopkeepers.api.internal.ApiInternals;
 import com.nisovin.shopkeepers.api.internal.InternalShopkeepersAPI;
 import com.nisovin.shopkeepers.api.internal.InternalShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopCreationData;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopType;
+import com.nisovin.shopkeepers.blacommons.SKBlaCommons;
 import com.nisovin.shopkeepers.commands.Commands;
 import com.nisovin.shopkeepers.compat.Compat;
 import com.nisovin.shopkeepers.compat.MC_1_21_11;
@@ -30,16 +30,14 @@ import com.nisovin.shopkeepers.compat.MC_1_21_9;
 import com.nisovin.shopkeepers.compat.MC_26_3;
 import com.nisovin.shopkeepers.compat.ServerAssumptionsTest;
 import com.nisovin.shopkeepers.config.Settings;
-import com.nisovin.shopkeepers.config.lib.ConfigLoadException;
+import com.nisovin.shopkeepers.container.SKDefaultShopContainerTypes;
+import com.nisovin.shopkeepers.container.SKShopContainerTypeRegistry;
 import com.nisovin.shopkeepers.container.protection.ProtectedContainers;
 import com.nisovin.shopkeepers.container.protection.RemoveShopOnContainerBreak;
-import com.nisovin.shopkeepers.debug.Debug;
-import com.nisovin.shopkeepers.debug.DebugOptions;
-import com.nisovin.shopkeepers.debug.events.EventDebugger;
+import com.nisovin.shopkeepers.debug.SKDebugOptions;
 import com.nisovin.shopkeepers.debug.trades.TradingCountListener;
+import com.nisovin.shopkeepers.dependencies.citizens.CitizensUtils;
 import com.nisovin.shopkeepers.dependencies.worldguard.WorldGuardDependency;
-import com.nisovin.shopkeepers.input.chat.ChatInput;
-import com.nisovin.shopkeepers.input.interaction.InteractionInput;
 import com.nisovin.shopkeepers.internals.SKApiInternals;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.metrics.PluginMetrics;
@@ -53,8 +51,6 @@ import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.shopkeeper.SKDefaultShopTypes;
 import com.nisovin.shopkeepers.shopkeeper.SKShopTypesRegistry;
 import com.nisovin.shopkeepers.shopkeeper.migration.ShopkeeperDataMigrator;
-import com.nisovin.shopkeepers.container.SKDefaultShopContainerTypes;
-import com.nisovin.shopkeepers.container.SKShopContainerTypeRegistry;
 import com.nisovin.shopkeepers.shopkeeper.player.members.SKDefaultPlayerShopAccessLevels;
 import com.nisovin.shopkeepers.shopkeeper.player.members.SKPlayerShopAccessLevelRegistry;
 import com.nisovin.shopkeepers.shopkeeper.registry.SKShopkeeperRegistry;
@@ -72,24 +68,34 @@ import com.nisovin.shopkeepers.tradenotifications.TradeNotifications;
 import com.nisovin.shopkeepers.trading.commandtrading.CommandTrading;
 import com.nisovin.shopkeepers.ui.SKDefaultUITypes;
 import com.nisovin.shopkeepers.ui.SKUIRegistry;
-import com.nisovin.shopkeepers.ui.SKUISystem;
-import com.nisovin.shopkeepers.util.bukkit.SchedulerUtils;
-import com.nisovin.shopkeepers.util.java.ClassUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.logging.Log;
+import com.nisovin.shopkeepers.ui.SKUISessionHandler;
 import com.nisovin.shopkeepers.villagers.RegularVillagers;
-import com.nisovin.shopkeepers.world.ForcingEntitySpawner;
-import com.nisovin.shopkeepers.world.ForcingEntityTeleporter;
+
+import de.blablubbabc.commons.bootstrap.BlaCommons;
+import de.blablubbabc.commons.config.ConfigLoadException;
+import de.blablubbabc.commons.debug.Debug;
+import de.blablubbabc.commons.debug.events.EventDebugger;
+import de.blablubbabc.commons.input.chat.ChatInput;
+import de.blablubbabc.commons.input.interaction.InteractionInput;
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.text.spigot.SpigotText;
+import de.blablubbabc.commons.ui.UISessionManager;
+import de.blablubbabc.commons.util.bukkit.SchedulerUtils;
+import de.blablubbabc.commons.util.java.ClassUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
+import de.blablubbabc.commons.world.ForcingEntitySpawner;
+import de.blablubbabc.commons.world.ForcingEntityTeleporter;
 
 public class SKShopkeepersPlugin extends JavaPlugin implements InternalShopkeepersPlugin {
 
 	private static final Set<? extends String> SKIP_PRELOADING_CLASSES = Collections.unmodifiableSet(
 			new HashSet<>(Arrays.asList(
 					// Skip classes that interact with optional dependencies:
-					"com.nisovin.shopkeepers.dependencies.worldguard.WorldGuardDependency$Internal",
-					"com.nisovin.shopkeepers.dependencies.citizens.CitizensUtils$Internal",
+					WorldGuardDependency.class.getName() + "$Internal",
+					CitizensUtils.class.getName() + "$Internal",
 					"com.nisovin.shopkeepers.shopobjects.citizens.CitizensShopkeeperTrait",
-					"com.nisovin.shopkeepers.spigot.text.SpigotText$Internal"
+					SpigotText.class.getName() + "$Internal"
 			))
 	);
 
@@ -119,7 +125,6 @@ public class SKShopkeepersPlugin extends JavaPlugin implements InternalShopkeepe
 	private final SKShopObjectTypesRegistry shopObjectTypesRegistry = new SKShopObjectTypesRegistry();
 
 	// UI system:
-	private final SKUISystem uiSystem = new SKUISystem(Unsafe.initialized(this));
 	private final SKUIRegistry uiRegistry = new SKUIRegistry();
 	private final SKDefaultUITypes defaultUITypes = new SKDefaultUITypes();
 
@@ -248,7 +253,10 @@ public class SKShopkeepersPlugin extends JavaPlugin implements InternalShopkeepe
 
 	@Override
 	public void onLoad() {
-		Log.setLogger(this.getLogger()); // Set up logger early
+		// Set up the BlaCommons libraries:
+		SKBlaCommons.setupOnLoad(this);
+		UISessionManager.getInstance().setSessionHandler(new SKUISessionHandler(uiRegistry));
+
 		// Setting plugin reference early, so it is also available for any code running here:
 		plugin = this;
 		InternalShopkeepersAPI.enable(this);
@@ -304,7 +312,8 @@ public class SKShopkeepersPlugin extends JavaPlugin implements InternalShopkeepe
 
 	@Override
 	public void onEnable() {
-		assert Log.getLogger() != null; // Log should already have been set up
+		BlaCommons.onEnable();
+
 		// Plugin instance and API might already have been set during onLoad:
 		boolean alreadySetUp = true;
 		if (plugin == null) {
@@ -400,9 +409,6 @@ public class SKShopkeepersPlugin extends JavaPlugin implements InternalShopkeepe
 
 		forcingEntitySpawner.onEnable();
 		forcingEntityTeleporter.onEnable();
-
-		// Enable UI system:
-		uiSystem.onEnable();
 
 		// Enable container protection:
 		protectedContainers.enable();
@@ -502,8 +508,8 @@ public class SKShopkeepersPlugin extends JavaPlugin implements InternalShopkeepe
 				this.getLogger()
 		);
 
-		// Disable UI system:
-		uiSystem.onDisable();
+		// Close all UIs:
+		uiRegistry.abortUISessions();
 
 		// Deactivate (despawn) all shopkeepers (prior to saving shopkeepers data and before
 		// unloading all shopkeepers):
@@ -589,6 +595,8 @@ public class SKShopkeepersPlugin extends JavaPlugin implements InternalShopkeepe
 
 		InternalShopkeepersAPI.disable();
 		plugin = null;
+
+		BlaCommons.onDisable();
 	}
 
 	/**
@@ -654,7 +662,7 @@ public class SKShopkeepersPlugin extends JavaPlugin implements InternalShopkeepe
 
 	@Override
 	public int updateItems() {
-		Log.debug(DebugOptions.itemUpdates, "Updating all items.");
+		Log.debug(SKDebugOptions.ITEM_UPDATES, "Updating all items.");
 
 		// Note: Not safe to be called from inside inventory events!
 		uiRegistry.abortUISessions();

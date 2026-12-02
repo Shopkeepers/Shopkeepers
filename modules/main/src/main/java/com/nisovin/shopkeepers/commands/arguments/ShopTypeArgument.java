@@ -9,17 +9,18 @@ import org.bukkit.entity.Player;
 
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopType;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.argument.ArgumentParseException;
-import com.nisovin.shopkeepers.commands.lib.argument.ArgumentsReader;
-import com.nisovin.shopkeepers.commands.lib.argument.CommandArgument;
-import com.nisovin.shopkeepers.commands.lib.argument.filter.ArgumentFilter;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
 import com.nisovin.shopkeepers.lang.Messages;
-import com.nisovin.shopkeepers.text.Text;
-import com.nisovin.shopkeepers.util.java.ObjectUtils;
-import com.nisovin.shopkeepers.util.java.StringUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.argument.ArgumentParseException;
+import de.blablubbabc.commons.commands.argument.ArgumentsReader;
+import de.blablubbabc.commons.commands.argument.CommandArgument;
+import de.blablubbabc.commons.commands.argument.filter.ArgumentFilter;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.text.Text;
+import de.blablubbabc.commons.util.java.ObjectUtils;
+import de.blablubbabc.commons.util.java.StringUtils;
+import de.blablubbabc.commons.util.java.Validate;
 
 public class ShopTypeArgument extends CommandArgument<ShopType<?>> {
 

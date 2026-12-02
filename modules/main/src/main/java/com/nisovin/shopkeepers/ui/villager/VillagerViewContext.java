@@ -3,9 +3,10 @@ package com.nisovin.shopkeepers.ui.villager;
 import org.bukkit.entity.AbstractVillager;
 
 import com.nisovin.shopkeepers.lang.Messages;
-import com.nisovin.shopkeepers.text.Text;
-import com.nisovin.shopkeepers.ui.lib.ViewContext;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.text.Text;
+import de.blablubbabc.commons.ui.ViewContext;
+import de.blablubbabc.commons.util.java.Validate;
 
 public class VillagerViewContext implements ViewContext {
 

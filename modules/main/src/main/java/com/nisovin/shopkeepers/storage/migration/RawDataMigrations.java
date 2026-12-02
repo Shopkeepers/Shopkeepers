@@ -3,7 +3,7 @@ package com.nisovin.shopkeepers.storage.migration;
 import java.util.Arrays;
 import java.util.List;
 
-import com.nisovin.shopkeepers.util.logging.Log;
+import de.blablubbabc.commons.logging.Log;
 
 public class RawDataMigrations {
 

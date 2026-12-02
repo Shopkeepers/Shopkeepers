@@ -2,9 +2,11 @@ package com.nisovin.shopkeepers.config.migration;
 
 import java.util.Collections;
 
-import com.nisovin.shopkeepers.config.lib.value.types.StringListValue;
-import com.nisovin.shopkeepers.util.data.container.DataContainer;
-import com.nisovin.shopkeepers.util.logging.Log;
+import de.blablubbabc.commons.config.migration.ConfigMigration;
+import de.blablubbabc.commons.config.migration.ConfigMigrationHelper;
+import de.blablubbabc.commons.config.value.types.StringListValue;
+import de.blablubbabc.commons.data.container.DataContainer;
+import de.blablubbabc.commons.logging.Log;
 
 /**
  * Migrates the config from version 10 to version 11.

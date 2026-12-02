@@ -6,7 +6,8 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 
 import com.nisovin.shopkeepers.api.events.ShopkeeperEditedEvent;
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * An {@link ActionButton} for simple one-click shopkeeper editing actions.

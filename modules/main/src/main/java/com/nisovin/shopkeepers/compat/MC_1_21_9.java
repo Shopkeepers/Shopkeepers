@@ -5,8 +5,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
-import com.nisovin.shopkeepers.util.java.ClassUtils;
-import com.nisovin.shopkeepers.util.logging.Log;
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.java.ClassUtils;
 
 // TODO This can be removed once we only support Bukkit 1.21.9 upwards.
 public final class MC_1_21_9 {

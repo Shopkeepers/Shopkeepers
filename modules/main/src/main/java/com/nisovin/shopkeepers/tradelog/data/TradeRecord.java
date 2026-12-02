@@ -6,9 +6,11 @@ import java.util.Objects;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.api.events.ShopkeeperTradeEvent;
-import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
-import com.nisovin.shopkeepers.util.java.Validate;
+import com.nisovin.shopkeepers.util.inventory.SKItemUtils;
 import com.nisovin.shopkeepers.util.trading.MergedTrades;
+
+import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * An immutable snapshot of the information about one or multiple equal trades that took place.
@@ -61,9 +63,11 @@ public class TradeRecord {
 		PlayerRecord playerRecord = PlayerRecord.of(tradeEvent.getPlayer());
 		ShopRecord shopRecord = ShopRecord.of(tradeEvent.getShopkeeper());
 		// These items are immutable:
-		UnmodifiableItemStack resultItem = tradeEvent.getTradingRecipe().getResultItem();
-		UnmodifiableItemStack item1 = tradeEvent.getOfferedItem1();
-		UnmodifiableItemStack item2 = tradeEvent.getOfferedItem2();
+		UnmodifiableItemStack resultItem = SKItemUtils.asLibNonNull(
+				tradeEvent.getTradingRecipe().getResultItem()
+		);
+		UnmodifiableItemStack item1 = SKItemUtils.asLibNonNull(tradeEvent.getOfferedItem1());
+		UnmodifiableItemStack item2 = SKItemUtils.asLib(tradeEvent.getOfferedItem2());
 		return new TradeRecord(timestamp, playerRecord, shopRecord, resultItem, item1, item2, 1);
 	}
 

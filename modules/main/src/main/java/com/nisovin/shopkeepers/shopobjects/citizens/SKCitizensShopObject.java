@@ -11,12 +11,11 @@ import org.bukkit.event.player.PlayerTeleportEvent.TeleportCause;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.api.events.ShopkeeperAddedEvent;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopCreationData;
 import com.nisovin.shopkeepers.api.shopkeeper.player.PlayerShopkeeper;
 import com.nisovin.shopkeepers.api.shopobjects.citizens.CitizensShopObject;
 import com.nisovin.shopkeepers.config.Settings;
-import com.nisovin.shopkeepers.debug.DebugOptions;
+import com.nisovin.shopkeepers.debug.SKDebugOptions;
 import com.nisovin.shopkeepers.dependencies.citizens.CitizensUtils;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
@@ -27,18 +26,20 @@ import com.nisovin.shopkeepers.shopkeeper.migration.ShopkeeperDataMigrator;
 import com.nisovin.shopkeepers.shopobjects.SKDefaultShopObjectTypes;
 import com.nisovin.shopkeepers.shopobjects.ShopObjectData;
 import com.nisovin.shopkeepers.shopobjects.entity.AbstractEntityShopObject;
-import com.nisovin.shopkeepers.util.bukkit.LocationUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.data.container.DataContainer;
-import com.nisovin.shopkeepers.util.data.property.BasicProperty;
-import com.nisovin.shopkeepers.util.data.property.Property;
-import com.nisovin.shopkeepers.util.data.property.value.PropertyValue;
-import com.nisovin.shopkeepers.util.data.serialization.InvalidDataException;
-import com.nisovin.shopkeepers.util.data.serialization.java.DataContainerSerializers;
-import com.nisovin.shopkeepers.util.data.serialization.java.UUIDSerializers;
-import com.nisovin.shopkeepers.util.java.CyclicCounter;
-import com.nisovin.shopkeepers.util.java.RateLimiter;
-import com.nisovin.shopkeepers.util.logging.Log;
+
+import de.blablubbabc.commons.data.container.DataContainer;
+import de.blablubbabc.commons.data.property.BasicProperty;
+import de.blablubbabc.commons.data.property.Property;
+import de.blablubbabc.commons.data.property.value.PropertyValue;
+import de.blablubbabc.commons.data.serialization.InvalidDataException;
+import de.blablubbabc.commons.data.serialization.java.DataContainerSerializers;
+import de.blablubbabc.commons.data.serialization.java.UUIDSerializers;
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.bukkit.LocationUtils;
+import de.blablubbabc.commons.util.bukkit.TextUtils;
+import de.blablubbabc.commons.util.java.CyclicCounter;
+import de.blablubbabc.commons.util.java.RateLimiter;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 import net.citizensnpcs.api.CitizensAPI;
 import net.citizensnpcs.api.event.DespawnReason;
@@ -820,7 +821,7 @@ public class SKCitizensShopObject extends AbstractEntityShopObject implements Ci
 		// Update the shopkeeper's location if the NPC has moved:
 		if (expectedLocation == null
 				|| LocationUtils.getDistanceSquared(expectedLocation, currentLocation) > 1.0D) {
-			Log.debug(DebugOptions.regularTickActivities, () -> shopkeeper.getLocatedLogPrefix()
+			Log.debug(SKDebugOptions.REGULAR_TICK_ACTIVITIES, () -> shopkeeper.getLocatedLogPrefix()
 					+ "Citizens NPC moved. Updating shopkeeper location.");
 			shopkeeper.setLocation(currentLocation);
 		}

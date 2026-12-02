@@ -4,19 +4,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.ui.DefaultUITypes;
-import com.nisovin.shopkeepers.ui.confirmations.ConfirmationUIType;
 import com.nisovin.shopkeepers.ui.containers.ShopContainersEditorUIType;
 import com.nisovin.shopkeepers.ui.editor.EditorUIType;
 import com.nisovin.shopkeepers.ui.equipmentEditor.EquipmentEditorUIType;
 import com.nisovin.shopkeepers.ui.hiring.HiringUIType;
-import com.nisovin.shopkeepers.ui.lib.AbstractUIType;
 import com.nisovin.shopkeepers.ui.members.ShopMembersEditorUIType;
 import com.nisovin.shopkeepers.ui.trading.TradingUIType;
 import com.nisovin.shopkeepers.ui.villager.editor.VillagerEditorUIType;
 import com.nisovin.shopkeepers.ui.villager.equipmentEditor.VillagerEquipmentEditorUIType;
 
-public final class SKDefaultUITypes implements DefaultUITypes {
+import de.blablubbabc.commons.ui.DefaultUITypes;
+
+public final class SKDefaultUITypes implements com.nisovin.shopkeepers.api.ui.DefaultUITypes {
 
 	private final EditorUIType editorUIType = EditorUIType.INSTANCE;
 	private final EquipmentEditorUIType equipmentEditorUIType = EquipmentEditorUIType.INSTANCE;
@@ -26,14 +25,13 @@ public final class SKDefaultUITypes implements DefaultUITypes {
 	private final HiringUIType hiringUIType = HiringUIType.INSTANCE;
 	private final VillagerEditorUIType villagerEditorUIType = VillagerEditorUIType.INSTANCE;
 	private final VillagerEquipmentEditorUIType villagerEquipmentEditorUIType = VillagerEquipmentEditorUIType.INSTANCE;
-	private final ConfirmationUIType confirmationUIType = ConfirmationUIType.INSTANCE;
 
 	public SKDefaultUITypes() {
 	}
 
 	@Override
-	public List<? extends AbstractUIType> getAllUITypes() {
-		List<AbstractUIType> defaults = new ArrayList<>();
+	public List<? extends com.nisovin.shopkeepers.api.ui.UIType> getAllUITypes() {
+		List<com.nisovin.shopkeepers.api.ui.UIType> defaults = new ArrayList<>();
 		defaults.add(editorUIType);
 		defaults.add(equipmentEditorUIType);
 		defaults.add(shopMembersEditorUIType);
@@ -42,7 +40,9 @@ public final class SKDefaultUITypes implements DefaultUITypes {
 		defaults.add(hiringUIType);
 		defaults.add(villagerEditorUIType);
 		defaults.add(villagerEquipmentEditorUIType);
-		defaults.add(confirmationUIType);
+		DefaultUITypes.getAll().forEach(libUIType -> {
+			defaults.add(SKUITypeUtils.toApi(libUIType));
+		});
 		return defaults;
 	}
 
@@ -86,11 +86,6 @@ public final class SKDefaultUITypes implements DefaultUITypes {
 		return villagerEquipmentEditorUIType;
 	}
 
-	// Internal.
-	public ConfirmationUIType getConfirmationUIType() {
-		return confirmationUIType;
-	}
-
 	// STATICS (for convenience):
 
 	public static SKDefaultUITypes getInstance() {
@@ -127,9 +122,5 @@ public final class SKDefaultUITypes implements DefaultUITypes {
 
 	public static VillagerEquipmentEditorUIType VILLAGER_EQUIPMENT_EDITOR() {
 		return getInstance().getVillagerEquipmentEditorUIType();
-	}
-
-	public static ConfirmationUIType CONFIRMATION() {
-		return getInstance().getConfirmationUIType();
 	}
 }

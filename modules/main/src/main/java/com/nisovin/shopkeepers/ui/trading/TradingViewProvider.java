@@ -10,13 +10,14 @@ import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.ui.AbstractShopkeeperViewProvider;
+import com.nisovin.shopkeepers.ui.SKAbstractUIType;
 import com.nisovin.shopkeepers.ui.SKDefaultUITypes;
-import com.nisovin.shopkeepers.ui.lib.AbstractUIType;
-import com.nisovin.shopkeepers.ui.lib.UIState;
-import com.nisovin.shopkeepers.ui.lib.View;
-import com.nisovin.shopkeepers.util.bukkit.PermissionUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.ui.UIState;
+import de.blablubbabc.commons.ui.View;
+import de.blablubbabc.commons.util.bukkit.PermissionUtils;
+import de.blablubbabc.commons.util.java.Validate;
 
 public class TradingViewProvider extends AbstractShopkeeperViewProvider {
 
@@ -26,7 +27,7 @@ public class TradingViewProvider extends AbstractShopkeeperViewProvider {
 		this(SKDefaultUITypes.TRADING(), shopkeeper);
 	}
 
-	public TradingViewProvider(AbstractUIType uiType, AbstractShopkeeper shopkeeper) {
+	public TradingViewProvider(SKAbstractUIType uiType, AbstractShopkeeper shopkeeper) {
 		super(uiType, shopkeeper);
 	}
 
@@ -56,7 +57,7 @@ public class TradingViewProvider extends AbstractShopkeeperViewProvider {
 		if (!PermissionUtils.hasPermission(player, ShopkeepersPlugin.TRADE_PERMISSION)) {
 			if (!silent) {
 				this.debugNotOpeningUI(player, "Player is missing trade permission.");
-				TextUtils.sendMessage(player, Messages.missingTradePerm);
+				TextHelpers.sendMessage(player, Messages.missingTradePerm);
 			}
 			return false;
 		}
@@ -74,7 +75,7 @@ public class TradingViewProvider extends AbstractShopkeeperViewProvider {
 		if (!shopkeeper.isOpen()) {
 			if (!silent) {
 				this.debugNotOpeningUI(player, "Shopkeeper is closed.");
-				TextUtils.sendMessage(player, Messages.shopCurrentlyClosed);
+				TextHelpers.sendMessage(player, Messages.shopCurrentlyClosed);
 			}
 			return false;
 		}
@@ -82,12 +83,12 @@ public class TradingViewProvider extends AbstractShopkeeperViewProvider {
 		if (!shopkeeper.hasTradingRecipes(player)) {
 			if (!silent) {
 				this.debugNotOpeningUI(player, "Shopkeeper has no offers.");
-				TextUtils.sendMessage(player, Messages.cannotTradeNoOffers);
+				TextHelpers.sendMessage(player, Messages.cannotTradeNoOffers);
 
 				// If the player can edit the shopkeeper, send instructions on how to open the
 				// editor:
 				if (shopkeeper.canEdit(player, true)) {
-					TextUtils.sendMessage(player, Messages.noOffersOpenEditorDescription);
+					TextHelpers.sendMessage(player, Messages.noOffersOpenEditorDescription);
 				}
 			}
 			return false;

@@ -6,14 +6,15 @@ import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.ui.AbstractShopkeeperViewProvider;
-import com.nisovin.shopkeepers.ui.lib.AbstractUIType;
-import com.nisovin.shopkeepers.util.bukkit.PermissionUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
+import com.nisovin.shopkeepers.ui.SKAbstractUIType;
+
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.bukkit.PermissionUtils;
+import de.blablubbabc.commons.util.java.Validate;
 
 public abstract class HiringViewProvider extends AbstractShopkeeperViewProvider {
 
-	protected HiringViewProvider(AbstractUIType uiType, AbstractShopkeeper shopkeeper) {
+	protected HiringViewProvider(SKAbstractUIType uiType, AbstractShopkeeper shopkeeper) {
 		super(uiType, shopkeeper);
 	}
 
@@ -24,7 +25,7 @@ public abstract class HiringViewProvider extends AbstractShopkeeperViewProvider 
 		if (!PermissionUtils.hasPermission(player, ShopkeepersPlugin.HIRE_PERMISSION)) {
 			if (!silent) {
 				this.debugNotOpeningUI(player, "Player is missing the hire permission.");
-				TextUtils.sendMessage(player, Messages.missingHirePerm);
+				TextHelpers.sendMessage(player, Messages.missingHirePerm);
 			}
 			return false;
 		}
@@ -41,7 +42,7 @@ public abstract class HiringViewProvider extends AbstractShopkeeperViewProvider 
 		if (!shopkeeper.isOpen()) {
 			if (!silent) {
 				this.debugNotOpeningUI(player, "Shopkeeper is closed.");
-				TextUtils.sendMessage(player, Messages.shopCurrentlyClosed);
+				TextHelpers.sendMessage(player, Messages.shopCurrentlyClosed);
 			}
 			return false;
 		}

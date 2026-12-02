@@ -28,10 +28,8 @@ import com.nisovin.shopkeepers.SKShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.events.ShopkeeperAddedEvent;
 import com.nisovin.shopkeepers.api.events.ShopkeeperRemoveEvent;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopCreationData;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopkeeperCreateException;
-import com.nisovin.shopkeepers.api.shopkeeper.TradingRecipe;
 import com.nisovin.shopkeepers.api.shopkeeper.container.DefaultShopContainerTypes;
 import com.nisovin.shopkeepers.api.shopkeeper.container.ShopContainer;
 import com.nisovin.shopkeepers.api.shopkeeper.container.ShopContainerType;
@@ -40,16 +38,14 @@ import com.nisovin.shopkeepers.api.shopkeeper.player.PlayerShopkeeper;
 import com.nisovin.shopkeepers.api.shopkeeper.player.members.DefaultPlayerShopAccessLevels;
 import com.nisovin.shopkeepers.api.shopkeeper.player.members.PlayerShopAccessLevel;
 import com.nisovin.shopkeepers.api.shopkeeper.player.members.PlayerShopMember;
-import com.nisovin.shopkeepers.api.ui.DefaultUITypes;
 import com.nisovin.shopkeepers.api.user.User;
-import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
 import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.config.Settings.DerivedSettings;
 import com.nisovin.shopkeepers.container.SKShopContainer;
 import com.nisovin.shopkeepers.currency.Currencies;
 import com.nisovin.shopkeepers.currency.Currency;
 import com.nisovin.shopkeepers.currency.CurrencyInventoryUtils;
-import com.nisovin.shopkeepers.debug.DebugOptions;
+import com.nisovin.shopkeepers.debug.SKDebugOptions;
 import com.nisovin.shopkeepers.items.ItemUpdates;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.naming.ShopkeeperNaming;
@@ -62,38 +58,45 @@ import com.nisovin.shopkeepers.shopkeeper.migration.Migration;
 import com.nisovin.shopkeepers.shopkeeper.migration.MigrationPhase;
 import com.nisovin.shopkeepers.shopkeeper.migration.ShopkeeperDataMigrator;
 import com.nisovin.shopkeepers.shopkeeper.player.members.SKPlayerShopMember;
+import com.nisovin.shopkeepers.ui.SKDefaultUITypes;
 import com.nisovin.shopkeepers.ui.containers.PlayerShopContainersEditorViewProvider;
-import com.nisovin.shopkeepers.ui.lib.UISessionManager;
 import com.nisovin.shopkeepers.ui.members.PlayerShopMembersEditorViewProvider;
 import com.nisovin.shopkeepers.user.SKUser;
-import com.nisovin.shopkeepers.util.annotations.ReadOnly;
-import com.nisovin.shopkeepers.util.annotations.ReadWrite;
-import com.nisovin.shopkeepers.util.bukkit.BlockLocation;
-import com.nisovin.shopkeepers.util.bukkit.LocationUtils;
-import com.nisovin.shopkeepers.util.bukkit.PermissionUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.data.container.DataContainer;
-import com.nisovin.shopkeepers.util.data.property.BasicProperty;
-import com.nisovin.shopkeepers.util.data.property.Property;
-import com.nisovin.shopkeepers.util.data.property.validation.bukkit.ItemStackValidators;
-import com.nisovin.shopkeepers.util.data.property.validation.java.StringValidators;
-import com.nisovin.shopkeepers.util.data.serialization.DataAccessor;
-import com.nisovin.shopkeepers.util.data.serialization.InvalidDataException;
-import com.nisovin.shopkeepers.util.data.serialization.bukkit.ItemStackSerializers;
-import com.nisovin.shopkeepers.util.data.serialization.java.BooleanSerializers;
-import com.nisovin.shopkeepers.util.data.serialization.java.InstantSerializers;
-import com.nisovin.shopkeepers.util.data.serialization.java.NumberSerializers;
-import com.nisovin.shopkeepers.util.data.serialization.java.StringSerializers;
-import com.nisovin.shopkeepers.util.data.serialization.java.UUIDSerializers;
-import com.nisovin.shopkeepers.util.inventory.InventoryUtils;
+import com.nisovin.shopkeepers.util.bukkit.SKTextUtils;
+import com.nisovin.shopkeepers.util.data.serialization.ItemStackSerializers;
 import com.nisovin.shopkeepers.util.inventory.ItemMigration;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.java.CollectionUtils;
-import com.nisovin.shopkeepers.util.java.CyclicCounter;
-import com.nisovin.shopkeepers.util.java.RateLimiter;
-import com.nisovin.shopkeepers.util.java.StringUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.logging.Log;
+import com.nisovin.shopkeepers.util.inventory.SKItemUtils;
+import com.nisovin.shopkeepers.util.inventory.SKUnmodifiableItemStack;
+
+import de.blablubbabc.commons.annotations.ReadOnly;
+import de.blablubbabc.commons.annotations.ReadWrite;
+import de.blablubbabc.commons.data.container.DataContainer;
+import de.blablubbabc.commons.data.property.BasicProperty;
+import de.blablubbabc.commons.data.property.Property;
+import de.blablubbabc.commons.data.property.validation.bukkit.ItemStackValidators;
+import de.blablubbabc.commons.data.property.validation.java.StringValidators;
+import de.blablubbabc.commons.data.serialization.DataAccessor;
+import de.blablubbabc.commons.data.serialization.InvalidDataException;
+import de.blablubbabc.commons.data.serialization.java.BooleanSerializers;
+import de.blablubbabc.commons.data.serialization.java.InstantSerializers;
+import de.blablubbabc.commons.data.serialization.java.NumberSerializers;
+import de.blablubbabc.commons.data.serialization.java.StringSerializers;
+import de.blablubbabc.commons.data.serialization.java.UUIDSerializers;
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.ui.UISessionManager;
+import de.blablubbabc.commons.util.bukkit.BlockLocation;
+import de.blablubbabc.commons.util.bukkit.LocationUtils;
+import de.blablubbabc.commons.util.bukkit.PermissionUtils;
+import de.blablubbabc.commons.util.inventory.InventoryUtils;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
+import de.blablubbabc.commons.util.java.CollectionUtils;
+import de.blablubbabc.commons.util.java.CyclicCounter;
+import de.blablubbabc.commons.util.java.RateLimiter;
+import de.blablubbabc.commons.util.java.StringUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 public abstract class AbstractPlayerShopkeeper
 		extends AbstractShopkeeper implements PlayerShopkeeper {
@@ -130,7 +133,8 @@ public abstract class AbstractPlayerShopkeeper
 
 				// Write back the migrated hire cost item:
 				shopkeeperData.set(HIRE_COST_ITEM, hireCost);
-				Log.debug(DebugOptions.itemMigrations, () -> logPrefix + "Migrated hire cost item.");
+				Log.debug(SKDebugOptions.ITEM_MIGRATIONS,
+						() -> logPrefix + "Migrated hire cost item.");
 				return true;
 			}
 		});
@@ -257,7 +261,7 @@ public abstract class AbstractPlayerShopkeeper
 
 	private boolean forHire = false;
 	// Preserved when hired to potentially later restore the for-hire state:
-	private @Nullable UnmodifiableItemStack hireCost = null;
+	private @Nullable SKUnmodifiableItemStack hireCost = null;
 
 	// The cached expiration timestamp that the expiration notifications were last computed against,
 	// or null if the shop does not expire or the expiration timestamp was not calculated yet.
@@ -309,13 +313,13 @@ public abstract class AbstractPlayerShopkeeper
 
 	@Override
 	protected void setup() {
-		this.registerViewProviderIfMissing(DefaultUITypes.SHOP_MEMBERS_EDITOR(), () -> {
+		this.registerViewProviderIfMissing(SKDefaultUITypes.SHOP_MEMBERS_EDITOR(), () -> {
 			return new PlayerShopMembersEditorViewProvider(this);
 		});
-		this.registerViewProviderIfMissing(DefaultUITypes.SHOP_CONTAINERS_EDITOR(), () -> {
+		this.registerViewProviderIfMissing(SKDefaultUITypes.SHOP_CONTAINERS_EDITOR(), () -> {
 			return new PlayerShopContainersEditorViewProvider(this);
 		});
-		this.registerViewProviderIfMissing(DefaultUITypes.HIRING(), () -> {
+		this.registerViewProviderIfMissing(SKDefaultUITypes.HIRING(), () -> {
 			return new PlayerShopHiringViewProvider(this);
 		});
 		super.setup();
@@ -374,7 +378,7 @@ public abstract class AbstractPlayerShopkeeper
 				assert !ItemUtils.isEmpty(updatedHireCost);
 				shopkeeperData.set(HIRE_COST_ITEM, updatedHireCost);
 
-				Log.debug(DebugOptions.itemUpdates, logPrefix + "Updated hire cost item.");
+				Log.debug(SKDebugOptions.ITEM_UPDATES, logPrefix + "Updated hire cost item.");
 				return 1;
 			}
 		} catch (InvalidDataException e) {
@@ -588,7 +592,7 @@ public abstract class AbstractPlayerShopkeeper
 
 	@Override
 	public String getOwnerString() {
-		return TextUtils.getPlayerString(owner.getUser());
+		return SKTextUtils.getPlayerString(owner.getUser());
 	}
 
 	@Override
@@ -840,7 +844,7 @@ public abstract class AbstractPlayerShopkeeper
 			if (!this.hasAccessLevel(player, accessLevel)
 					&& !PermissionUtils.hasPermission(player, ShopkeepersPlugin.BYPASS_PERMISSION)) {
 				if (!silent) {
-					TextUtils.sendMessage(player, Messages.missingAccessLevel);
+					TextHelpers.sendMessage(player, Messages.missingAccessLevel);
 				}
 				return false;
 			}
@@ -856,7 +860,7 @@ public abstract class AbstractPlayerShopkeeper
 
 	public boolean canEditMembers(Player player, boolean silent) {
 		Validate.notNull(player, "player is null");
-		return this.canAccess(player, DefaultUITypes.SHOP_MEMBERS_EDITOR(), silent);
+		return this.canAccess(player, SKDefaultUITypes.SHOP_MEMBERS_EDITOR(), silent);
 	}
 
 	// TRADE NOTIFICATIONS
@@ -930,14 +934,14 @@ public abstract class AbstractPlayerShopkeeper
 
 	@Override
 	public void setForHire(@ReadOnly @Nullable ItemStack hireCost) {
-		this.setForHire(ItemUtils.unmodifiableClone(hireCost));
+		this.setForHire(SKItemUtils.asApi(ItemUtils.unmodifiableClone(hireCost)));
 	}
 
 	@Override
-	public void setForHire(@Nullable UnmodifiableItemStack hireCost) {
+	public void setForHire(com.nisovin.shopkeepers.api.util.@Nullable UnmodifiableItemStack hireCost) {
 		// A non-empty hire cost item enables hiring. An empty item clears both the for-hire state
 		// and the hire cost item:
-		this._setForHire(true, hireCost);
+		this._setForHire(true, SKItemUtils.asLib(hireCost));
 		this.markExpirationOutdated();
 		this.markDirty();
 	}
@@ -972,7 +976,7 @@ public abstract class AbstractPlayerShopkeeper
 			this.hireCost = null;
 			this.forHire = false;
 		} else {
-			this.hireCost = Unsafe.assertNonNull(hireCost);
+			this.hireCost = SKItemUtils.asSKNonNull(Unsafe.assertNonNull(hireCost));
 			this.forHire = forHire;
 		}
 
@@ -988,12 +992,12 @@ public abstract class AbstractPlayerShopkeeper
 			// state or hire cost item:
 			// TODO Send a feedback message to players?
 			UISessionManager.getInstance()
-					.abortUISessionsForContextDelayed(this, DefaultUITypes.HIRING());
+					.abortUISessionsForContextDelayed(this, SKDefaultUITypes.HIRING());
 		}
 	}
 
 	@Override
-	public @Nullable UnmodifiableItemStack getHireCost() {
+	public @Nullable SKUnmodifiableItemStack getHireCost() {
 		return hireCost;
 	}
 
@@ -1486,7 +1490,7 @@ public abstract class AbstractPlayerShopkeeper
 
 	// Returns null (and logs a warning) if the price cannot be represented correctly by currency
 	// items.
-	protected final @Nullable TradingRecipe createSellingRecipe(
+	protected final @Nullable SKTradingRecipe createSellingRecipe(
 			UnmodifiableItemStack itemBeingSold,
 			int price,
 			boolean outOfStock
@@ -1537,7 +1541,7 @@ public abstract class AbstractPlayerShopkeeper
 
 	// Returns null (and logs a warning) if the price cannot be represented correctly by currency
 	// items.
-	protected final @Nullable TradingRecipe createBuyingRecipe(
+	protected final @Nullable SKTradingRecipe createBuyingRecipe(
 			UnmodifiableItemStack itemBeingBought,
 			int price,
 			boolean outOfStock
@@ -1574,7 +1578,7 @@ public abstract class AbstractPlayerShopkeeper
 
 	@Override
 	public boolean openHireWindow(Player player) {
-		return this.openWindow(DefaultUITypes.HIRING(), player);
+		return this.openView(SKDefaultUITypes.HIRING(), player);
 	}
 
 	@Deprecated
@@ -1592,12 +1596,12 @@ public abstract class AbstractPlayerShopkeeper
 
 	@Override
 	public boolean openMembersEditorWindow(Player player) {
-		return this.openWindow(DefaultUITypes.SHOP_MEMBERS_EDITOR(), player);
+		return this.openView(SKDefaultUITypes.SHOP_MEMBERS_EDITOR(), player);
 	}
 
 	@Override
 	public boolean openContainersEditorWindow(Player player) {
-		return this.openWindow(DefaultUITypes.SHOP_CONTAINERS_EDITOR(), player);
+		return this.openView(SKDefaultUITypes.SHOP_CONTAINERS_EDITOR(), player);
 	}
 
 	@Override

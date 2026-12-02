@@ -19,12 +19,13 @@ import org.junit.Assert;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.testutil.AbstractBukkitTest;
-import com.nisovin.shopkeepers.util.bukkit.ConfigUtils;
-import com.nisovin.shopkeepers.util.data.container.DataContainer;
-import com.nisovin.shopkeepers.util.java.ClassUtils;
+
+import de.blablubbabc.commons.data.container.DataContainer;
+import de.blablubbabc.commons.util.bukkit.ConfigUtils;
+import de.blablubbabc.commons.util.java.ClassUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 public class ConfigTests extends AbstractBukkitTest {
 

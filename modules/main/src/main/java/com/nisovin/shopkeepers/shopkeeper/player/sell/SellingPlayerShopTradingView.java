@@ -3,19 +3,21 @@ package com.nisovin.shopkeepers.shopkeeper.player.sell;
 import org.bukkit.entity.Player;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
-import com.nisovin.shopkeepers.api.shopkeeper.TradingRecipe;
 import com.nisovin.shopkeepers.api.shopkeeper.offers.PriceOffer;
-import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
 import com.nisovin.shopkeepers.currency.CurrencyInventoryUtils;
 import com.nisovin.shopkeepers.lang.Messages;
+import com.nisovin.shopkeepers.shopkeeper.SKTradingRecipe;
 import com.nisovin.shopkeepers.shopkeeper.player.PlayerShopTaxUtils;
 import com.nisovin.shopkeepers.shopkeeper.player.PlayerShopTradingView;
-import com.nisovin.shopkeepers.ui.lib.UIState;
 import com.nisovin.shopkeepers.ui.trading.Trade;
 import com.nisovin.shopkeepers.ui.trading.TradingContext;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.inventory.InventoryUtils;
+
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.ui.UIState;
+import de.blablubbabc.commons.util.inventory.InventoryUtils;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 public class SellingPlayerShopTradingView extends PlayerShopTradingView {
 
@@ -43,14 +45,14 @@ public class SellingPlayerShopTradingView extends PlayerShopTradingView {
 
 		SKSellingPlayerShopkeeper shopkeeper = this.getShopkeeperNonNull();
 		Player tradingPlayer = trade.getTradingPlayer();
-		TradingRecipe tradingRecipe = trade.getTradingRecipe();
+		SKTradingRecipe tradingRecipe = trade.getTradingRecipe();
 
 		// Get offer for this type of item:
 		UnmodifiableItemStack soldItem = tradingRecipe.getResultItem();
-		PriceOffer offer = shopkeeper.getOffer(soldItem);
+		PriceOffer offer = shopkeeper.getOffer(ItemUtils.asItemStack(soldItem));
 		if (offer == null) {
 			// Unexpected, because the recipes were created based on the shopkeeper's offers.
-			TextUtils.sendMessage(tradingPlayer, Messages.cannotTradeUnexpectedTrade);
+			TextHelpers.sendMessage(tradingPlayer, Messages.cannotTradeUnexpectedTrade);
 			this.debugPreventedTrade(
 					"Could not find the offer corresponding to the trading recipe!"
 			);
@@ -61,7 +63,7 @@ public class SellingPlayerShopTradingView extends PlayerShopTradingView {
 		int expectedSoldItemAmount = offer.getItem().getAmount();
 		if (expectedSoldItemAmount != soldItem.getAmount()) {
 			// Unexpected, because the recipe was created based on this offer.
-			TextUtils.sendMessage(tradingPlayer, Messages.cannotTradeUnexpectedTrade);
+			TextHelpers.sendMessage(tradingPlayer, Messages.cannotTradeUnexpectedTrade);
 			this.debugPreventedTrade("The offer does not match the trading recipe!");
 			return false;
 		}
@@ -70,7 +72,7 @@ public class SellingPlayerShopTradingView extends PlayerShopTradingView {
 		int recipePrice = CurrencyInventoryUtils.getCurrencyValue(tradingRecipe.getItem1())
 				+ CurrencyInventoryUtils.getCurrencyValue(tradingRecipe.getItem2());
 		if (recipePrice != offer.getPrice()) {
-			TextUtils.sendMessage(tradingPlayer, Messages.cannotTradeUnexpectedTrade);
+			TextHelpers.sendMessage(tradingPlayer, Messages.cannotTradeUnexpectedTrade);
 			this.debugPreventedTrade("The price of the trading recipe does not match the offer!");
 			return false;
 		}
@@ -85,7 +87,7 @@ public class SellingPlayerShopTradingView extends PlayerShopTradingView {
 		if (!super.finalTradePreparation(trade)) return false;
 
 		Player tradingPlayer = trade.getTradingPlayer();
-		TradingRecipe tradingRecipe = trade.getTradingRecipe();
+		SKTradingRecipe tradingRecipe = trade.getTradingRecipe();
 		PriceOffer offer = Unsafe.assertNonNull(this.currentOffer);
 
 		// Remove the result items from the stock containers:
@@ -94,7 +96,7 @@ public class SellingPlayerShopTradingView extends PlayerShopTradingView {
 		// result item.
 		UnmodifiableItemStack soldItem = tradingRecipe.getResultItem();
 		if (InventoryUtils.removeItems(this.stockContents, soldItem) != 0) {
-			TextUtils.sendMessage(tradingPlayer, Messages.cannotTradeInsufficientStock);
+			TextHelpers.sendMessage(tradingPlayer, Messages.cannotTradeInsufficientStock);
 			this.debugPreventedTrade("The shop's containers do not contain the required items.");
 			return false;
 		}
@@ -104,7 +106,7 @@ public class SellingPlayerShopTradingView extends PlayerShopTradingView {
 		// "received" items during the subsequent trade event.
 		int amountAfterTaxes = PlayerShopTaxUtils.getAmountAfterTaxes(offer.getPrice());
 		if (CurrencyInventoryUtils.addCurrency(this.earningsContents, amountAfterTaxes) != 0) {
-			TextUtils.sendMessage(tradingPlayer, Messages.cannotTradeInsufficientStorageSpace);
+			TextHelpers.sendMessage(tradingPlayer, Messages.cannotTradeInsufficientStorageSpace);
 			this.debugPreventedTrade("The shop's containers cannot hold the traded items.");
 			return false;
 		}

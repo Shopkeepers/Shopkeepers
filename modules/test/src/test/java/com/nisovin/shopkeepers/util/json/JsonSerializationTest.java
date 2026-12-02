@@ -5,8 +5,10 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 import org.junit.Assert;
 import org.junit.Test;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.util.AbstractItemStackSerializationTest;
+
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.json.JsonUtils;
 
 public class JsonSerializationTest extends AbstractItemStackSerializationTest<@Nullable String> {
 

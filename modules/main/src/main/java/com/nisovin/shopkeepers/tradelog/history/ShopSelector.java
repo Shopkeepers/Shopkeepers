@@ -5,9 +5,10 @@ import java.util.UUID;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
-import com.nisovin.shopkeepers.text.Text;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
+import com.nisovin.shopkeepers.util.bukkit.SKTextUtils;
+
+import de.blablubbabc.commons.text.Text;
+import de.blablubbabc.commons.util.java.Validate;
 
 public interface ShopSelector {
 
@@ -122,7 +123,7 @@ public interface ShopSelector {
 
 		@Override
 		public Text getShopIdentifier() {
-			return TextUtils.getShopText(shopkeeper);
+			return SKTextUtils.getShopText(shopkeeper);
 		}
 
 		@Override

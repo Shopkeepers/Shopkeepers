@@ -11,18 +11,19 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 
 import com.nisovin.shopkeepers.api.events.ShopkeeperEditedEvent;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
-import com.nisovin.shopkeepers.input.InputRequest;
-import com.nisovin.shopkeepers.input.interaction.InteractionInput;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopcreation.ShopkeeperPlacement;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopType;
 import com.nisovin.shopkeepers.shopobjects.AbstractShopObjectType;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.logging.Log;
+
+import de.blablubbabc.commons.input.InputRequest;
+import de.blablubbabc.commons.input.interaction.InteractionInput;
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 public class ShopkeeperMoving {
 
@@ -112,7 +113,7 @@ public class ShopkeeperMoving {
 		public void onAborted() {
 			if (!player.isValid()) return;
 
-			TextUtils.sendMessage(player, Messages.shopkeeperMoveAborted);
+			TextHelpers.sendMessage(player, Messages.shopkeeperMoveAborted);
 		}
 	}
 
@@ -174,7 +175,7 @@ public class ShopkeeperMoving {
 				shopkeeper
 		);
 		if (!isSpawnLocationValid) {
-			TextUtils.sendMessage(player, Messages.shopkeeperMoveAborted);
+			TextHelpers.sendMessage(player, Messages.shopkeeperMoveAborted);
 			return false;
 		}
 
@@ -182,7 +183,7 @@ public class ShopkeeperMoving {
 		shopkeeper.teleport(newLocation, blockFace);
 
 		// Inform the player:
-		TextUtils.sendMessage(player, Messages.shopkeeperMoved);
+		TextHelpers.sendMessage(player, Messages.shopkeeperMoved);
 
 		// Call an event:
 		Bukkit.getPluginManager().callEvent(new ShopkeeperEditedEvent(shopkeeper, player));

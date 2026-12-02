@@ -11,30 +11,31 @@ import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopCreationData;
-import com.nisovin.shopkeepers.api.shopobjects.living.LivingShopEquipment;
-import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
 import com.nisovin.shopkeepers.compat.Compat;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.shopobjects.ShopObjectData;
 import com.nisovin.shopkeepers.shopobjects.entity.base.BaseEntityShopObjectCreationContext;
 import com.nisovin.shopkeepers.shopobjects.entity.base.BaseEntityShopObjectType;
+import com.nisovin.shopkeepers.shopobjects.living.SKLivingShopEquipment;
 import com.nisovin.shopkeepers.shopobjects.living.SKLivingShopObject;
 import com.nisovin.shopkeepers.ui.editor.Button;
 import com.nisovin.shopkeepers.ui.editor.ShopkeeperActionButton;
-import com.nisovin.shopkeepers.util.bukkit.EquipmentUtils;
-import com.nisovin.shopkeepers.util.data.property.BasicProperty;
-import com.nisovin.shopkeepers.util.data.property.Property;
-import com.nisovin.shopkeepers.util.data.property.value.PropertyValue;
-import com.nisovin.shopkeepers.util.data.serialization.InvalidDataException;
-import com.nisovin.shopkeepers.util.data.serialization.bukkit.NamespacedKeySerializers;
-import com.nisovin.shopkeepers.util.data.serialization.java.BooleanSerializers;
-import com.nisovin.shopkeepers.util.data.serialization.java.EnumSerializers;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
 import com.nisovin.shopkeepers.util.inventory.NautilusArmor;
-import com.nisovin.shopkeepers.util.java.EnumUtils;
+
+import de.blablubbabc.commons.data.property.BasicProperty;
+import de.blablubbabc.commons.data.property.Property;
+import de.blablubbabc.commons.data.property.value.PropertyValue;
+import de.blablubbabc.commons.data.serialization.InvalidDataException;
+import de.blablubbabc.commons.data.serialization.bukkit.NamespacedKeySerializers;
+import de.blablubbabc.commons.data.serialization.java.BooleanSerializers;
+import de.blablubbabc.commons.data.serialization.java.EnumSerializers;
+import de.blablubbabc.commons.util.bukkit.EquipmentUtils;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
+import de.blablubbabc.commons.util.java.EnumUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 // Note: Does not support the baby variant even though it implements the Ageable interface.
 //TODO Use the ZombieNautilius type once we support 1.21.11+
@@ -248,7 +249,7 @@ public class ZombieNautilusShop extends SKLivingShopObject<Tameable> {
 		// The armor uses the body equipment slot. If a non-empty equipment item is set, e.g. via
 		// the equipment editor, the equipment takes precedence.
 		if (EquipmentUtils.EQUIPMENT_SLOT_BODY.isPresent()) {
-			LivingShopEquipment shopEquipment = this.getEquipment();
+			SKLivingShopEquipment shopEquipment = this.getEquipment();
 			@Nullable UnmodifiableItemStack bodyItem = shopEquipment.getItem(EquipmentUtils.EQUIPMENT_SLOT_BODY.get());
 			if (!ItemUtils.isEmpty(bodyItem)) {
 				return;

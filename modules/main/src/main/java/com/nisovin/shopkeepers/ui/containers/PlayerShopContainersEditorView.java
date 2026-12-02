@@ -19,31 +19,32 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.events.ShopkeeperEditedEvent;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.container.DefaultShopContainerTypes;
 import com.nisovin.shopkeepers.api.shopkeeper.container.ShopContainer;
 import com.nisovin.shopkeepers.api.shopkeeper.container.ShopContainerType;
-import com.nisovin.shopkeepers.api.ui.DefaultUITypes;
 import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.container.SKShopContainer;
 import com.nisovin.shopkeepers.container.ShopContainers;
-import com.nisovin.shopkeepers.input.interaction.InteractionInput;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopcreation.ContainerSelection;
 import com.nisovin.shopkeepers.shopkeeper.player.AbstractPlayerShopkeeper;
-import com.nisovin.shopkeepers.ui.confirmations.ConfirmationUI;
-import com.nisovin.shopkeepers.ui.confirmations.ConfirmationUIState;
-import com.nisovin.shopkeepers.ui.lib.UIState;
-import com.nisovin.shopkeepers.ui.lib.View;
-import com.nisovin.shopkeepers.util.bukkit.BlockLocation;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.inventory.ChestLayout;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.java.CollectionUtils;
-import com.nisovin.shopkeepers.util.java.StringUtils;
-import com.nisovin.shopkeepers.util.logging.Log;
+import com.nisovin.shopkeepers.ui.SKDefaultUITypes;
+import com.nisovin.shopkeepers.ui.SKView;
 
-public class PlayerShopContainersEditorView extends View {
+import de.blablubbabc.commons.input.interaction.InteractionInput;
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.ui.UIState;
+import de.blablubbabc.commons.ui.confirmations.ConfirmationUI;
+import de.blablubbabc.commons.ui.confirmations.ConfirmationUIState;
+import de.blablubbabc.commons.util.bukkit.BlockLocation;
+import de.blablubbabc.commons.util.inventory.ChestLayout;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.java.CollectionUtils;
+import de.blablubbabc.commons.util.java.StringUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
+
+public class PlayerShopContainersEditorView extends SKView {
 
 	// Reserve two inventory rows for potential future additions (page navigation or additional
 	// buttons).
@@ -252,12 +253,12 @@ public class PlayerShopContainersEditorView extends View {
 					// Removal confirmed.
 					if (!player.isValid()) return;
 					if (!shopkeeper.isValid()) {
-						TextUtils.sendMessage(player, Messages.shopNoLongerExists);
+						TextHelpers.sendMessage(player, Messages.shopNoLongerExists);
 						return;
 					}
 
 					// The player's access permission might have changed in the meantime:
-					var viewProvider = shopkeeper.getViewProvider(DefaultUITypes.SHOP_CONTAINERS_EDITOR());
+					var viewProvider = shopkeeper.getViewProvider(SKDefaultUITypes.SHOP_CONTAINERS_EDITOR());
 					if (viewProvider == null || !viewProvider.canAccess(player, false)) {
 						return;
 					}
@@ -276,7 +277,7 @@ public class PlayerShopContainersEditorView extends View {
 							container.getZ()
 					);
 
-					TextUtils.sendMessage(player, Messages.shopContainerRemoved,
+					TextHelpers.sendMessage(player, Messages.shopContainerRemoved,
 							"container_world", container.getWorldName(),
 							"container_x", container.getX(),
 							"container_y", container.getY(),
@@ -319,7 +320,7 @@ public class PlayerShopContainersEditorView extends View {
 					player,
 					new AddShopContainerRequest(shopkeeper, player)
 			);
-			TextUtils.sendMessage(player, Messages.clickShopContainerToAdd);
+			TextHelpers.sendMessage(player, Messages.clickShopContainerToAdd);
 		});
 	}
 
@@ -389,7 +390,7 @@ public class PlayerShopContainersEditorView extends View {
 
 		private void addContainer(Block containerBlock) {
 			if (!shopkeeper.isValid()) {
-				TextUtils.sendMessage(player, Messages.shopNoLongerExists);
+				TextHelpers.sendMessage(player, Messages.shopNoLongerExists);
 				return;
 			}
 
@@ -401,7 +402,7 @@ public class PlayerShopContainersEditorView extends View {
 
 			// Check for a supported container type:
 			if (!ShopContainers.isSupportedContainer(containerBlock.getType())) {
-				TextUtils.sendMessage(player, Messages.unsupportedContainer);
+				TextHelpers.sendMessage(player, Messages.unsupportedContainer);
 				return;
 			}
 
@@ -420,7 +421,7 @@ public class PlayerShopContainersEditorView extends View {
 				var containerLocation = BlockLocation.of(containerBlock);
 				double maxContainerDistanceSq = Settings.maxContainerDistance * Settings.maxContainerDistance;
 				if (containerLocation.getDistanceSquared(shopLocation) > maxContainerDistanceSq) {
-					TextUtils.sendMessage(player, Messages.containerTooFarAway);
+					TextHelpers.sendMessage(player, Messages.containerTooFarAway);
 					return;
 				}
 			}
@@ -434,7 +435,7 @@ public class PlayerShopContainersEditorView extends View {
 					DefaultShopContainerTypes.STOCK_AND_EARNINGS()
 			);
 
-			TextUtils.sendMessage(player, Messages.shopContainerAdded,
+			TextHelpers.sendMessage(player, Messages.shopContainerAdded,
 					"container_world", containerBlock.getWorld().getName(),
 					"container_x", containerBlock.getX(),
 					"container_y", containerBlock.getY(),
@@ -458,7 +459,7 @@ public class PlayerShopContainersEditorView extends View {
 		public void onAborted() {
 			if (!player.isValid()) return;
 
-			TextUtils.sendMessage(player, Messages.containerSelectionAborted);
+			TextHelpers.sendMessage(player, Messages.containerSelectionAborted);
 		}
 	}
 }

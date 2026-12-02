@@ -143,6 +143,46 @@ subprojects {
 		maven { url = 'https://hub.spigotmc.org/nexus/content/groups/public/' }
 		// Paper
 		maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+		// BlaCommons
+		maven { url = 'https://raw.githubusercontent.com/blablubbabc/BlaCommonsRepository/main/releases/' }
+		// WorldGuard
+		maven {
+			url = 'https://maven.enginehub.org/repo/'
+			content {
+				includeGroup 'com.sk89q.worldguard'
+				includeGroup 'com.sk89q.worldedit'
+				includeGroup 'com.sk89q.worldedit.worldedit-libs'
+			}
+		}
+		// Citizens
+		maven {
+			url = 'https://maven.citizensnpcs.co/repo'
+			content {
+				includeGroup 'net.citizensnpcs'
+			}
+		}
+		// bStats
+		maven {
+			url = 'https://repo.codemc.org/repository/maven-public/'
+			content {
+				includeGroup 'org.bstats'
+			}
+		}
+		// Towny
+		maven {
+			url = 'https://repo.glaremasters.me/repository/towny/'
+			content {
+				includeGroup 'com.palmergames.bukkit.towny'
+			}
+		}
+		// Towny alternative (needs a different group id), VaultAPI
+		maven {
+			url = 'https://jitpack.io'
+			content {
+				includeGroup 'com.github.TownyAdvanced'
+				includeGroup 'com.github.MilkBowl'
+			}
+		}
 	}
 
 	// Shared plugin / task configurations:

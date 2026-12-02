@@ -9,14 +9,17 @@ import org.bukkit.inventory.PlayerInventory;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.api.events.ShopkeeperTradeEvent;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
 import com.nisovin.shopkeepers.api.shopkeeper.TradingRecipe;
-import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.java.KeyValueStore;
-import com.nisovin.shopkeepers.util.java.MapBasedKeyValueStore;
-import com.nisovin.shopkeepers.util.java.Validate;
+import com.nisovin.shopkeepers.shopkeeper.SKTradingRecipe;
+import com.nisovin.shopkeepers.util.inventory.SKItemUtils;
+
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
+import de.blablubbabc.commons.util.java.KeyValueStore;
+import de.blablubbabc.commons.util.java.MapBasedKeyValueStore;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * Information about a trade that is currently being processed.
@@ -25,7 +28,7 @@ public final class Trade {
 
 	private final TradingContext tradingContext;
 	private final int tradeNumber;
-	private final TradingRecipe tradingRecipe;
+	private final SKTradingRecipe tradingRecipe;
 	private final ItemStack offeredItem1;
 	private final @Nullable ItemStack offeredItem2;
 	private final boolean swappedItemOrder;
@@ -54,7 +57,7 @@ public final class Trade {
 	Trade(
 			TradingContext tradingContext,
 			int tradeNumber,
-			TradingRecipe tradingRecipe,
+			SKTradingRecipe tradingRecipe,
 			ItemStack offeredItem1,
 			@Nullable ItemStack offeredItem2,
 			boolean swappedItemOrder
@@ -89,8 +92,8 @@ public final class Trade {
 				tradingContext.getTradingPlayer(),
 				tradingContext.getInventoryClickEvent(),
 				tradingRecipe,
-				UnmodifiableItemStack.ofNonNull(eventOfferedItem1),
-				UnmodifiableItemStack.of(eventOfferedItem2),
+				SKItemUtils.asApiNonNull(UnmodifiableItemStack.ofNonNull(eventOfferedItem1)),
+				SKItemUtils.asApi(UnmodifiableItemStack.of(eventOfferedItem2)),
 				swappedItemOrder
 		);
 	}
@@ -168,7 +171,7 @@ public final class Trade {
 	 * 
 	 * @return the trading recipe, not <code>null</code>
 	 */
-	public TradingRecipe getTradingRecipe() {
+	public SKTradingRecipe getTradingRecipe() {
 		return tradingRecipe;
 	}
 

@@ -9,17 +9,19 @@ import org.bukkit.inventory.ItemStack;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.lang.Messages;
-import com.nisovin.shopkeepers.ui.lib.UIState;
 import com.nisovin.shopkeepers.ui.trading.Trade;
 import com.nisovin.shopkeepers.ui.trading.TradingContext;
 import com.nisovin.shopkeepers.ui.trading.TradingView;
-import com.nisovin.shopkeepers.util.bukkit.PermissionUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.inventory.InventoryUtils;
-import com.nisovin.shopkeepers.util.logging.Log;
+
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.ui.UIState;
+import de.blablubbabc.commons.util.bukkit.PermissionUtils;
+import de.blablubbabc.commons.util.bukkit.TextUtils;
+import de.blablubbabc.commons.util.inventory.InventoryUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 public class PlayerShopTradingView extends TradingView {
 
@@ -70,7 +72,7 @@ public class PlayerShopTradingView extends TradingView {
 		if (Settings.preventTradingWithOwnShop
 				&& shopkeeper.isMember(tradingPlayer)
 				&& !PermissionUtils.hasPermission(tradingPlayer, ShopkeepersPlugin.BYPASS_PERMISSION)) {
-			TextUtils.sendMessage(tradingPlayer, Messages.cannotTradeWithOwnShop);
+			TextHelpers.sendMessage(tradingPlayer, Messages.cannotTradeWithOwnShop);
 			this.debugPreventedTrade("Trading with the own shop is not allowed.");
 			return false;
 		}
@@ -81,7 +83,7 @@ public class PlayerShopTradingView extends TradingView {
 			if (memberPlayer != null
 					&& !shopkeeper.isMember(tradingPlayer)
 					&& !PermissionUtils.hasPermission(tradingPlayer, ShopkeepersPlugin.BYPASS_PERMISSION)) {
-				TextUtils.sendMessage(tradingPlayer, Messages.cannotTradeWhileMemberOnline,
+				TextHelpers.sendMessage(tradingPlayer, Messages.cannotTradeWhileMemberOnline,
 						"member", Unsafe.assertNonNull(memberPlayer.getName())
 				);
 				this.debugPreventedTrade("Trading is not allowed while a shop member is online: "

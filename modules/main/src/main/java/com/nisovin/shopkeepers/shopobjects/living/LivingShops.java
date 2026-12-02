@@ -13,8 +13,9 @@ import com.nisovin.shopkeepers.shopkeeper.migration.ShopkeeperDataMigrator;
 import com.nisovin.shopkeepers.shopobjects.AbstractShopObject;
 import com.nisovin.shopkeepers.shopobjects.ShopObjectData;
 import com.nisovin.shopkeepers.shopobjects.entity.base.BaseEntityShops;
-import com.nisovin.shopkeepers.util.data.serialization.InvalidDataException;
-import com.nisovin.shopkeepers.util.logging.Log;
+
+import de.blablubbabc.commons.data.serialization.InvalidDataException;
+import de.blablubbabc.commons.logging.Log;
 
 public class LivingShops {
 

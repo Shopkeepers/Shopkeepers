@@ -27,26 +27,30 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 import com.nisovin.shopkeepers.api.events.ShopkeeperTradeCompletedEvent;
 import com.nisovin.shopkeepers.api.events.ShopkeeperTradeEvent;
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
-import com.nisovin.shopkeepers.api.shopkeeper.TradingRecipe;
 import com.nisovin.shopkeepers.api.trading.TradeEffect;
-import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
 import com.nisovin.shopkeepers.compat.Compat;
 import com.nisovin.shopkeepers.config.Settings;
-import com.nisovin.shopkeepers.debug.Debug;
-import com.nisovin.shopkeepers.debug.DebugOptions;
+import com.nisovin.shopkeepers.debug.SKDebugOptions;
 import com.nisovin.shopkeepers.lang.Messages;
-import com.nisovin.shopkeepers.ui.lib.UIState;
-import com.nisovin.shopkeepers.ui.lib.View;
-import com.nisovin.shopkeepers.util.annotations.ReadOnly;
-import com.nisovin.shopkeepers.util.bukkit.ConfigUtils;
-import com.nisovin.shopkeepers.util.bukkit.MerchantUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.inventory.InventoryUtils;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.java.Lazy;
-import com.nisovin.shopkeepers.util.logging.Log;
+import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
+import com.nisovin.shopkeepers.shopkeeper.SKTradingRecipe;
+import com.nisovin.shopkeepers.ui.SKView;
+import com.nisovin.shopkeepers.util.bukkit.SKMerchantUtils;
+import com.nisovin.shopkeepers.util.inventory.SKItemUtils;
 
-public class TradingView extends View {
+import de.blablubbabc.commons.annotations.ReadOnly;
+import de.blablubbabc.commons.debug.Debug;
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.ui.UIState;
+import de.blablubbabc.commons.util.bukkit.ConfigUtils;
+import de.blablubbabc.commons.util.bukkit.MerchantUtils;
+import de.blablubbabc.commons.util.inventory.InventoryUtils;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
+import de.blablubbabc.commons.util.java.Lazy;
+
+public class TradingView extends SKView {
 
 	private static final Set<? extends Class<? extends InventoryEvent>> ADDITIONAL_INVENTORY_EVENTS
 			= Collections.singleton(TradeSelectEvent.class);
@@ -80,13 +84,13 @@ public class TradingView extends View {
 	protected @Nullable InventoryView openInventoryView() {
 		// Create and open the trading window:
 		Player player = this.getPlayer();
-		Shopkeeper shopkeeper = this.getShopkeeperNonNull();
+		AbstractShopkeeper shopkeeper = this.getShopkeeperNonNull();
 		String title = this.getInventoryTitle();
-		List<? extends TradingRecipe> recipes = shopkeeper.getTradingRecipes(player);
+		List<? extends SKTradingRecipe> recipes = shopkeeper.getTradingRecipes(player);
 		if (recipes.isEmpty()) {
 			// Unexpected: Already checked by the view provider.
 			this.debugNotOpeningUI(player, "Shopkeeper has no offers.");
-			TextUtils.sendMessage(player, Messages.cannotTradeNoOffers);
+			TextHelpers.sendMessage(player, Messages.cannotTradeNoOffers);
 			return null;
 		}
 		return this.openTradeWindow(title, recipes);
@@ -94,7 +98,7 @@ public class TradingView extends View {
 
 	protected @Nullable InventoryView openTradeWindow(
 			String title,
-			List<? extends TradingRecipe> recipes
+			List<? extends SKTradingRecipe> recipes
 	) {
 		var player = this.getPlayer();
 
@@ -114,29 +118,32 @@ public class TradingView extends View {
 		return inventoryView;
 	}
 
-	protected Merchant setupMerchant(List<? extends TradingRecipe> recipes) {
+	protected Merchant setupMerchant(List<? extends SKTradingRecipe> recipes) {
 		Merchant merchant = Bukkit.createMerchant();
 		this.setupMerchantRecipes(merchant, recipes);
 		return merchant;
 	}
 
-	protected void setupMerchantRecipes(Merchant merchant, List<? extends TradingRecipe> recipes) {
+	protected void setupMerchantRecipes(
+			Merchant merchant,
+			List<? extends SKTradingRecipe> recipes
+	) {
 		// Create list of merchant recipes:
 		List<MerchantRecipe> merchantRecipes = this.createMerchantRecipes(recipes);
 		// Set merchant's recipes:
 		merchant.setRecipes(merchantRecipes);
 	}
 
-	protected List<MerchantRecipe> createMerchantRecipes(List<? extends TradingRecipe> recipes) {
+	protected List<MerchantRecipe> createMerchantRecipes(List<? extends SKTradingRecipe> recipes) {
 		List<MerchantRecipe> merchantRecipes = new ArrayList<>();
-		for (TradingRecipe recipe : recipes) {
+		for (SKTradingRecipe recipe : recipes) {
 			merchantRecipes.add(this.createMerchantRecipe(recipe));
 		}
 		return merchantRecipes;
 	}
 
-	protected MerchantRecipe createMerchantRecipe(TradingRecipe recipe) {
-		return MerchantUtils.createMerchantRecipe(recipe); // Default
+	protected MerchantRecipe createMerchantRecipe(SKTradingRecipe recipe) {
+		return SKMerchantUtils.createMerchantRecipe(recipe); // Default
 	}
 
 	protected String getInventoryTitle() {
@@ -163,8 +170,8 @@ public class TradingView extends View {
 		Merchant merchant = merchantInventory.getMerchant();
 		List<MerchantRecipe> oldMerchantRecipes = merchant.getRecipes();
 
-		Shopkeeper shopkeeper = this.getShopkeeperNonNull();
-		List<? extends TradingRecipe> recipes = shopkeeper.getTradingRecipes(player);
+		AbstractShopkeeper shopkeeper = this.getShopkeeperNonNull();
+		List<? extends SKTradingRecipe> recipes = shopkeeper.getTradingRecipes(player);
 		List<MerchantRecipe> newMerchantRecipes = this.createMerchantRecipes(recipes);
 		if (MerchantUtils.MERCHANT_RECIPES_IGNORE_USES_EXCEPT_BLOCKED.equals(
 				oldMerchantRecipes,
@@ -380,7 +387,7 @@ public class TradingView extends View {
 		// Left click and right click: Trade once.
 		if (action == InventoryAction.PICKUP_ALL || action == InventoryAction.PICKUP_HALF) {
 			if (this.handleTrade(trade)) {
-				UnmodifiableItemStack resultItem = trade.getTradeEvent().getResultItem();
+				var resultItem = SKItemUtils.asLib(trade.getTradeEvent().getResultItem());
 				boolean resultItemEmpty = ItemUtils.isEmpty(resultItem);
 
 				if (!resultItemEmpty) {
@@ -441,7 +448,7 @@ public class TradingView extends View {
 			int hotbarButton = clickEvent.getHotbarButton();
 			if (hotbarButton >= 0 && hotbarButton <= 8) {
 				if (this.handleTrade(trade)) {
-					UnmodifiableItemStack resultItem = trade.getTradeEvent().getResultItem();
+					var resultItem = SKItemUtils.asLib(trade.getTradeEvent().getResultItem());
 					boolean resultItemEmpty = ItemUtils.isEmpty(resultItem);
 
 					if (!resultItemEmpty) {
@@ -499,7 +506,7 @@ public class TradingView extends View {
 					break;
 				}
 
-				UnmodifiableItemStack resultItem = trade.getTradeEvent().getResultItem();
+				var resultItem = SKItemUtils.asLib(trade.getTradeEvent().getResultItem());
 				boolean resultItemEmpty = ItemUtils.isEmpty(resultItem);
 
 				ItemStack[] newPlayerContents = null;
@@ -614,10 +621,10 @@ public class TradingView extends View {
 			if (!silent) {
 				Log.debug(() -> this.getContext().getLogPrefix() + "Not handling trade: "
 						+ "There is no item in the clicked result slot (no trade available).");
-				if (Debug.isDebugging(DebugOptions.emptyTrades)) {
+				if (Debug.isDebugging(SKDebugOptions.EMPTY_TRADES)) {
 					int selectedRecipeIndex = merchantInventory.getSelectedRecipeIndex();
 					Log.debug("Selected trading recipe index: " + selectedRecipeIndex);
-					TradingRecipe selectedTradingRecipe = MerchantUtils.getSelectedTradingRecipe(
+					SKTradingRecipe selectedTradingRecipe = SKMerchantUtils.getSelectedTradingRecipe(
 							merchantInventory
 					);
 					if (selectedTradingRecipe == null) {
@@ -636,11 +643,11 @@ public class TradingView extends View {
 		}
 
 		// Find (and validate) the recipe Minecraft is using for the trade:
-		TradingRecipe tradingRecipe = MerchantUtils.getActiveTradingRecipe(merchantInventory);
+		SKTradingRecipe tradingRecipe = SKMerchantUtils.getActiveTradingRecipe(merchantInventory);
 		if (tradingRecipe == null) {
 			// Unexpected, since there is an item inside the result slot.
 			if (!silent) {
-				TextUtils.sendMessage(tradingPlayer, Messages.cannotTradeUnexpectedTrade);
+				TextHelpers.sendMessage(tradingPlayer, Messages.cannotTradeUnexpectedTrade);
 				Log.debug(() -> this.getContext().getLogPrefix()
 						+ "Not handling trade: Could not find the active trading recipe!");
 			}
@@ -656,7 +663,7 @@ public class TradingView extends View {
 			// Unexpected, but may happen if some other plugin modifies the involved trades or
 			// items.
 			if (!silent) {
-				TextUtils.sendMessage(tradingPlayer, Messages.cannotTradeUnexpectedTrade);
+				TextHelpers.sendMessage(tradingPlayer, Messages.cannotTradeUnexpectedTrade);
 				if (Debug.isDebugging()) {
 					Log.debug(this.getContext().getLogPrefix() + "Not handling trade: "
 							+ "The trade result item does not match the expected item of the "
@@ -692,7 +699,7 @@ public class TradingView extends View {
 			// FallbackCompatProvider#matches implementation falls back to using the stricter
 			// isSimilar for the item comparison and the involved items are not strictly similar.
 			if (!silent) {
-				TextUtils.sendMessage(tradingPlayer, Messages.cannotTradeUnexpectedTrade);
+				TextHelpers.sendMessage(tradingPlayer, Messages.cannotTradeUnexpectedTrade);
 				Log.debug(() -> this.getContext().getLogPrefix() + "Not handling trade: "
 						+ "Could not match the offered items to the active trading recipe!");
 			}
@@ -713,7 +720,7 @@ public class TradingView extends View {
 			if (!item1Similar || !item2Similar.get()) {
 				if (!slientStrictItemComparison) {
 					// Feedback message:
-					TextUtils.sendMessage(
+					TextHelpers.sendMessage(
 							tradingPlayer,
 							Messages.cannotTradeItemsNotStrictlyMatching
 					);
@@ -728,7 +735,7 @@ public class TradingView extends View {
 						}
 
 						Log.debug("Active trading recipe: "
-								+ ItemUtils.getSimpleRecipeInfo(tradingRecipe));
+								+ SKItemUtils.getSimpleRecipeInfo(tradingRecipe));
 						if (!item1Similar) {
 							debugLogItemStack("requiredItem1", requiredItem1);
 							debugLogItemStack("offeredItem1", offeredItem1);
@@ -857,7 +864,7 @@ public class TradingView extends View {
 		MerchantInventory merchantInventory = trade.getMerchantInventory();
 		merchantInventory.setItem(RESULT_ITEM_SLOT_ID, null); // Clear result slot, just in case
 
-		TradingRecipe tradingRecipe = trade.getTradingRecipe();
+		SKTradingRecipe tradingRecipe = trade.getTradingRecipe();
 		ItemStack newOfferedItem1 = ItemUtils.decreaseItemAmount(
 				trade.getOfferedItem1(),
 				ItemUtils.getItemStackAmount(tradingRecipe.getItem1())
@@ -909,7 +916,7 @@ public class TradingView extends View {
 
 		// Log trade:
 		Log.debug(() -> trade.getShopkeeper().getLogPrefix() + "Trade (#" + trade.getTradeNumber()
-				+ ") by " + player.getName() + ": " + ItemUtils.getSimpleRecipeInfo(tradingRecipe));
+				+ ") by " + player.getName() + ": " + SKItemUtils.getSimpleRecipeInfo(tradingRecipe));
 
 		this.onTradeCompleted(trade);
 		this.internalOnTradeOver(trade.getTradingContext());

@@ -1,6 +1,6 @@
 package com.nisovin.shopkeepers.shopkeeper.spawning;
 
-import com.nisovin.shopkeepers.component.Component;
+import de.blablubbabc.commons.component.Component;
 
 /**
  * Internal spawn state of a shopkeeper used by {@link ShopkeeperSpawner}.

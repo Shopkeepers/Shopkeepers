@@ -5,7 +5,7 @@ import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Entity;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 /**
  * A test event that is called to check if a player can damage the given entity (e.g. when the

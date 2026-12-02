@@ -7,7 +7,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.world.WorldSaveEvent;
 import org.bukkit.event.world.WorldUnloadEvent;
 
-import com.nisovin.shopkeepers.util.java.Validate;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * Handles events related to shopkeeper spawning.

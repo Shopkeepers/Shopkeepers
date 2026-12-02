@@ -11,8 +11,9 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
 import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.shopobjects.entity.base.BaseEntityShops;
-import com.nisovin.shopkeepers.util.bukkit.EventUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.util.bukkit.EventUtils;
+import de.blablubbabc.commons.util.java.Validate;
 
 import io.papermc.paper.event.player.PrePlayerAttackEntityEvent;
 

@@ -1,5 +1,13 @@
 rootProject.name = 'shopkeepers'
 
+// Uses a local BlaCommons checkout, if available, instead of the published artifacts:
+def blaCommonsDir = file(providers.gradleProperty('shopkeepers.blacommons.dir').getOrElse('../BlaCommons'))
+def blaCommonsIncludeBuild = providers.gradleProperty('shopkeepers.blacommons.includeBuild').getOrElse('true').toBoolean()
+if (blaCommonsIncludeBuild && blaCommonsDir.isDirectory()) {
+	println "Including local BlaCommons build: ${blaCommonsDir}"
+	includeBuild(blaCommonsDir)
+}
+
 def subprojects = [
 	'external-annotations',
 	'api',

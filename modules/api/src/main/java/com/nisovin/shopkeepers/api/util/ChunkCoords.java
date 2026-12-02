@@ -1,6 +1,5 @@
 package com.nisovin.shopkeepers.api.util;
 
-import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -8,12 +7,17 @@ import org.bukkit.block.Block;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.google.common.base.Preconditions;
+import com.nisovin.shopkeepers.api.internal.ApiInternals;
 import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 
 /**
  * Stores positional information about a chunk, i.e. its world name and coordinates.
+ * <p>
+ * Instances are immutable and can be created via the static factory methods, such as
+ * {@link #of(String, int, int)}. Two {@link ChunkCoords} are equal if they have the same world name
+ * and chunk coordinates.
  */
-public class ChunkCoords {
+public interface ChunkCoords {
 
 	/**
 	 * Converts a block coordinate to a chunk coordinate.
@@ -38,20 +42,7 @@ public class ChunkCoords {
 	 * @return <code>true</code> if both locations are located within the same chunk
 	 */
 	public static boolean isSameChunk(@Nullable Location location1, @Nullable Location location2) {
-		if (location1 == null || location2 == null) return false;
-		World world1 = location1.getWorld();
-		World world2 = location2.getWorld();
-		if (world1 == null || world2 == null) return false;
-		if (!world1.getName().equals(world2.getName())) return false;
-
-		int chunkX1 = fromBlock(location1.getBlockX());
-		int chunkX2 = fromBlock(location2.getBlockX());
-		if (chunkX1 != chunkX2) return false;
-
-		int chunkZ1 = fromBlock(location1.getBlockZ());
-		int chunkZ2 = fromBlock(location2.getBlockZ());
-		if (chunkZ1 != chunkZ2) return false;
-		return true;
+		return ApiInternals.getInstance().isSameChunk(location1, location2);
 	}
 
 	/**
@@ -64,20 +55,7 @@ public class ChunkCoords {
 	 * @return <code>true</code> if the chunk is loaded
 	 */
 	public static boolean isChunkLoaded(@Nullable Location location) {
-		if (location == null) return false;
-		World world;
-		try {
-			// Can return null if this location contains no world:
-			world = location.getWorld();
-		} catch (IllegalArgumentException e) {
-			// The location's world has been unloaded.
-			return false;
-		}
-		if (world == null) return false;
-		return world.isChunkLoaded(
-				fromBlock(location.getBlockX()),
-				fromBlock(location.getBlockZ())
-		);
+		return ApiInternals.getInstance().isChunkLoaded(location);
 	}
 
 	/**
@@ -92,12 +70,8 @@ public class ChunkCoords {
 	 * @return the ChunkCoords
 	 */
 	public static ChunkCoords fromBlock(String worldName, int blockX, int blockZ) {
-		return new ChunkCoords(worldName, fromBlock(blockX), fromBlock(blockZ));
+		return of(worldName, fromBlock(blockX), fromBlock(blockZ));
 	}
-
-	private String worldName; // Not null or empty
-	private int chunkX;
-	private int chunkZ;
 
 	/**
 	 * Creates a new {@link ChunkCoords}.
@@ -108,13 +82,10 @@ public class ChunkCoords {
 	 *            the chunk's x coordinate
 	 * @param chunkZ
 	 *            the chunk's z coordinate
+	 * @return the ChunkCoords
 	 */
-	public ChunkCoords(String worldName, int chunkX, int chunkZ) {
-		Preconditions.checkNotNull(worldName, "worldName is null");
-		Preconditions.checkArgument(!worldName.isEmpty(), "worldName is empty");
-		this.worldName = worldName;
-		this.chunkX = chunkX;
-		this.chunkZ = chunkZ;
+	public static ChunkCoords of(String worldName, int chunkX, int chunkZ) {
+		return ApiInternals.getInstance().createChunkCoords(worldName, chunkX, chunkZ);
 	}
 
 	/**
@@ -122,19 +93,14 @@ public class ChunkCoords {
 	 * 
 	 * @param chunk
 	 *            the chunk, not <code>null</code>
+	 * @return the ChunkCoords
 	 */
-	public ChunkCoords(Chunk chunk) {
-		this(chunk.getWorld().getName(), chunk.getX(), chunk.getZ());
-	}
-
-	/**
-	 * Creates a new {@link ChunkCoords}.
-	 * 
-	 * @param chunkCoords
-	 *            the chunk coordinates to copy, not <code>null</code>
-	 */
-	public ChunkCoords(ChunkCoords chunkCoords) {
-		this(chunkCoords.getWorldName(), chunkCoords.getChunkX(), chunkCoords.getChunkZ());
+	public static ChunkCoords of(Chunk chunk) {
+		return ApiInternals.getInstance().createChunkCoords(
+				chunk.getWorld().getName(),
+				chunk.getX(),
+				chunk.getZ()
+		);
 	}
 
 	/**
@@ -144,20 +110,17 @@ public class ChunkCoords {
 	 * 
 	 * @param location
 	 *            the location, not <code>null</code>
+	 * @return the ChunkCoords
 	 */
-	public ChunkCoords(Location location) {
-		this(
-				getWorldName(location),
-				fromBlock(location.getBlockX()),
-				fromBlock(location.getBlockZ())
-		);
-	}
-
-	private static String getWorldName(Location location) {
+	public static ChunkCoords of(Location location) {
 		Preconditions.checkNotNull(location, "location is null");
 		World world = location.getWorld(); // Throws an exception if the world is no longer loaded
 		Preconditions.checkNotNull(world, "location's world is null");
-		return Unsafe.assertNonNull(world).getName();
+		return fromBlock(
+				Unsafe.assertNonNull(world).getName(),
+				location.getBlockX(),
+				location.getBlockZ()
+		);
 	}
 
 	/**
@@ -165,9 +128,14 @@ public class ChunkCoords {
 	 * 
 	 * @param block
 	 *            the block, not <code>null</code>
+	 * @return the ChunkCoords
 	 */
-	public ChunkCoords(Block block) {
-		this(block.getWorld().getName(), fromBlock(block.getX()), fromBlock(block.getZ()));
+	public static ChunkCoords of(Block block) {
+		return ApiInternals.getInstance().createChunkCoords(
+				block.getWorld().getName(),
+				fromBlock(block.getX()),
+				fromBlock(block.getZ())
+		);
 	}
 
 	/**
@@ -175,59 +143,21 @@ public class ChunkCoords {
 	 * 
 	 * @return the chunk's world name, not <code>null</code> or empty
 	 */
-	public String getWorldName() {
-		return worldName;
-	}
-
-	/**
-	 * Sets the world name.
-	 * 
-	 * @param worldName
-	 *            the world name, not <code>null</code> or empty
-	 */
-	protected void setWorldName(String worldName) {
-		Preconditions.checkNotNull(worldName, "worldName is null");
-		Preconditions.checkArgument(!worldName.isEmpty(), "worldName is empty");
-		this.worldName = worldName;
-	}
+	public String getWorldName();
 
 	/**
 	 * Gets the chunk's x-coordinate
 	 * 
 	 * @return the chunk's x-coordinate
 	 */
-	public int getChunkX() {
-		return chunkX;
-	}
-
-	/**
-	 * Sets the chunk's x-coordinate
-	 * 
-	 * @param chunkX
-	 *            the chunk's x-coordinate
-	 */
-	protected void setChunkX(int chunkX) {
-		this.chunkX = chunkX;
-	}
+	public int getChunkX();
 
 	/**
 	 * Gets the chunk's z-coordinate
 	 * 
 	 * @return the chunk's z-coordinate
 	 */
-	public int getChunkZ() {
-		return chunkZ;
-	}
-
-	/**
-	 * Sets the chunk's z-coordinate
-	 * 
-	 * @param chunkZ
-	 *            the chunk's z-coordinate
-	 */
-	protected void setChunkZ(int chunkZ) {
-		this.chunkZ = chunkZ;
-	}
+	public int getChunkZ();
 
 	/**
 	 * Gets the {@link World} this {@link ChunkCoords} is located in, or <code>null</code> if the
@@ -235,53 +165,21 @@ public class ChunkCoords {
 	 * 
 	 * @return the world, or <code>null</code> if it is not loaded
 	 */
-	public @Nullable World getWorld() {
-		return Bukkit.getWorld(worldName);
-	}
+	public @Nullable World getWorld();
 
 	/**
 	 * Checks if the chunk is loaded.
 	 * 
 	 * @return <code>true</code> if loaded
 	 */
-	public boolean isChunkLoaded() {
-		World world = this.getWorld();
-		if (world != null) {
-			return world.isChunkLoaded(chunkX, chunkZ);
-		}
-		return false;
-	}
+	public boolean isChunkLoaded();
 
 	/**
 	 * Gets the {@link Chunk} if it is loaded.
 	 * 
 	 * @return the chunk if it is loaded, or <code>null</code>
 	 */
-	public @Nullable Chunk getChunk() {
-		World world = this.getWorld();
-		if (world != null && world.isChunkLoaded(chunkX, chunkZ)) {
-			return world.getChunkAt(chunkX, chunkZ);
-		}
-		return null;
-	}
-
-	@Override
-	public int hashCode() {
-		final int prime = 31;
-		int result = 1;
-		result = prime * result + worldName.hashCode();
-		result = prime * result + chunkX;
-		result = prime * result + chunkZ;
-		return result;
-	}
-
-	@Override
-	public boolean equals(@Nullable Object obj) {
-		if (this == obj) return true;
-		if (!(obj instanceof ChunkCoords)) return false;
-		ChunkCoords other = (ChunkCoords) obj;
-		return this.matches(other.worldName, other.chunkX, other.chunkZ);
-	}
+	public @Nullable Chunk getChunk();
 
 	/**
 	 * Checks if this {@link ChunkCoords} matches the specified world name and chunk coordinates.
@@ -294,13 +192,7 @@ public class ChunkCoords {
 	 *            the chunk's z-coordinate
 	 * @return <code>true</code> if the world name and chunk coordinates match
 	 */
-	public boolean matches(@Nullable String worldName, int chunkX, int chunkZ) {
-		if (this.chunkX != chunkX) return false;
-		if (this.chunkZ != chunkZ) return false;
-		// Checked last for performance reasons:
-		if (!this.worldName.equals(worldName)) return false;
-		return true;
-	}
+	public boolean matches(@Nullable String worldName, int chunkX, int chunkZ);
 
 	/**
 	 * Checks if this {@link ChunkCoords} matches the given {@link Chunk}.
@@ -309,22 +201,5 @@ public class ChunkCoords {
 	 *            the chunk
 	 * @return <code>true</code> if the world name and chunk coordinates match
 	 */
-	public boolean matches(@Nullable Chunk chunk) {
-		if (chunk == null) return false;
-		return this.matches(chunk.getWorld().getName(), chunk.getX(), chunk.getZ());
-	}
-
-	@Override
-	public String toString() {
-		StringBuilder builder = new StringBuilder();
-		builder.append(this.getClass().getSimpleName());
-		builder.append(" [worldName=");
-		builder.append(worldName);
-		builder.append(", chunkX=");
-		builder.append(chunkX);
-		builder.append(", chunkZ=");
-		builder.append(chunkZ);
-		builder.append("]");
-		return builder.toString();
-	}
+	public boolean matches(@Nullable Chunk chunk);
 }

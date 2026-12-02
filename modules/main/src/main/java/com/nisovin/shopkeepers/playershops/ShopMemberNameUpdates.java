@@ -11,15 +11,16 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.player.PlayerShopkeeper;
-import com.nisovin.shopkeepers.debug.DebugOptions;
+import com.nisovin.shopkeepers.debug.SKDebugOptions;
 import com.nisovin.shopkeepers.dependencies.citizens.CitizensUtils;
 import com.nisovin.shopkeepers.shopkeeper.player.AbstractPlayerShopkeeper;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.java.Trilean;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.logging.Log;
+
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.bukkit.TextUtils;
+import de.blablubbabc.commons.util.java.Trilean;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 public class ShopMemberNameUpdates implements Listener {
 
@@ -63,7 +64,7 @@ public class ShopMemberNameUpdates implements Listener {
 
 	// Updates owner and member names for the specified player:
 	private void updateShopkeepersForPlayer(UUID playerId, String playerName) {
-		Log.debug(DebugOptions.playerNameUpdates,
+		Log.debug(SKDebugOptions.PLAYER_NAME_UPDATES,
 				() -> "Updating shopkeeper owner and member names for: "
 						+ TextUtils.getPlayerString(playerName, playerId));
 
@@ -92,7 +93,7 @@ public class ShopMemberNameUpdates implements Listener {
 				// The stored player name matches the player's current name.
 				// Since we assume that the stored player names are consistent across all
 				// shopkeepers, we can abort checking the remaining shops.
-				Log.debug(DebugOptions.playerNameUpdates, () -> playerShop.getLogPrefix()
+				Log.debug(SKDebugOptions.PLAYER_NAME_UPDATES, () -> playerShop.getLogPrefix()
 						+ "Player name '" + playerName + "' is up-to-date. "
 						+ "Assuming the player name is consistent across all shopkeepers, "
 						+ "we skip checking any other shopkeepers.");
@@ -120,7 +121,7 @@ public class ShopMemberNameUpdates implements Listener {
 		}
 
 		// Update the stored name:
-		Log.debug(DebugOptions.playerNameUpdates, () -> playerShop.getLogPrefix()
+		Log.debug(SKDebugOptions.PLAYER_NAME_UPDATES, () -> playerShop.getLogPrefix()
 				+ "Updating owner name '" + ownerName + "' to '" + playerName + "'.");
 		playerShop.setOwner(playerId, playerName);
 
@@ -142,7 +143,7 @@ public class ShopMemberNameUpdates implements Listener {
 		}
 
 		// Update the stored name (preserve the current permission):
-		Log.debug(DebugOptions.playerNameUpdates, () -> playerShop.getLogPrefix()
+		Log.debug(SKDebugOptions.PLAYER_NAME_UPDATES, () -> playerShop.getLogPrefix()
 				+ "Updating member name '" + memberName + "' to '" + playerName + "'.");
 		playerShop.updateMember(playerId, playerName, null);
 

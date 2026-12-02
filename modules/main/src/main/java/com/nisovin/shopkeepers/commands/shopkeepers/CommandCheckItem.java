@@ -7,16 +7,18 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
-import com.nisovin.shopkeepers.commands.lib.CommandException;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.commands.PlayerCommand;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
 import com.nisovin.shopkeepers.compat.Compat;
 import com.nisovin.shopkeepers.currency.Currencies;
 import com.nisovin.shopkeepers.currency.Currency;
 import com.nisovin.shopkeepers.shopcreation.ShopCreationItem;
-import com.nisovin.shopkeepers.text.Text;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
+import com.nisovin.shopkeepers.util.inventory.SKItemUtils;
+
+import de.blablubbabc.commons.commands.CommandException;
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.PlayerCommand;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.text.Text;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
 
 class CommandCheckItem extends PlayerCommand {
 
@@ -47,7 +49,7 @@ class CommandCheckItem extends PlayerCommand {
 		player.sendMessage("- Similar to off-hand item: "
 				+ toDisplayString(ItemUtils.isSimilar(mainHandItem, offHandItem)));
 		player.sendMessage("- NBT matching off-hand item: "
-				+ toDisplayString(ItemUtils.matchesData(mainHandItem, offHandItem)));
+				+ toDisplayString(SKItemUtils.matchesData(mainHandItem, offHandItem)));
 		player.sendMessage("- Trade matching off-hand item: "
 				+ toDisplayString(Compat.getProvider().matches(mainHandItem, offHandItem)));
 		player.sendMessage("- Is shop creation item: "

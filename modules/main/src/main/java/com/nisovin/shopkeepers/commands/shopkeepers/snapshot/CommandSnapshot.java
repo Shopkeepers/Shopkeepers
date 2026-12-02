@@ -3,10 +3,11 @@ package com.nisovin.shopkeepers.commands.shopkeepers.snapshot;
 import java.util.Arrays;
 
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.commands.Confirmations;
-import com.nisovin.shopkeepers.commands.lib.Command;
-import com.nisovin.shopkeepers.commands.lib.CommandRegistry;
+
+import de.blablubbabc.commons.commands.Command;
+import de.blablubbabc.commons.commands.CommandRegistry;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 public class CommandSnapshot extends Command {
 

@@ -13,30 +13,31 @@ import org.bukkit.entity.Player;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopkeeperRegistry;
 import com.nisovin.shopkeepers.api.shopkeeper.admin.AdminShopkeeper;
-import com.nisovin.shopkeepers.commands.lib.Command;
-import com.nisovin.shopkeepers.commands.lib.CommandException;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.arguments.AnyStringFallback;
-import com.nisovin.shopkeepers.commands.lib.arguments.FirstOfArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.LiteralArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.PlayerByNameArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.PlayerUUIDArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.PositiveIntegerArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.SenderPlayerNameFallback;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
-import com.nisovin.shopkeepers.commands.lib.util.PlayerArgumentUtils;
 import com.nisovin.shopkeepers.commands.util.ShopkeeperArgumentUtils;
 import com.nisovin.shopkeepers.commands.util.ShopkeeperArgumentUtils.OwnedPlayerShopsResult;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.playershops.expiration.ShopExpirationTimeFormat;
 import com.nisovin.shopkeepers.shopkeeper.player.AbstractPlayerShopkeeper;
-import com.nisovin.shopkeepers.text.Text;
-import com.nisovin.shopkeepers.util.bukkit.PermissionUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
+
+import de.blablubbabc.commons.commands.Command;
+import de.blablubbabc.commons.commands.CommandException;
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.arguments.AnyStringFallback;
+import de.blablubbabc.commons.commands.arguments.FirstOfArgument;
+import de.blablubbabc.commons.commands.arguments.LiteralArgument;
+import de.blablubbabc.commons.commands.arguments.PlayerByNameArgument;
+import de.blablubbabc.commons.commands.arguments.PlayerUUIDArgument;
+import de.blablubbabc.commons.commands.arguments.PositiveIntegerArgument;
+import de.blablubbabc.commons.commands.arguments.SenderPlayerNameFallback;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.commands.util.PlayerArgumentUtils;
+import de.blablubbabc.commons.text.Text;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.bukkit.PermissionUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 class CommandList extends Command {
 
@@ -189,22 +190,22 @@ class CommandList extends Command {
 
 		if (listAllShops) {
 			// Listing all shops:
-			TextUtils.sendMessage(sender, Messages.listAllShopsHeader,
+			TextHelpers.sendMessage(sender, Messages.listAllShopsHeader,
 					"shopsCount", shopsCount,
 					"page", page,
 					"maxPage", maxPage
 			);
 		} else if (listAdminShops) {
 			// Listing admin shops:
-			TextUtils.sendMessage(sender, Messages.listAdminShopsHeader,
+			TextHelpers.sendMessage(sender, Messages.listAdminShopsHeader,
 					"shopsCount", shopsCount,
 					"page", page,
 					"maxPage", maxPage
 			);
 		} else {
 			// Listing player shops:
-			TextUtils.sendMessage(sender, Messages.listPlayerShopsHeader,
-					"player", TextUtils.getPlayerText(targetPlayerName, targetPlayerUUID),
+			TextHelpers.sendMessage(sender, Messages.listPlayerShopsHeader,
+					"player", TextHelpers.getPlayerText(targetPlayerName, targetPlayerUUID),
 					"shopsCount", shopsCount,
 					"page", page,
 					"maxPage", maxPage
@@ -233,7 +234,7 @@ class CommandList extends Command {
 			// TODO Add shop info as hover text.
 			// TODO Add owner name/uuid as message arguments?
 			// TODO Move into shopkeeper.
-			TextUtils.sendMessage(sender, Messages.listShopsEntry,
+			TextHelpers.sendMessage(sender, Messages.listShopsEntry,
 					"shopIndex", (index + 1),
 					"shopUUID", shopkeeper.getUniqueId().toString(),
 					// deprecated, use {shopId} instead; TODO Remove at some point

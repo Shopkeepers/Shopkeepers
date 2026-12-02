@@ -10,23 +10,24 @@ import com.nisovin.shopkeepers.api.shopkeeper.ShopkeeperLoadException;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopkeeperSnapshot;
 import com.nisovin.shopkeepers.api.shopkeeper.player.PlayerShopkeeper;
 import com.nisovin.shopkeepers.api.shopkeeper.player.members.DefaultPlayerShopAccessLevels;
-import com.nisovin.shopkeepers.api.ui.DefaultUITypes;
 import com.nisovin.shopkeepers.commands.arguments.ShopkeeperArgument;
 import com.nisovin.shopkeepers.commands.arguments.ShopkeeperFilter;
 import com.nisovin.shopkeepers.commands.arguments.TargetShopkeeperFallback;
 import com.nisovin.shopkeepers.commands.arguments.snapshot.ShopkeeperSnapshotIndexArgument;
-import com.nisovin.shopkeepers.commands.lib.Command;
-import com.nisovin.shopkeepers.commands.lib.CommandException;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.argument.CommandArgument;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
 import com.nisovin.shopkeepers.commands.util.ShopkeeperArgumentUtils.TargetShopkeeperFilter;
 import com.nisovin.shopkeepers.config.Settings.DerivedSettings;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.shopkeeper.player.AbstractPlayerShopkeeper;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.logging.Log;
+import com.nisovin.shopkeepers.ui.SKDefaultUITypes;
+
+import de.blablubbabc.commons.commands.Command;
+import de.blablubbabc.commons.commands.CommandException;
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.argument.CommandArgument;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.text.util.TextHelpers;
 
 class CommandSnapshotRestore extends Command {
 
@@ -45,7 +46,7 @@ class CommandSnapshotRestore extends Command {
 		// Arguments:
 		CommandArgument<Shopkeeper> shopkeeperArgument = new TargetShopkeeperFallback(
 				new ShopkeeperArgument(ARGUMENT_SHOPKEEPER,
-						ShopkeeperFilter.withAccess(DefaultUITypes.EDITOR())),
+						ShopkeeperFilter.withAccess(SKDefaultUITypes.EDITOR())),
 				TargetShopkeeperFilter.ANY
 		);
 		this.addArgument(shopkeeperArgument);
@@ -74,7 +75,7 @@ class CommandSnapshotRestore extends Command {
 			shopkeeper.applySnapshot(snapshot);
 			shopkeeper.save();
 		} catch (ShopkeeperLoadException e) {
-			TextUtils.sendMessage(sender, Messages.snapshotRestoreFailed,
+			TextHelpers.sendMessage(sender, Messages.snapshotRestoreFailed,
 					"id", snapshotId,
 					"name", snapshot.getName(),
 					"timestamp", (Supplier<?>) () -> DerivedSettings.dateTimeFormatter.format(
@@ -85,7 +86,7 @@ class CommandSnapshotRestore extends Command {
 					+ " ('" + snapshot.getName() + "')!", e);
 			return;
 		}
-		TextUtils.sendMessage(sender, Messages.snapshotRestored,
+		TextHelpers.sendMessage(sender, Messages.snapshotRestored,
 				"id", snapshotId,
 				"name", snapshot.getName(),
 				"timestamp", (Supplier<?>) () -> DerivedSettings.dateTimeFormatter.format(

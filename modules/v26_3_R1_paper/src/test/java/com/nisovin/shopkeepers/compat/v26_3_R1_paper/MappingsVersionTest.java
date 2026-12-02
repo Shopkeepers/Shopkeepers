@@ -4,9 +4,10 @@ import static org.junit.Assert.*;
 
 import org.junit.Test;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.compat.CompatProvider;
 import com.nisovin.shopkeepers.compat.CompatVersion;
+
+import de.blablubbabc.commons.util.java.Unsafe;
 
 import net.minecraft.SharedConstants;
 

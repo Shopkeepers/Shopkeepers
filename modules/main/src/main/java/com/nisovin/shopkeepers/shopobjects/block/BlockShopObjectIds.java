@@ -5,9 +5,10 @@ import org.bukkit.block.Block;
 import com.nisovin.shopkeepers.api.shopobjects.block.BlockShopObject;
 import com.nisovin.shopkeepers.api.shopobjects.block.BlockShopObjectType;
 import com.nisovin.shopkeepers.shopobjects.AbstractShopObject;
-import com.nisovin.shopkeepers.util.bukkit.BlockLocation;
-import com.nisovin.shopkeepers.util.bukkit.MutableBlockLocation;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.util.bukkit.BlockLocation;
+import de.blablubbabc.commons.util.bukkit.MutableBlockLocation;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * Produces the {@link AbstractShopObject#getId() shop object ids} that are used by

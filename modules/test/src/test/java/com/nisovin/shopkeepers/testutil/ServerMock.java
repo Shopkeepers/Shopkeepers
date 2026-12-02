@@ -28,8 +28,8 @@ import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.tag.DamageTypeTags;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
-import com.nisovin.shopkeepers.util.java.Validate;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 import net.minecraft.SharedConstants;
 import net.minecraft.core.HolderLookup.RegistryLookup;

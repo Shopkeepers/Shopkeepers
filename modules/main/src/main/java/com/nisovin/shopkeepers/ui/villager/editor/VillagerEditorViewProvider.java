@@ -10,20 +10,22 @@ import org.bukkit.inventory.MerchantRecipe;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.TradingRecipeDraft;
-import com.nisovin.shopkeepers.text.Text;
 import com.nisovin.shopkeepers.ui.SKDefaultUITypes;
 import com.nisovin.shopkeepers.ui.editor.AbstractEditorViewProvider;
 import com.nisovin.shopkeepers.ui.editor.DefaultTradingRecipesAdapter;
-import com.nisovin.shopkeepers.ui.lib.UIState;
-import com.nisovin.shopkeepers.ui.lib.View;
 import com.nisovin.shopkeepers.ui.villager.VillagerViewContext;
-import com.nisovin.shopkeepers.util.bukkit.MerchantUtils;
-import com.nisovin.shopkeepers.util.bukkit.PermissionUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
+import com.nisovin.shopkeepers.util.bukkit.SKMerchantUtils;
+
+import de.blablubbabc.commons.text.Text;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.ui.UIState;
+import de.blablubbabc.commons.ui.View;
+import de.blablubbabc.commons.util.bukkit.MerchantUtils;
+import de.blablubbabc.commons.util.bukkit.PermissionUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * Provides an editor for regular villagers and wandering traders.
@@ -50,7 +52,7 @@ public final class VillagerEditorViewProvider extends AbstractEditorViewProvider
 		public List<TradingRecipeDraft> getTradingRecipes() {
 			assert villager.isValid();
 			List<MerchantRecipe> merchantRecipes = villager.getRecipes();
-			var recipes = MerchantUtils.createTradingRecipeDrafts(merchantRecipes);
+			var recipes = SKMerchantUtils.createTradingRecipeDrafts(merchantRecipes);
 			return recipes;
 		}
 
@@ -78,7 +80,7 @@ public final class VillagerEditorViewProvider extends AbstractEditorViewProvider
 
 		@Override
 		protected @Nullable MerchantRecipe createOffer(TradingRecipeDraft recipe) {
-			return MerchantUtils.createMerchantRecipe(recipe);
+			return SKMerchantUtils.createMerchantRecipe(recipe);
 		}
 
 		@Override
@@ -154,7 +156,7 @@ public final class VillagerEditorViewProvider extends AbstractEditorViewProvider
 
 		if (!silent) {
 			this.debugNotOpeningUI(player, "Player is missing the required edit permission.");
-			TextUtils.sendMessage(player, missingPermissionMessage);
+			TextHelpers.sendMessage(player, missingPermissionMessage);
 		}
 		return false;
 	}

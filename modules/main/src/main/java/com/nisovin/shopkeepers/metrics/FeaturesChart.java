@@ -5,13 +5,14 @@ import java.util.Map;
 
 import org.bstats.bukkit.Metrics;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopkeeperRegistry;
 import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.dependencies.citizens.CitizensDependency;
 import com.nisovin.shopkeepers.dependencies.towny.TownyDependency;
 import com.nisovin.shopkeepers.dependencies.worldguard.WorldGuardDependency;
-import com.nisovin.shopkeepers.util.java.MapUtils;
+
+import de.blablubbabc.commons.util.java.MapUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 /**
  * Reports usage of various features.

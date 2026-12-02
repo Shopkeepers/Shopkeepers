@@ -4,8 +4,9 @@ import org.bukkit.entity.Player;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.shopkeeper.player.PlayerShopTradingViewProvider;
-import com.nisovin.shopkeepers.ui.lib.UIState;
-import com.nisovin.shopkeepers.ui.lib.View;
+
+import de.blablubbabc.commons.ui.UIState;
+import de.blablubbabc.commons.ui.View;
 
 public class BuyingPlayerShopTradingViewProvider extends PlayerShopTradingViewProvider {
 

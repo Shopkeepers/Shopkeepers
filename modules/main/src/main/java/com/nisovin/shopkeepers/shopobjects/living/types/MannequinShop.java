@@ -15,10 +15,8 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.events.ShopkeeperEditedEvent;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopCreationData;
 import com.nisovin.shopkeepers.compat.Compat;
-import com.nisovin.shopkeepers.input.InputRequest;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.shopobjects.ShopObjectData;
@@ -28,20 +26,23 @@ import com.nisovin.shopkeepers.shopobjects.living.SKLivingShopObject;
 import com.nisovin.shopkeepers.ui.editor.Button;
 import com.nisovin.shopkeepers.ui.editor.EditorView;
 import com.nisovin.shopkeepers.ui.editor.ShopkeeperActionButton;
-import com.nisovin.shopkeepers.util.bukkit.EntityUtils;
-import com.nisovin.shopkeepers.util.bukkit.SchedulerUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.data.property.BasicProperty;
-import com.nisovin.shopkeepers.util.data.property.Property;
-import com.nisovin.shopkeepers.util.data.property.value.PropertyValue;
-import com.nisovin.shopkeepers.util.data.serialization.InvalidDataException;
-import com.nisovin.shopkeepers.util.data.serialization.bukkit.ConfigSerializableSerializers;
-import com.nisovin.shopkeepers.util.data.serialization.java.EnumSerializers;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.java.ConversionUtils;
-import com.nisovin.shopkeepers.util.java.EnumUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.logging.Log;
+
+import de.blablubbabc.commons.data.property.BasicProperty;
+import de.blablubbabc.commons.data.property.Property;
+import de.blablubbabc.commons.data.property.value.PropertyValue;
+import de.blablubbabc.commons.data.serialization.InvalidDataException;
+import de.blablubbabc.commons.data.serialization.bukkit.ConfigSerializableSerializers;
+import de.blablubbabc.commons.data.serialization.java.EnumSerializers;
+import de.blablubbabc.commons.input.InputRequest;
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.bukkit.EntityUtils;
+import de.blablubbabc.commons.util.bukkit.SchedulerUtils;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.java.ConversionUtils;
+import de.blablubbabc.commons.util.java.EnumUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 //TODO Use the actual entity type once we only support 1.21.9+
 public class MannequinShop extends SKLivingShopObject<LivingEntity> {
@@ -287,7 +288,7 @@ public class MannequinShop extends SKLivingShopObject<LivingEntity> {
 						handleProfileInput(player, input);
 					}
 				});
-				TextUtils.sendMessage(player, Messages.mannequinEnterProfile);
+				TextHelpers.sendMessage(player, Messages.mannequinEnterProfile);
 				return true;
 			}
 		};
@@ -299,7 +300,7 @@ public class MannequinShop extends SKLivingShopObject<LivingEntity> {
 
 		if (!shopkeeper.isValid() || preparedInput.isEmpty() || preparedInput.equals("!")) {
 			// Abort:
-			TextUtils.sendMessage(player, Messages.mannequinEnterProfileCanceled);
+			TextHelpers.sendMessage(player, Messages.mannequinEnterProfileCanceled);
 			return;
 		}
 
@@ -340,13 +341,13 @@ public class MannequinShop extends SKLivingShopObject<LivingEntity> {
 
 	private void updateProfile(Player player, String input, @Nullable PlayerProfile profile) {
 		if (!shopkeeper.isValid()) {
-			TextUtils.sendMessage(player, Messages.mannequinEnterProfileCanceled);
+			TextHelpers.sendMessage(player, Messages.mannequinEnterProfileCanceled);
 			return;
 		}
 
 		// Validate the profile:
 		if (profile != null && !profile.isComplete()) {
-			TextUtils.sendMessage(player, Messages.mannequinProfileInvalid, "input", input);
+			TextHelpers.sendMessage(player, Messages.mannequinProfileInvalid, "input", input);
 			return;
 		}
 
@@ -355,10 +356,10 @@ public class MannequinShop extends SKLivingShopObject<LivingEntity> {
 
 		// Inform player:
 		if (profile == null) {
-			TextUtils.sendMessage(player, Messages.mannequinProfileCleared);
+			TextHelpers.sendMessage(player, Messages.mannequinProfileCleared);
 		} else {
 			var profileName = Unsafe.assertNonNull(profile.getName());
-			TextUtils.sendMessage(player, Messages.mannequinProfileSet, "profileName", profileName);
+			TextHelpers.sendMessage(player, Messages.mannequinProfileSet, "profileName", profileName);
 		}
 
 		// Call event:

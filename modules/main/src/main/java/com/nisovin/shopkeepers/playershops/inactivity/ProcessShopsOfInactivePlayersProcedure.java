@@ -15,16 +15,17 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.events.PlayerInactiveEvent;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.user.User;
 import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.shopkeeper.player.AbstractPlayerShopkeeper;
 import com.nisovin.shopkeepers.shopkeeper.registry.SKShopkeeperRegistry;
-import com.nisovin.shopkeepers.util.bukkit.SchedulerUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.java.CollectionUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.logging.Log;
+import com.nisovin.shopkeepers.util.bukkit.SKTextUtils;
+
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.bukkit.SchedulerUtils;
+import de.blablubbabc.commons.util.java.CollectionUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * Identifies and processes the shops that are owned by inactive players, i.e. deletes them or
@@ -212,7 +213,7 @@ class ProcessShopsOfInactivePlayersProcedure {
 			Bukkit.getPluginManager().callEvent(event);
 
 			if (event.isCancelled() || shopkeepers.isEmpty()) {
-				Log.debug(() -> "Ignoring inactive player " + TextUtils.getPlayerString(user)
+				Log.debug(() -> "Ignoring inactive player " + SKTextUtils.getPlayerString(user)
 						+ " (last seen " + inactivePlayerData.getLastSeenDaysAgo() + " days ago)"
 						+ " and their " + originalShopkeepersCount + " shopkeepers"
 						+ (shopkeepers.size() != originalShopkeepersCount

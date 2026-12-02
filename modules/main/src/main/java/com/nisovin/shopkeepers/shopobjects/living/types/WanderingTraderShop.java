@@ -5,18 +5,19 @@ import java.util.List;
 import org.bukkit.entity.WanderingTrader;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopCreationData;
-import com.nisovin.shopkeepers.api.ui.DefaultUITypes;
 import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.shopobjects.ShopObjectData;
 import com.nisovin.shopkeepers.shopobjects.entity.base.BaseEntityShopObjectCreationContext;
 import com.nisovin.shopkeepers.shopobjects.entity.base.BaseEntityShopObjectType;
 import com.nisovin.shopkeepers.shopobjects.living.types.villager.WanderingTraderSounds;
+import com.nisovin.shopkeepers.ui.SKDefaultUITypes;
 import com.nisovin.shopkeepers.ui.editor.Button;
 import com.nisovin.shopkeepers.ui.trading.TradingViewProvider;
-import com.nisovin.shopkeepers.util.data.serialization.InvalidDataException;
+
+import de.blablubbabc.commons.data.serialization.InvalidDataException;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 public class WanderingTraderShop extends BabyableShop<WanderingTrader> {
 
@@ -47,7 +48,7 @@ public class WanderingTraderShop extends BabyableShop<WanderingTrader> {
 		super.setup();
 
 		if (Settings.simulateWanderingTraderTradingSounds) {
-			var viewProvider = shopkeeper.getViewProvider(DefaultUITypes.TRADING());
+			var viewProvider = shopkeeper.getViewProvider(SKDefaultUITypes.TRADING());
 			if (viewProvider instanceof TradingViewProvider tradingViewProvider) {
 				tradingViewProvider.addListener(wanderingTraderSounds);
 			}

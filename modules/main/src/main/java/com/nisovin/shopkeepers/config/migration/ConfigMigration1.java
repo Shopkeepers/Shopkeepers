@@ -1,12 +1,15 @@
 package com.nisovin.shopkeepers.config.migration;
 
-import static com.nisovin.shopkeepers.config.migration.ConfigMigrationHelper.*;
+import static de.blablubbabc.commons.config.migration.ConfigMigrationHelper.*;
 
 import org.bukkit.Material;
 
 import com.nisovin.shopkeepers.util.bukkit.DataUtils;
-import com.nisovin.shopkeepers.util.data.container.DataContainer;
-import com.nisovin.shopkeepers.util.logging.Log;
+
+import de.blablubbabc.commons.config.migration.ConfigMigration;
+import de.blablubbabc.commons.config.migration.ConfigMigrationHelper;
+import de.blablubbabc.commons.data.container.DataContainer;
+import de.blablubbabc.commons.logging.Log;
 
 /**
  * Migrates the config from version 0 (pre versioning) to version 1.

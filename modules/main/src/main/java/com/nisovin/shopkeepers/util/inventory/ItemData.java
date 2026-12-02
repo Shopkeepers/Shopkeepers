@@ -9,23 +9,26 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
-import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
-import com.nisovin.shopkeepers.util.annotations.ReadOnly;
-import com.nisovin.shopkeepers.util.bukkit.ConfigUtils;
-import com.nisovin.shopkeepers.util.bukkit.RegistryUtils;
-import com.nisovin.shopkeepers.util.data.container.DataContainer;
-import com.nisovin.shopkeepers.util.data.property.BasicProperty;
-import com.nisovin.shopkeepers.util.data.property.Property;
-import com.nisovin.shopkeepers.util.data.property.validation.bukkit.MaterialValidators;
-import com.nisovin.shopkeepers.util.data.serialization.DataSerializer;
-import com.nisovin.shopkeepers.util.data.serialization.InvalidDataException;
-import com.nisovin.shopkeepers.util.data.serialization.MissingDataException;
-import com.nisovin.shopkeepers.util.data.serialization.bukkit.ItemStackSerializers;
-import com.nisovin.shopkeepers.util.data.serialization.bukkit.MinecraftEnumSerializers;
-import com.nisovin.shopkeepers.util.data.serialization.bukkit.NamespacedKeySerializers;
-import com.nisovin.shopkeepers.util.data.serialization.java.DataContainerSerializers;
-import com.nisovin.shopkeepers.util.java.Validate;
+import com.nisovin.shopkeepers.util.data.serialization.ItemStackSerializers;
+
+import de.blablubbabc.commons.annotations.ReadOnly;
+import de.blablubbabc.commons.data.container.DataContainer;
+import de.blablubbabc.commons.data.property.BasicProperty;
+import de.blablubbabc.commons.data.property.Property;
+import de.blablubbabc.commons.data.property.validation.bukkit.MaterialValidators;
+import de.blablubbabc.commons.data.serialization.DataSerializer;
+import de.blablubbabc.commons.data.serialization.InvalidDataException;
+import de.blablubbabc.commons.data.serialization.MissingDataException;
+import de.blablubbabc.commons.data.serialization.bukkit.MinecraftEnumSerializers;
+import de.blablubbabc.commons.data.serialization.bukkit.NamespacedKeySerializers;
+import de.blablubbabc.commons.data.serialization.java.DataContainerSerializers;
+import de.blablubbabc.commons.util.bukkit.ConfigUtils;
+import de.blablubbabc.commons.util.bukkit.RegistryUtils;
+import de.blablubbabc.commons.util.inventory.ItemSerialization;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * An immutable object that stores item type and metadata information.
@@ -253,7 +256,7 @@ public final class ItemData {
 	) {
 		// Unmodifiable wrapper: Avoids creating another item copy during construction.
 		this(UnmodifiableItemStack.ofNonNull(
-				ItemUtils.createItemStack(otherItemData, 1, displayName, lore)
+				SKItemUtils.createItemStack(otherItemData, 1, displayName, lore)
 		));
 	}
 
@@ -351,7 +354,7 @@ public final class ItemData {
 
 	public boolean matches(@ReadOnly @Nullable ItemStack item, boolean matchPartialLists) {
 		// Same type and matching data:
-		return ItemUtils.matchesData(
+		return SKItemUtils.matchesData(
 				item,
 				this.getType(),
 				this.getSerializedMetaData(),
@@ -371,7 +374,7 @@ public final class ItemData {
 	public boolean matches(@Nullable ItemData itemData, boolean matchPartialLists) {
 		if (itemData == null) return false;
 		if (itemData.getType() != this.getType()) return false;
-		return ItemUtils.matchesData(
+		return SKItemUtils.matchesData(
 				itemData.getSerializedMetaData(),
 				this.getSerializedMetaData(),
 				matchPartialLists

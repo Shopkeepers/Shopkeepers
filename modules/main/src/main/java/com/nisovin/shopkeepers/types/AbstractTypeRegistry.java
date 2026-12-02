@@ -8,11 +8,13 @@ import java.util.Map;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
+import com.nisovin.shopkeepers.api.types.Type;
 import com.nisovin.shopkeepers.api.types.TypeRegistry;
-import com.nisovin.shopkeepers.util.java.StringUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
 
-public abstract class AbstractTypeRegistry<T extends AbstractType> implements TypeRegistry<T> {
+import de.blablubbabc.commons.util.java.StringUtils;
+import de.blablubbabc.commons.util.java.Validate;
+
+public abstract class AbstractTypeRegistry<T extends Type> implements TypeRegistry<T> {
 
 	private final Map<String, @NonNull T> registeredTypes = new LinkedHashMap<>();
 	private final Collection<? extends @NonNull T> registeredTypesView

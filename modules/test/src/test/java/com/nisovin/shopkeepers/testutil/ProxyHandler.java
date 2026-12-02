@@ -9,7 +9,7 @@ import java.util.Map;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 /**
  * Base class that handled as proxies.

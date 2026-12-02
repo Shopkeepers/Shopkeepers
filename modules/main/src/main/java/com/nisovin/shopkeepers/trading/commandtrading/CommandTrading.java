@@ -8,10 +8,12 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.events.ShopkeeperTradeEvent;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
-import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.logging.Log;
+import com.nisovin.shopkeepers.util.inventory.SKItemUtils;
+
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 public class CommandTrading implements Listener {
 
@@ -32,9 +34,9 @@ public class CommandTrading implements Listener {
 
 	@EventHandler(ignoreCancelled = true)
 	void onShopkeeperTrade(ShopkeeperTradeEvent event) {
-		UnmodifiableItemStack item1 = event.getReceivedItem1();
-		UnmodifiableItemStack item2 = event.getReceivedItem2();
-		UnmodifiableItemStack resultItem = event.getResultItem();
+		UnmodifiableItemStack item1 = SKItemUtils.asLib(event.getReceivedItem1());
+		UnmodifiableItemStack item2 = SKItemUtils.asLib(event.getReceivedItem2());
+		UnmodifiableItemStack resultItem = SKItemUtils.asLib(event.getResultItem());
 
 		@Nullable String item1Command = CommandTradingUtils.getTradedCommand(item1);
 		@Nullable String item2Command = CommandTradingUtils.getTradedCommand(item2);

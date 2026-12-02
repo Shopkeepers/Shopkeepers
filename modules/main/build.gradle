@@ -1,27 +1,10 @@
 plugins {
 	id 'java-library'
 	id 'org.checkerframework'
-	id 'maven-publish'
-	id 'com.gradleup.shadow'
 	id 'eclipse'
 }
 
-repositories {
-	// WorldGuard
-	maven { url = 'https://maven.enginehub.org/repo/' }
-	// Citizens
-	maven { url = 'https://maven.citizensnpcs.co/repo' }
-	// bStats
-	maven { url = 'https://repo.codemc.org/repository/maven-public/' }
-	// Towny
-	maven { url = 'https://repo.glaremasters.me/repository/towny/' }
-	// Towny alternative (needs a different group id), VaultAPI
-	maven { url = 'https://jitpack.io' }
-}
-
 configurations {
-	// Separate configuration for the shaded dependencies to not also include the '*.eea' files.
-	shaded
 	implementation {
 		// Removed from Bukkit in newer versions:
 		exclude group: 'commons-lang', module: 'commons-lang'
@@ -35,6 +18,15 @@ configurations {
 
 dependencies {
 	api project(':shopkeepers-api')
+	// Shaded and relocated into the final plugin jar by the dist module:
+	api libs.blacommons.core
+	api libs.blacommons.bukkit
+	api libs.blacommons.text
+	api libs.blacommons.data
+	api libs.blacommons.config
+	api libs.blacommons.commands
+	api libs.blacommons.ui
+	api libs.blacommons.input
 	// compileOnly: Omits these dependencies from the transitively inherited apiElements and
 	// runtimeElements. However, we need to manually add these dependencies to our test dependencies
 	// if needed.
@@ -44,8 +36,6 @@ dependencies {
 	(compileOnly libs.citizens.main) { transitive = false }
 	compileOnly libs.vault.api
 	compileOnly libs.bstats.bukkit
-
-	shaded libs.bstats.bukkit
 }
 
 processResources {
@@ -58,11 +48,6 @@ processResources {
 			'dboUrl': dboUrl
 		])
 	}
-}
-
-jar {
-	// We only require the output of the shadowJar task.
-	enabled = false
 }
 
 /*
@@ -83,37 +68,4 @@ javadoc {
 check {
 	// Test compilation against Paper API:
 	dependsOn compileWithPaper
-}
-
-shadowJar {
-	configureJarTaskWithMavenMetadata(project, it)
-	// No classifier: Replaces the normal classifier-less jar file (if there is one).
-	archiveClassifier = ''
-	configurations = [project.configurations.shaded]
-	/*configurations = [project.configurations.compileClasspath]
-	dependencies {
-		include(dependency(libs.bstats.bukkit.get()))
-	}*/
-	relocate 'org.bstats.bukkit', "${project.group}.libs.bstats"
-}
-
-configureShadowArtifacts(project)
-
-// Copies the project's jars into the build folder of the root project.
-task copyResults(type: Copy) {
-	from shadowJar
-	into rootProject.buildDir
-}
-
-assemble {
-	dependsOn shadowJar
-	dependsOn copyResults
-}
-
-publishing {
-	publications {
-		mavenJava(MavenPublication) { publication ->
-			configureShadowMavenPublication(project, publication)
-		}
-	}
 }

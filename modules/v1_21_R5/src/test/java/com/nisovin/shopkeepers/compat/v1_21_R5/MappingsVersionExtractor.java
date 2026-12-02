@@ -8,7 +8,7 @@ import org.objectweb.asm.ClassVisitor;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
 
-import com.nisovin.shopkeepers.util.java.Box;
+import de.blablubbabc.commons.util.java.Box;
 
 /**
  * Extracts the mappings version from the byte code of the CraftMagicNumbers class.

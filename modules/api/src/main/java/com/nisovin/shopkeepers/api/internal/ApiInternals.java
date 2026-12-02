@@ -1,5 +1,6 @@
 package com.nisovin.shopkeepers.api.internal;
 
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -9,6 +10,7 @@ import com.nisovin.shopkeepers.api.shopkeeper.ShopkeeperSnapshot;
 import com.nisovin.shopkeepers.api.shopkeeper.offers.BookOffer;
 import com.nisovin.shopkeepers.api.shopkeeper.offers.PriceOffer;
 import com.nisovin.shopkeepers.api.shopkeeper.offers.TradeOffer;
+import com.nisovin.shopkeepers.api.util.ChunkCoords;
 import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
 
 /**
@@ -126,6 +128,44 @@ public interface ApiInternals {
 	 * @see BookOffer#create(String, int)
 	 */
 	public BookOffer createBookOffer(String bookTitle, int price);
+
+	// CHUNK COORDINATES
+
+	/**
+	 * Creates a new {@link ChunkCoords}.
+	 * 
+	 * @param worldName
+	 *            the world name, not <code>null</code> or empty
+	 * @param chunkX
+	 *            the chunk's x coordinate
+	 * @param chunkZ
+	 *            the chunk's z coordinate
+	 * @return the ChunkCoords
+	 * @see ChunkCoords#of(String, int, int)
+	 */
+	public ChunkCoords createChunkCoords(String worldName, int chunkX, int chunkZ);
+
+	/**
+	 * Checks if the given {@link Location locations} are located inside the same chunk.
+	 * 
+	 * @param location1
+	 *            the first location
+	 * @param location2
+	 *            the second location
+	 * @return <code>true</code> if both locations are located within the same chunk
+	 * @see ChunkCoords#isSameChunk(Location, Location)
+	 */
+	public boolean isSameChunk(@Nullable Location location1, @Nullable Location location2);
+
+	/**
+	 * Checks if the chunk at the given {@link Location} is loaded.
+	 * 
+	 * @param location
+	 *            the location
+	 * @return <code>true</code> if the chunk is loaded
+	 * @see ChunkCoords#isChunkLoaded(Location)
+	 */
+	public boolean isChunkLoaded(@Nullable Location location);
 
 	// SHOPKEEPER SNAPSHOTS
 

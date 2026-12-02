@@ -15,8 +15,10 @@ import org.bukkit.inventory.ItemStack;
 
 import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.lang.Messages;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.logging.Log;
+
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.bukkit.TextUtils;
 
 /**
  * Prevents curing of zombie villagers.
@@ -54,7 +56,7 @@ public class BlockZombieVillagerCuringListener implements Listener {
 		Log.debug(() -> "Preventing zombie villager curing at "
 				+ TextUtils.getLocationString(player.getLocation()));
 		event.setCancelled(true);
-		TextUtils.sendMessage(player, Messages.zombieVillagerCuringDisabled);
+		TextHelpers.sendMessage(player, Messages.zombieVillagerCuringDisabled);
 	}
 
 	@EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
@@ -80,7 +82,7 @@ public class BlockZombieVillagerCuringListener implements Listener {
 		if (conversionOfflinePlayer != null) {
 			Player conversionPlayer = conversionOfflinePlayer.getPlayer();
 			if (conversionPlayer != null) {
-				TextUtils.sendMessage(conversionPlayer, Messages.zombieVillagerCuringDisabled);
+				TextHelpers.sendMessage(conversionPlayer, Messages.zombieVillagerCuringDisabled);
 			}
 		}
 	}

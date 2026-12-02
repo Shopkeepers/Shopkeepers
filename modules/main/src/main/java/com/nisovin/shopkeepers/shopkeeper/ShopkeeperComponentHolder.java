@@ -1,8 +1,9 @@
 package com.nisovin.shopkeepers.shopkeeper;
 
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
-import com.nisovin.shopkeepers.component.ComponentHolder;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.component.ComponentHolder;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * A {@link ComponentHolder} that is associated with a particular {@link Shopkeeper}.

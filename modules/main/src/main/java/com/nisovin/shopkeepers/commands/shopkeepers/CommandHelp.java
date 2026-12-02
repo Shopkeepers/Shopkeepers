@@ -3,9 +3,10 @@ package com.nisovin.shopkeepers.commands.shopkeepers;
 import java.util.Arrays;
 
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
-import com.nisovin.shopkeepers.commands.lib.Command;
-import com.nisovin.shopkeepers.commands.lib.commands.HelpCommand;
 import com.nisovin.shopkeepers.lang.Messages;
+
+import de.blablubbabc.commons.commands.Command;
+import de.blablubbabc.commons.commands.help.HelpCommand;
 
 class CommandHelp extends HelpCommand {
 

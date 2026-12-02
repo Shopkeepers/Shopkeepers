@@ -6,10 +6,11 @@ import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.ui.lib.UIState;
-import com.nisovin.shopkeepers.ui.lib.View;
+import com.nisovin.shopkeepers.ui.SKView;
 
-public abstract class HiringView extends View {
+import de.blablubbabc.commons.ui.UIState;
+
+public abstract class HiringView extends SKView {
 
 	protected HiringView(HiringViewProvider provider, Player player, UIState uiState) {
 		super(provider, player, uiState);

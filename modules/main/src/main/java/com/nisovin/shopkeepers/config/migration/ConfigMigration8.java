@@ -1,9 +1,11 @@
 package com.nisovin.shopkeepers.config.migration;
 
-import static com.nisovin.shopkeepers.config.migration.ConfigMigrationHelper.*;
+import static de.blablubbabc.commons.config.migration.ConfigMigrationHelper.*;
 
 import com.nisovin.shopkeepers.tradelog.TradeLogStorageType;
-import com.nisovin.shopkeepers.util.data.container.DataContainer;
+
+import de.blablubbabc.commons.config.migration.ConfigMigration;
+import de.blablubbabc.commons.data.container.DataContainer;
 
 /**
  * Migrates the config from version 7 to version 8.

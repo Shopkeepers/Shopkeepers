@@ -3,8 +3,9 @@ package com.nisovin.shopkeepers.commands.arguments;
 import java.util.UUID;
 
 import com.nisovin.shopkeepers.api.user.User;
-import com.nisovin.shopkeepers.commands.lib.arguments.AbstractAmbiguousPlayerNameHandler;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
+
+import de.blablubbabc.commons.commands.arguments.AbstractAmbiguousPlayerNameHandler;
+import de.blablubbabc.commons.util.bukkit.TextUtils;
 
 public class AmbiguousUserNameHandler extends AbstractAmbiguousPlayerNameHandler<User> {
 

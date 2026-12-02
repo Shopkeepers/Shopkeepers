@@ -3,7 +3,8 @@ package com.nisovin.shopkeepers.playershops;
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
 import com.nisovin.shopkeepers.playershops.expiration.PlayerShopsExpiration;
 import com.nisovin.shopkeepers.playershops.inactivity.PlayerInactivity;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * Functionality related to player shops.

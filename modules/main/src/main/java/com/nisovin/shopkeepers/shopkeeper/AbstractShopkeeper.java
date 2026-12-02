@@ -26,7 +26,6 @@ import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.events.ShopkeeperAddedEvent;
 import com.nisovin.shopkeepers.api.events.ShopkeeperRemoveEvent;
 import com.nisovin.shopkeepers.api.events.UpdateItemEvent;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopCreationData;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopType;
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
@@ -34,20 +33,15 @@ import com.nisovin.shopkeepers.api.shopkeeper.ShopkeeperCreateException;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopkeeperLoadException;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopkeeperRegistry;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopkeeperSnapshot;
-import com.nisovin.shopkeepers.api.shopkeeper.TradingRecipe;
 import com.nisovin.shopkeepers.api.shopkeeper.player.PlayerShopType;
 import com.nisovin.shopkeepers.api.shopkeeper.player.PlayerShopkeeper;
 import com.nisovin.shopkeepers.api.shopobjects.ShopObjectType;
 import com.nisovin.shopkeepers.api.shopobjects.virtual.VirtualShopObject;
 import com.nisovin.shopkeepers.api.shopobjects.virtual.VirtualShopObjectType;
 import com.nisovin.shopkeepers.api.storage.ShopkeeperStorage;
-import com.nisovin.shopkeepers.api.ui.DefaultUITypes;
 import com.nisovin.shopkeepers.api.ui.UISession;
-import com.nisovin.shopkeepers.api.ui.UIType;
-import com.nisovin.shopkeepers.api.util.ChunkCoords;
 import com.nisovin.shopkeepers.config.Settings;
-import com.nisovin.shopkeepers.debug.Debug;
-import com.nisovin.shopkeepers.debug.DebugOptions;
+import com.nisovin.shopkeepers.debug.SKDebugOptions;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.migration.Migration;
 import com.nisovin.shopkeepers.shopkeeper.migration.MigrationPhase;
@@ -56,37 +50,46 @@ import com.nisovin.shopkeepers.shopkeeper.ticking.ShopkeeperTicker;
 import com.nisovin.shopkeepers.shopobjects.AbstractShopObject;
 import com.nisovin.shopkeepers.shopobjects.AbstractShopObjectType;
 import com.nisovin.shopkeepers.shopobjects.ShopObjectData;
-import com.nisovin.shopkeepers.text.Text;
-import com.nisovin.shopkeepers.ui.lib.UISessionManager;
-import com.nisovin.shopkeepers.ui.lib.UIState;
-import com.nisovin.shopkeepers.ui.lib.ViewProvider;
+import com.nisovin.shopkeepers.ui.SKDefaultUITypes;
+import com.nisovin.shopkeepers.ui.SKUITypeUtils;
+import com.nisovin.shopkeepers.ui.SKView;
 import com.nisovin.shopkeepers.ui.trading.TradingViewProvider;
-import com.nisovin.shopkeepers.util.annotations.ReadWrite;
-import com.nisovin.shopkeepers.util.bukkit.BlockLocation;
-import com.nisovin.shopkeepers.util.bukkit.ColorUtils;
-import com.nisovin.shopkeepers.util.bukkit.LocationUtils;
-import com.nisovin.shopkeepers.util.bukkit.PermissionUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.data.container.DataContainer;
-import com.nisovin.shopkeepers.util.data.property.BasicProperty;
-import com.nisovin.shopkeepers.util.data.property.DataKeyAccessor;
-import com.nisovin.shopkeepers.util.data.property.EmptyDataPredicates;
-import com.nisovin.shopkeepers.util.data.property.Property;
-import com.nisovin.shopkeepers.util.data.property.validation.java.IntegerValidators;
-import com.nisovin.shopkeepers.util.data.property.validation.java.StringValidators;
-import com.nisovin.shopkeepers.util.data.serialization.DataAccessor;
-import com.nisovin.shopkeepers.util.data.serialization.DataSerializer;
-import com.nisovin.shopkeepers.util.data.serialization.InvalidDataException;
-import com.nisovin.shopkeepers.util.data.serialization.bukkit.ColoredStringSerializers;
-import com.nisovin.shopkeepers.util.data.serialization.java.BooleanSerializers;
-import com.nisovin.shopkeepers.util.data.serialization.java.DataContainerSerializers;
-import com.nisovin.shopkeepers.util.data.serialization.java.NumberSerializers;
-import com.nisovin.shopkeepers.util.data.serialization.java.StringSerializers;
-import com.nisovin.shopkeepers.util.data.serialization.java.UUIDSerializers;
-import com.nisovin.shopkeepers.util.java.StringUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.logging.Log;
-import com.nisovin.shopkeepers.util.text.MessageArguments;
+import com.nisovin.shopkeepers.util.bukkit.SKChunkCoords;
+
+import de.blablubbabc.commons.annotations.ReadWrite;
+import de.blablubbabc.commons.data.container.DataContainer;
+import de.blablubbabc.commons.data.property.BasicProperty;
+import de.blablubbabc.commons.data.property.DataKeyAccessor;
+import de.blablubbabc.commons.data.property.EmptyDataPredicates;
+import de.blablubbabc.commons.data.property.Property;
+import de.blablubbabc.commons.data.property.validation.java.IntegerValidators;
+import de.blablubbabc.commons.data.property.validation.java.StringValidators;
+import de.blablubbabc.commons.data.serialization.DataAccessor;
+import de.blablubbabc.commons.data.serialization.DataSerializer;
+import de.blablubbabc.commons.data.serialization.InvalidDataException;
+import de.blablubbabc.commons.data.serialization.bukkit.ColoredStringSerializers;
+import de.blablubbabc.commons.data.serialization.java.BooleanSerializers;
+import de.blablubbabc.commons.data.serialization.java.DataContainerSerializers;
+import de.blablubbabc.commons.data.serialization.java.NumberSerializers;
+import de.blablubbabc.commons.data.serialization.java.StringSerializers;
+import de.blablubbabc.commons.data.serialization.java.UUIDSerializers;
+import de.blablubbabc.commons.debug.Debug;
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.text.Text;
+import de.blablubbabc.commons.ui.UISessionManager;
+import de.blablubbabc.commons.ui.UIState;
+import de.blablubbabc.commons.ui.UIType;
+import de.blablubbabc.commons.ui.ViewProvider;
+import de.blablubbabc.commons.util.bukkit.BlockLocation;
+import de.blablubbabc.commons.util.bukkit.ChunkCoords;
+import de.blablubbabc.commons.util.bukkit.ColorUtils;
+import de.blablubbabc.commons.util.bukkit.LocationUtils;
+import de.blablubbabc.commons.util.bukkit.PermissionUtils;
+import de.blablubbabc.commons.util.bukkit.TextUtils;
+import de.blablubbabc.commons.util.java.StringUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
+import de.blablubbabc.commons.util.text.MessageArguments;
 
 /**
  * Abstract base class for all shopkeeper implementations.
@@ -152,7 +155,7 @@ public abstract class AbstractShopkeeper implements Shopkeeper {
 	private @Nullable BlockLocation location;
 	private float yaw;
 
-	private @Nullable ChunkCoords chunkCoords; // Null for virtual shops
+	private @Nullable SKChunkCoords chunkCoords; // Null for virtual shops
 	// The ChunkCoords by which the shopkeeper is currently stored:
 	private @Nullable ChunkCoords lastChunkCoords = null;
 	private boolean open = true;
@@ -324,7 +327,7 @@ public abstract class AbstractShopkeeper implements Shopkeeper {
 	 */
 	protected void setup() {
 		// Default trading view provider:
-		this.registerViewProviderIfMissing(DefaultUITypes.TRADING(), () -> {
+		this.registerViewProviderIfMissing(SKDefaultUITypes.TRADING(), () -> {
 			return new TradingViewProvider(this);
 		});
 	}
@@ -586,7 +589,7 @@ public abstract class AbstractShopkeeper implements Shopkeeper {
 	 * is stored by the storage.
 	 */
 	public final void markDirty() {
-		if (Debug.isDebugging(DebugOptions.shopkeeperDirty)) {
+		if (Debug.isDebugging(SKDebugOptions.SHOPKEEPER_DIRTY)) {
 			Log.info(this.getLogPrefix() + "Marked dirty.", new Exception("stacktrace"));
 		}
 
@@ -1181,7 +1184,7 @@ public abstract class AbstractShopkeeper implements Shopkeeper {
 	}
 
 	@Override
-	public final @Nullable ChunkCoords getChunkCoords() {
+	public final @Nullable SKChunkCoords getChunkCoords() {
 		return chunkCoords;
 	}
 
@@ -1189,7 +1192,14 @@ public abstract class AbstractShopkeeper implements Shopkeeper {
 		if (this.isVirtual()) {
 			this.chunkCoords = null;
 		} else {
-			this.chunkCoords = Unsafe.assertNonNull(location).getChunkCoords();
+			BlockLocation blockLocation = Unsafe.assertNonNull(location);
+			String worldName = blockLocation.getWorldName();
+			this.chunkCoords = (worldName == null) ? null
+					: SKChunkCoords.fromBlock(
+							worldName,
+							blockLocation.getX(),
+							blockLocation.getZ()
+					);
 		}
 	}
 
@@ -1321,9 +1331,9 @@ public abstract class AbstractShopkeeper implements Shopkeeper {
 	 */
 	protected void onClosed() {
 		UISessionManager.getInstance()
-				.abortUISessionsForContextDelayed(this, DefaultUITypes.TRADING());
+				.abortUISessionsForContextDelayed(this, SKDefaultUITypes.TRADING());
 		UISessionManager.getInstance()
-				.abortUISessionsForContextDelayed(this, DefaultUITypes.HIRING());
+				.abortUISessionsForContextDelayed(this, SKDefaultUITypes.HIRING());
 	}
 
 	// NAMING
@@ -1599,7 +1609,7 @@ public abstract class AbstractShopkeeper implements Shopkeeper {
 	public abstract boolean hasTradingRecipes(@Nullable Player player);
 
 	@Override
-	public abstract List<? extends TradingRecipe> getTradingRecipes(@Nullable Player player);
+	public abstract List<? extends SKTradingRecipe> getTradingRecipes(@Nullable Player player);
 
 	// USER INTERFACES
 
@@ -1609,7 +1619,9 @@ public abstract class AbstractShopkeeper implements Shopkeeper {
 	}
 
 	@Override
-	public final Collection<? extends UISession> getUISessions(UIType uiType) {
+	public final Collection<? extends UISession> getUISessions(
+			com.nisovin.shopkeepers.api.ui.UIType uiType
+	) {
 		return ShopkeepersPlugin.getInstance().getUIRegistry().getUISessions(this, uiType);
 	}
 
@@ -1665,11 +1677,16 @@ public abstract class AbstractShopkeeper implements Shopkeeper {
 	}
 
 	@Override
-	public final boolean openWindow(UIType uiType, Player player) {
-		return this.openWindow(uiType, player, UIState.EMPTY);
+	public final boolean openWindow(com.nisovin.shopkeepers.api.ui.UIType uiType, Player player) {
+		Validate.notNull(uiType, "uiType is null");
+		return this.openView(SKUITypeUtils.toLib(uiType), player);
 	}
 
-	public boolean openWindow(UIType uiType, Player player, UIState uiState) {
+	public final boolean openView(UIType uiType, Player player) {
+		return this.openView(uiType, player, UIState.EMPTY);
+	}
+
+	public boolean openView(UIType uiType, Player player, UIState uiState) {
 		Validate.notNull(uiType, "uiType is null");
 		Validate.notNull(player, "player is null");
 
@@ -1707,7 +1724,7 @@ public abstract class AbstractShopkeeper implements Shopkeeper {
 	public boolean closeView(Player player) {
 		Validate.notNull(player, "player is null");
 		var view = UISessionManager.getInstance().getUISession(player);
-		if (view != null && view.getShopkeeper() == this) {
+		if (view != null && SKView.getShopkeeper(view) == this) {
 			view.abort();
 			return true;
 		}
@@ -1719,12 +1736,12 @@ public abstract class AbstractShopkeeper implements Shopkeeper {
 
 	@Override
 	public final boolean openEditorWindow(Player player) {
-		return this.openWindow(DefaultUITypes.EDITOR(), player);
+		return this.openView(SKDefaultUITypes.EDITOR(), player);
 	}
 
 	@Override
 	public final boolean openTradingWindow(Player player) {
-		return this.openWindow(DefaultUITypes.TRADING(), player);
+		return this.openView(SKDefaultUITypes.TRADING(), player);
 	}
 
 	/***
@@ -1742,7 +1759,7 @@ public abstract class AbstractShopkeeper implements Shopkeeper {
 	 * @return <code>true</code> if the sender can edit this shopkeeper
 	 */
 	public final boolean canEdit(CommandSender sender, boolean silent) {
-		return this.canAccess(sender, DefaultUITypes.EDITOR(), silent);
+		return this.canAccess(sender, SKDefaultUITypes.EDITOR(), silent);
 	}
 
 	/***
@@ -1762,7 +1779,9 @@ public abstract class AbstractShopkeeper implements Shopkeeper {
 	 */
 	public final boolean canAccess(CommandSender sender, UIType uiType, boolean silent) {
 		var viewProvider = this.getViewProvider(uiType);
-		if (viewProvider == null) return false;
+		if (viewProvider == null) {
+			return false;
+		}
 
 		if (sender instanceof Player player) {
 			return viewProvider.canAccess(player, silent);
@@ -1938,7 +1957,7 @@ public abstract class AbstractShopkeeper implements Shopkeeper {
 		shopObject.onTickEnd();
 
 		// Visualize tick activity:
-		if (Debug.isDebugging(DebugOptions.visualizeShopkeeperTicks)) {
+		if (Debug.isDebugging(SKDebugOptions.VISUALIZE_SHOPKEEPER_TICKS)) {
 			this.visualizeLastTick();
 		}
 	}

@@ -5,21 +5,22 @@ import java.util.Arrays;
 import org.bukkit.command.CommandSender;
 
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.ui.DefaultUITypes;
 import com.nisovin.shopkeepers.commands.arguments.ShopkeeperArgument;
 import com.nisovin.shopkeepers.commands.arguments.ShopkeeperFilter;
 import com.nisovin.shopkeepers.commands.arguments.TargetShopkeeperFallback;
-import com.nisovin.shopkeepers.commands.lib.Command;
-import com.nisovin.shopkeepers.commands.lib.CommandException;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.arguments.FirstOfArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.LiteralArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.StringArgument;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
 import com.nisovin.shopkeepers.commands.util.ShopkeeperArgumentUtils.TargetShopkeeperFilter;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.admin.AbstractAdminShopkeeper;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
+import com.nisovin.shopkeepers.ui.SKDefaultUITypes;
+
+import de.blablubbabc.commons.commands.Command;
+import de.blablubbabc.commons.commands.CommandException;
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.arguments.FirstOfArgument;
+import de.blablubbabc.commons.commands.arguments.LiteralArgument;
+import de.blablubbabc.commons.commands.arguments.StringArgument;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.text.util.TextHelpers;
 
 class CommandSetTradePerm extends Command {
 
@@ -41,7 +42,7 @@ class CommandSetTradePerm extends Command {
 		this.addArgument(new TargetShopkeeperFallback(
 				new ShopkeeperArgument(ARGUMENT_SHOPKEEPER,
 						ShopkeeperFilter.ADMIN
-								.and(ShopkeeperFilter.withAccess(DefaultUITypes.EDITOR()))),
+								.and(ShopkeeperFilter.withAccess(SKDefaultUITypes.EDITOR()))),
 				TargetShopkeeperFilter.ADMIN
 		));
 		this.addArgument(new FirstOfArgument("permArg", Arrays.asList(
@@ -71,13 +72,13 @@ class CommandSetTradePerm extends Command {
 		if (removePerm) {
 			// Remove trade permission:
 			assert newTradePerm == null;
-			TextUtils.sendMessage(sender, Messages.tradePermRemoved, "perm", currentTradePerm);
+			TextHelpers.sendMessage(sender, Messages.tradePermRemoved, "perm", currentTradePerm);
 		} else if (newTradePerm != null) {
 			// Set trade permission:
-			TextUtils.sendMessage(sender, Messages.tradePermSet, "perm", newTradePerm);
+			TextHelpers.sendMessage(sender, Messages.tradePermSet, "perm", newTradePerm);
 		} else {
 			// Display current trade permission:
-			TextUtils.sendMessage(sender, Messages.tradePermView, "perm", currentTradePerm);
+			TextHelpers.sendMessage(sender, Messages.tradePermView, "perm", currentTradePerm);
 			return;
 		}
 

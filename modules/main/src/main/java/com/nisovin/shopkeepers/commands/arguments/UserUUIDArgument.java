@@ -7,13 +7,14 @@ import java.util.UUID;
 import org.bukkit.OfflinePlayer;
 
 import com.nisovin.shopkeepers.api.user.User;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.argument.filter.ArgumentFilter;
-import com.nisovin.shopkeepers.commands.lib.arguments.ObjectUUIDArgument;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
 import com.nisovin.shopkeepers.commands.util.UserArgumentUtils;
-import com.nisovin.shopkeepers.lang.Messages;
-import com.nisovin.shopkeepers.text.Text;
+
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.CommandMessages;
+import de.blablubbabc.commons.commands.argument.filter.ArgumentFilter;
+import de.blablubbabc.commons.commands.arguments.ObjectUUIDArgument;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.text.Text;
 
 /**
  * Provides suggestions for the UUIDs of (potentially offline shop owner) {@link User}s.
@@ -48,7 +49,7 @@ public class UserUUIDArgument extends ObjectUUIDArgument {
 
 	@Override
 	public Text getMissingArgumentErrorMsg() {
-		Text text = Messages.commandPlayerArgumentMissing;
+		Text text = CommandMessages.commandPlayerArgumentMissing;
 		text.setPlaceholderArguments(this.getDefaultErrorMsgArgs());
 		return text;
 	}

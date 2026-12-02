@@ -1,9 +1,16 @@
 # Changelog
 Date format: (YYYY-MM-DD)  
 
-## v2.28.2 (TBA)
+## v2.29.0 (TBA)
 ### Supported MC versions: 26.3, 26.2, 26.1.2, 1.21.11, 1.21.10, 1.21.8, 1.21.7, 1.21.6, 1.21.5
 
+* Internal: Moved most of the general helper code (utilities, text, data serialization, config, commands, inventory UIs, etc.) into the separate [BlaCommons](https://github.com/blablubbabc/BlaCommons) library.
+  * This allow this code to be more easily reused in other projects.
+  * The library is shaded and relocated into the plugin jar.
+* Build: Breaking: We no longer publish the `ShopkeepersMain` artifact. Plugins that rely on the internal plugin code can depend on the complete plugin jar instead (artifact `Shopkeepers`). This jar contains the BlaCommons library relocated to the package `com.nisovin.shopkeepers.libs.blacommons`.
+* Messages: Some messages moved around in the language files due to their move into BlaCommons.
+* API: Removed various no longer used methods from the internal `Unsafe` utility class.
+* API: Breaking: `ChunkCoords` is now an interface. Use the new static factory methods `ChunkCoords.of(...)` instead of the removed constructors.
 
 ## v2.28.1 (2026-09-26)
 ### Supported MC versions: 26.3, 26.2, 26.1.2, 1.21.11, 1.21.10, 1.21.8, 1.21.7, 1.21.6, 1.21.5

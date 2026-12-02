@@ -13,16 +13,17 @@ import org.bukkit.event.HandlerList;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.container.ShopContainers;
 import com.nisovin.shopkeepers.container.protection.ProtectedContainers;
 import com.nisovin.shopkeepers.lang.Messages;
-import com.nisovin.shopkeepers.util.bukkit.BlockLocation;
-import com.nisovin.shopkeepers.util.bukkit.MutableBlockLocation;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.interaction.InteractionUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.bukkit.BlockLocation;
+import de.blablubbabc.commons.util.bukkit.MutableBlockLocation;
+import de.blablubbabc.commons.util.interaction.InteractionUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 public class ContainerSelection {
 
@@ -123,7 +124,7 @@ public class ContainerSelection {
 		Validate.notNull(containerBlock, "containerBlock is null");
 		// Check if the container is already used by some other shopkeeper:
 		if (protectedContainers.isContainerProtected(containerBlock, null)) {
-			TextUtils.sendMessage(player, Messages.containerAlreadyInUse);
+			TextHelpers.sendMessage(player, Messages.containerAlreadyInUse);
 			return false;
 		}
 
@@ -131,13 +132,13 @@ public class ContainerSelection {
 		if (Settings.requireContainerRecentlyPlaced
 				&& !this.isRecentlyPlacedContainer(player, containerBlock)) {
 			// Container was not recently placed:
-			TextUtils.sendMessage(player, Messages.containerNotPlaced);
+			TextHelpers.sendMessage(player, Messages.containerNotPlaced);
 			return false;
 		}
 
 		// Check if the player can access the container by triggering a dummy interact event:
 		if (!InteractionUtils.checkBlockInteract(player, containerBlock, false)) {
-			TextUtils.sendMessage(player, Messages.noContainerAccess);
+			TextHelpers.sendMessage(player, Messages.noContainerAccess);
 			return false;
 		}
 

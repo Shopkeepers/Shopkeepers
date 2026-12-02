@@ -30,7 +30,6 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopCreationData;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopType;
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
@@ -40,14 +39,18 @@ import com.nisovin.shopkeepers.api.shopobjects.ShopObjectType;
 import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.container.ShopContainers;
 import com.nisovin.shopkeepers.lang.Messages;
-import com.nisovin.shopkeepers.util.bukkit.EventUtils;
-import com.nisovin.shopkeepers.util.bukkit.PermissionUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.interaction.TestPlayerInteractEvent;
-import com.nisovin.shopkeepers.util.inventory.InventoryUtils;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.java.MutableLong;
-import com.nisovin.shopkeepers.util.logging.Log;
+
+import de.blablubbabc.commons.commands.CommandMessages;
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.bukkit.EventUtils;
+import de.blablubbabc.commons.util.bukkit.PermissionUtils;
+import de.blablubbabc.commons.util.bukkit.TextUtils;
+import de.blablubbabc.commons.util.interaction.TestPlayerInteractEvent;
+import de.blablubbabc.commons.util.inventory.InventoryUtils;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.java.MutableLong;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 /**
  * Handles the usage of the shop creation item.
@@ -236,7 +239,7 @@ class CreateListener implements Listener {
 
 		if (shopType == null || shopObjectType == null) {
 			// The player cannot create any shops at all:
-			TextUtils.sendMessage(player, Messages.noPermission);
+			TextHelpers.sendMessage(player, CommandMessages.noPermission);
 			return;
 		}
 
@@ -245,7 +248,7 @@ class CreateListener implements Listener {
 		if (itemShopTypeId != null) {
 			var itemShopType = plugin.getShopTypeRegistry().get(itemShopTypeId);
 			if (itemShopType == null) {
-				TextUtils.sendMessage(player, Messages.commandShopTypeArgumentInvalid,
+				TextHelpers.sendMessage(player, Messages.commandShopTypeArgumentInvalid,
 						"argument", itemShopTypeId
 				);
 				return;
@@ -253,7 +256,7 @@ class CreateListener implements Listener {
 
 			// Only player shops can currently be created with the shop creation item:
 			if (!(itemShopType instanceof PlayerShopType)) {
-				TextUtils.sendMessage(player, Messages.commandShopTypeArgumentNoPlayerShop,
+				TextHelpers.sendMessage(player, Messages.commandShopTypeArgumentNoPlayerShop,
 						"argument", itemShopTypeId
 				);
 				return;
@@ -270,7 +273,7 @@ class CreateListener implements Listener {
 		if (itemShopObjectTypeId != null) {
 			var itemShopObjectType = plugin.getShopObjectTypeRegistry().get(itemShopObjectTypeId);
 			if (itemShopObjectType == null) {
-				TextUtils.sendMessage(player, Messages.commandShopObjectTypeArgumentInvalid,
+				TextHelpers.sendMessage(player, Messages.commandShopObjectTypeArgumentInvalid,
 						"argument", itemShopObjectTypeId
 				);
 				return;
@@ -328,12 +331,12 @@ class CreateListener implements Listener {
 					if (containerSelection.validateContainer(player, clickedBlock)) {
 						// Select container:
 						containerSelection.selectContainer(player, clickedBlock);
-						TextUtils.sendMessage(player, Messages.containerSelected);
+						TextHelpers.sendMessage(player, Messages.containerSelected);
 					}
 				} else if (ItemUtils.isContainer(clickedBlock.getType())) {
 					// Player clicked a type of container which cannot be used for shops:
 					isContainerSelection = true;
-					TextUtils.sendMessage(player, Messages.unsupportedContainer);
+					TextHelpers.sendMessage(player, Messages.unsupportedContainer);
 				}
 			}
 
@@ -341,7 +344,7 @@ class CreateListener implements Listener {
 				// Player shop creation:
 				if (selectedContainer == null) {
 					// Clicked a location without having a container selected:
-					TextUtils.sendMessage(player, Messages.mustSelectContainer);
+					TextHelpers.sendMessage(player, Messages.mustSelectContainer);
 					return;
 				}
 				// Checked above already:

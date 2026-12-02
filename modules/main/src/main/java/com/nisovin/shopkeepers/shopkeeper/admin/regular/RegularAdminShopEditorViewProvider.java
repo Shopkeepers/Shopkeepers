@@ -8,18 +8,20 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.offers.TradeOffer;
-import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
-import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.TradingRecipeDraft;
+import com.nisovin.shopkeepers.shopkeeper.offers.SKTradeOffer;
 import com.nisovin.shopkeepers.ui.SKDefaultUITypes;
 import com.nisovin.shopkeepers.ui.editor.DefaultTradingRecipesAdapter;
 import com.nisovin.shopkeepers.ui.editor.ShopkeeperEditorViewProvider;
-import com.nisovin.shopkeepers.ui.lib.UIState;
-import com.nisovin.shopkeepers.ui.lib.View;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
+
+import de.blablubbabc.commons.commands.CommandMessages;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.ui.UIState;
+import de.blablubbabc.commons.ui.View;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 public class RegularAdminShopEditorViewProvider extends ShopkeeperEditorViewProvider {
 
@@ -35,7 +37,7 @@ public class RegularAdminShopEditorViewProvider extends ShopkeeperEditorViewProv
 		@Override
 		public List<TradingRecipeDraft> getTradingRecipes() {
 			// Add the shopkeeper's offers:
-			List<? extends TradeOffer> offers = shopkeeper.getOffers();
+			List<? extends SKTradeOffer> offers = shopkeeper.getOffers();
 			// With heuristic initial capacity:
 			List<TradingRecipeDraft> recipes = new ArrayList<>(offers.size() + 8);
 			offers.forEach(offer -> {
@@ -67,7 +69,7 @@ public class RegularAdminShopEditorViewProvider extends ShopkeeperEditorViewProv
 			UnmodifiableItemStack resultItem = Unsafe.assertNonNull(recipe.getResultItem());
 			UnmodifiableItemStack item1 = Unsafe.assertNonNull(recipe.getRecipeItem1());
 			UnmodifiableItemStack item2 = recipe.getRecipeItem2();
-			return TradeOffer.create(resultItem, item1, item2);
+			return new SKTradeOffer(resultItem, item1, item2);
 		}
 
 		// TODO Remove this? Maybe handle the trades setup similar to the player trading shop:
@@ -115,7 +117,7 @@ public class RegularAdminShopEditorViewProvider extends ShopkeeperEditorViewProv
 			if (!silent) {
 				this.debugNotOpeningUI(player,
 						"Player is missing the permission to edit this type of shopkeeper.");
-				TextUtils.sendMessage(player, Messages.noPermission);
+				TextHelpers.sendMessage(player, CommandMessages.noPermission);
 			}
 			return false;
 		}

@@ -3,8 +3,8 @@ package com.nisovin.shopkeepers.ui.villager.equipmentEditor;
 import org.bukkit.entity.AbstractVillager;
 import org.bukkit.entity.Player;
 
-import com.nisovin.shopkeepers.ui.lib.UISessionManager;
-import com.nisovin.shopkeepers.util.java.Validate;
+import de.blablubbabc.commons.ui.UISessionManager;
+import de.blablubbabc.commons.util.java.Validate;
 
 public class VillagerEquipmentEditorUI {
 

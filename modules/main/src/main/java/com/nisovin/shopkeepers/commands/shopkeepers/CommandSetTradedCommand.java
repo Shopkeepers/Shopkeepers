@@ -6,17 +6,18 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
-import com.nisovin.shopkeepers.commands.lib.CommandException;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.arguments.FirstOfArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.LiteralArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.StringArgument;
-import com.nisovin.shopkeepers.commands.lib.commands.PlayerCommand;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.trading.commandtrading.CommandTradingUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
+
+import de.blablubbabc.commons.commands.CommandException;
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.PlayerCommand;
+import de.blablubbabc.commons.commands.arguments.FirstOfArgument;
+import de.blablubbabc.commons.commands.arguments.LiteralArgument;
+import de.blablubbabc.commons.commands.arguments.StringArgument;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
 
 class CommandSetTradedCommand extends PlayerCommand {
 
@@ -49,7 +50,7 @@ class CommandSetTradedCommand extends PlayerCommand {
 
 		ItemStack itemInHand = player.getInventory().getItemInMainHand();
 		if (ItemUtils.isEmpty(itemInHand)) {
-			TextUtils.sendMessage(player, Messages.mustHoldItemInMainHand);
+			TextHelpers.sendMessage(player, Messages.mustHoldItemInMainHand);
 			return;
 		}
 
@@ -60,20 +61,20 @@ class CommandSetTradedCommand extends PlayerCommand {
 			// Remove the traded command:
 			String tradedCommand = getTradedCommandView(itemInHand);
 			CommandTradingUtils.setTradedCommand(itemInHand, null);
-			TextUtils.sendMessage(player, Messages.tradedCommandRemoved, "command", tradedCommand);
+			TextHelpers.sendMessage(player, Messages.tradedCommandRemoved, "command", tradedCommand);
 			return;
 		} else if (newTradedCommand != null) {
 			// Set the traded command:
 			CommandTradingUtils.setTradedCommand(itemInHand, newTradedCommand);
-			TextUtils.sendMessage(player, Messages.tradedCommandSet, "command", newTradedCommand);
+			TextHelpers.sendMessage(player, Messages.tradedCommandSet, "command", newTradedCommand);
 			return;
 		} else {
 			// Display the currently traded command:
 			String tradedCommand = CommandTradingUtils.getTradedCommand(itemInHand);
 			if (tradedCommand == null) {
-				TextUtils.sendMessage(player, Messages.tradedCommandViewUnset);
+				TextHelpers.sendMessage(player, Messages.tradedCommandViewUnset);
 			} else {
-				TextUtils.sendMessage(player, Messages.tradedCommandView, "command", tradedCommand);
+				TextHelpers.sendMessage(player, Messages.tradedCommandView, "command", tradedCommand);
 			}
 			return;
 		}

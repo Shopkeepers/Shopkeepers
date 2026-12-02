@@ -21,8 +21,9 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.paper.PaperCompat;
-import com.nisovin.shopkeepers.util.bukkit.EntityUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.util.bukkit.EntityUtils;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * Detects left clicks on entities if {@link Settings#enableLeftClickInteraction} is enabled.

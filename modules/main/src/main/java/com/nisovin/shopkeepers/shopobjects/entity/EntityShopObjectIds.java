@@ -6,8 +6,9 @@ import org.bukkit.entity.Entity;
 import com.nisovin.shopkeepers.api.shopobjects.entity.EntityShopObject;
 import com.nisovin.shopkeepers.api.shopobjects.entity.EntityShopObjectType;
 import com.nisovin.shopkeepers.shopobjects.AbstractShopObject;
-import com.nisovin.shopkeepers.util.bukkit.EntityUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.util.bukkit.EntityUtils;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * Produces the {@link AbstractShopObject#getId() shop object ids} used by

@@ -7,11 +7,14 @@ import org.bukkit.Sound;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.compat.Compat;
-import com.nisovin.shopkeepers.util.bukkit.RegistryUtils;
-import com.nisovin.shopkeepers.util.bukkit.SoundEffect;
-import com.nisovin.shopkeepers.util.data.container.DataContainer;
-import com.nisovin.shopkeepers.util.data.serialization.InvalidDataException;
-import com.nisovin.shopkeepers.util.logging.Log;
+
+import de.blablubbabc.commons.config.migration.ConfigMigration;
+import de.blablubbabc.commons.data.container.DataContainer;
+import de.blablubbabc.commons.data.serialization.InvalidDataException;
+import de.blablubbabc.commons.data.serialization.bukkit.SoundEffectSerializers;
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.bukkit.RegistryUtils;
+import de.blablubbabc.commons.util.bukkit.SoundEffect;
 
 /**
  * Migrates the config from version 8 to version 9.
@@ -36,7 +39,7 @@ public class ConfigMigration9 implements ConfigMigration {
 		}
 
 		try {
-			var soundEffect = SoundEffect.SERIALIZER.deserialize(data);
+			var soundEffect = SoundEffectSerializers.DEFAULT.deserialize(data);
 			if (soundEffect.getSound() != null) {
 				Log.info("  Setting '" + key + "': Sound value found. Nothing to migrate.");
 				return;
@@ -64,7 +67,7 @@ public class ConfigMigration9 implements ConfigMigration {
 					.withPitch(soundEffect.getPitch())
 					.withVolume(soundEffect.getVolume());
 
-			var newData = SoundEffect.SERIALIZER.serialize(newSoundEffect);
+			var newData = SoundEffectSerializers.DEFAULT.serialize(newSoundEffect);
 			assert newData != null;
 
 			Log.info("  Migrating setting '" + key + "' from sound name '" + soundName

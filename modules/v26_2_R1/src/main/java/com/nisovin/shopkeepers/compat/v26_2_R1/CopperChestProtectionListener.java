@@ -7,7 +7,8 @@ import org.bukkit.event.entity.EntityTargetBlockEvent;
 
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
 import com.nisovin.shopkeepers.container.protection.ProtectedContainers;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.util.java.Validate;
 
 public class CopperChestProtectionListener implements Listener {
 

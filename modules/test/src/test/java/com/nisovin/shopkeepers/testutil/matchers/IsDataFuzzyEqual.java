@@ -5,8 +5,8 @@ import org.hamcrest.BaseMatcher;
 import org.hamcrest.Description;
 import org.hamcrest.Matcher;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
-import com.nisovin.shopkeepers.util.data.matcher.DataMatcher;
+import de.blablubbabc.commons.data.matcher.DataMatcher;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 /**
  * A {@link Matcher} that uses {@link DataMatcher#FUZZY_NUMBERS} to test if a given data object

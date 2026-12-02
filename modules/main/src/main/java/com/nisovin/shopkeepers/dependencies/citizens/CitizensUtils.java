@@ -3,11 +3,11 @@ package com.nisovin.shopkeepers.dependencies.citizens;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
-import com.nisovin.shopkeepers.util.bukkit.EntityUtils;
-import com.nisovin.shopkeepers.util.data.container.DataContainer;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.logging.Log;
+import de.blablubbabc.commons.data.container.DataContainer;
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.bukkit.EntityUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 import net.citizensnpcs.api.npc.NPC;
 import net.citizensnpcs.api.util.DataKey;

@@ -4,7 +4,8 @@ import org.bukkit.entity.Player;
 
 import com.nisovin.shopkeepers.shopkeeper.TradingRecipeDraft;
 import com.nisovin.shopkeepers.ui.editor.ShopkeeperEditorView;
-import com.nisovin.shopkeepers.ui.lib.UIState;
+
+import de.blablubbabc.commons.ui.UIState;
 
 public class RegularAdminShopEditorView extends ShopkeeperEditorView {
 

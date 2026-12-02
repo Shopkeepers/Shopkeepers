@@ -1,8 +1,8 @@
 package com.nisovin.shopkeepers.ui.editor;
 
-import com.nisovin.shopkeepers.ui.lib.AbstractUIType;
+import com.nisovin.shopkeepers.ui.SKAbstractUIType;
 
-public final class EditorUIType extends AbstractUIType {
+public final class EditorUIType extends SKAbstractUIType {
 
 	public static final EditorUIType INSTANCE = new EditorUIType();
 

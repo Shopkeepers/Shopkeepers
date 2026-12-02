@@ -11,26 +11,27 @@ import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopkeeperSnapshot;
 import com.nisovin.shopkeepers.api.shopkeeper.player.PlayerShopkeeper;
 import com.nisovin.shopkeepers.api.shopkeeper.player.members.DefaultPlayerShopAccessLevels;
-import com.nisovin.shopkeepers.api.ui.DefaultUITypes;
 import com.nisovin.shopkeepers.commands.Confirmations;
 import com.nisovin.shopkeepers.commands.arguments.ShopkeeperArgument;
 import com.nisovin.shopkeepers.commands.arguments.ShopkeeperFilter;
 import com.nisovin.shopkeepers.commands.arguments.TargetShopkeeperFallback;
 import com.nisovin.shopkeepers.commands.arguments.snapshot.ShopkeeperSnapshotIndexArgument;
-import com.nisovin.shopkeepers.commands.lib.Command;
-import com.nisovin.shopkeepers.commands.lib.CommandException;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.argument.CommandArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.FirstOfArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.LiteralArgument;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
 import com.nisovin.shopkeepers.commands.util.ShopkeeperArgumentUtils.TargetShopkeeperFilter;
 import com.nisovin.shopkeepers.config.Settings.DerivedSettings;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.shopkeeper.player.AbstractPlayerShopkeeper;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
+import com.nisovin.shopkeepers.ui.SKDefaultUITypes;
+
+import de.blablubbabc.commons.commands.Command;
+import de.blablubbabc.commons.commands.CommandException;
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.argument.CommandArgument;
+import de.blablubbabc.commons.commands.arguments.FirstOfArgument;
+import de.blablubbabc.commons.commands.arguments.LiteralArgument;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.java.Validate;
 
 class CommandSnapshotRemove extends Command {
 
@@ -54,7 +55,7 @@ class CommandSnapshotRemove extends Command {
 		// Arguments:
 		CommandArgument<Shopkeeper> shopkeeperArgument = new TargetShopkeeperFallback(
 				new ShopkeeperArgument(ARGUMENT_SHOPKEEPER,
-						ShopkeeperFilter.withAccess(DefaultUITypes.EDITOR())),
+						ShopkeeperFilter.withAccess(SKDefaultUITypes.EDITOR())),
 				TargetShopkeeperFilter.ANY
 		);
 		this.addArgument(shopkeeperArgument);
@@ -85,12 +86,12 @@ class CommandSnapshotRemove extends Command {
 			int snapshotsCount = shopkeeper.getSnapshots().size();
 			confirmations.awaitConfirmation(sender, () -> {
 				if (!shopkeeper.isValid()) {
-					TextUtils.sendMessage(sender, Messages.shopNoLongerExists);
+					TextHelpers.sendMessage(sender, Messages.shopNoLongerExists);
 					return;
 				}
 
 				if (!shopkeeper.getSnapshots().equals(snapshots)) {
-					TextUtils.sendMessage(sender, Messages.actionAbortedSnapshotsChanged);
+					TextHelpers.sendMessage(sender, Messages.actionAbortedSnapshotsChanged);
 					return;
 				}
 
@@ -100,7 +101,7 @@ class CommandSnapshotRemove extends Command {
 				Messages.snapshotRemovedAll.setPlaceholderArguments(
 						shopkeeper.getMessageArguments("shop_")
 				);
-				TextUtils.sendMessage(sender, Messages.snapshotRemovedAll,
+				TextHelpers.sendMessage(sender, Messages.snapshotRemovedAll,
 						"snapshotsCount", snapshotsCount
 				);
 			});
@@ -108,10 +109,10 @@ class CommandSnapshotRemove extends Command {
 			Messages.confirmRemoveAllSnapshots.setPlaceholderArguments(
 					shopkeeper.getMessageArguments("shop_")
 			);
-			TextUtils.sendMessage(sender, Messages.confirmRemoveAllSnapshots,
+			TextHelpers.sendMessage(sender, Messages.confirmRemoveAllSnapshots,
 					"snapshotsCount", snapshotsCount
 			);
-			TextUtils.sendMessage(sender, Messages.confirmationRequired);
+			TextHelpers.sendMessage(sender, Messages.confirmationRequired);
 			return;
 		}
 
@@ -124,12 +125,12 @@ class CommandSnapshotRemove extends Command {
 
 		confirmations.awaitConfirmation(sender, () -> {
 			if (!shopkeeper.isValid()) {
-				TextUtils.sendMessage(sender, Messages.shopNoLongerExists);
+				TextHelpers.sendMessage(sender, Messages.shopNoLongerExists);
 				return;
 			}
 
 			if (!shopkeeper.getSnapshots().equals(snapshots)) {
-				TextUtils.sendMessage(sender, Messages.actionAbortedSnapshotsChanged);
+				TextHelpers.sendMessage(sender, Messages.actionAbortedSnapshotsChanged);
 				return;
 			}
 
@@ -138,7 +139,7 @@ class CommandSnapshotRemove extends Command {
 			assert removedSnapshot == snapshot;
 			shopkeeper.save();
 
-			TextUtils.sendMessage(sender, Messages.snapshotRemoved,
+			TextHelpers.sendMessage(sender, Messages.snapshotRemoved,
 					"id", snapshotId,
 					"name", snapshot.getName(),
 					"timestamp", (Supplier<?>) () -> DerivedSettings.dateTimeFormatter.format(
@@ -147,13 +148,13 @@ class CommandSnapshotRemove extends Command {
 			);
 		});
 
-		TextUtils.sendMessage(sender, Messages.confirmRemoveSnapshot,
+		TextHelpers.sendMessage(sender, Messages.confirmRemoveSnapshot,
 				"id", snapshotId,
 				"name", snapshot.getName(),
 				"timestamp", (Supplier<?>) () -> DerivedSettings.dateTimeFormatter.format(
 						snapshot.getTimestamp()
 				)
 		);
-		TextUtils.sendMessage(sender, Messages.confirmationRequired);
+		TextHelpers.sendMessage(sender, Messages.confirmationRequired);
 	}
 }

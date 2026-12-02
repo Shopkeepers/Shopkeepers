@@ -2,7 +2,7 @@ package com.nisovin.shopkeepers.compat;
 
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.util.java.Validate;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * A supported server version.

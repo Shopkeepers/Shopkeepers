@@ -1,16 +1,22 @@
 package com.nisovin.shopkeepers.ui;
 
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
-import com.nisovin.shopkeepers.ui.lib.AbstractUIType;
-import com.nisovin.shopkeepers.ui.lib.ViewProvider;
+
+import de.blablubbabc.commons.ui.ViewProvider;
 
 /**
- * Basic implementation of {@link ShopkeeperViewProvider}.
+ * Base class for {@link ViewProvider}s that handle one specific type of UI for a particular
+ * shopkeeper.
+ * <p>
+ * Note: Not all view providers that handle a UI type for a particular shopkeeper do necessarily
+ * inherit from this base class. Check the {@link ViewProvider#getContext()} instead.
  */
-public abstract class AbstractShopkeeperViewProvider extends ViewProvider
-		implements ShopkeeperViewProvider {
+public abstract class AbstractShopkeeperViewProvider extends ViewProvider {
 
-	protected AbstractShopkeeperViewProvider(AbstractUIType uiType, AbstractShopkeeper shopkeeper) {
+	protected AbstractShopkeeperViewProvider(
+			SKAbstractUIType uiType,
+			AbstractShopkeeper shopkeeper
+	) {
 		super(uiType, new ShopkeeperViewContext(shopkeeper));
 	}
 
@@ -19,7 +25,6 @@ public abstract class AbstractShopkeeperViewProvider extends ViewProvider
 		return (ShopkeeperViewContext) super.getContext();
 	}
 
-	@Override
 	public AbstractShopkeeper getShopkeeper() {
 		return this.getContext().getObject();
 	}

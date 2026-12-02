@@ -1,6 +1,8 @@
 package com.nisovin.shopkeepers.config.migration;
 
-import com.nisovin.shopkeepers.util.data.container.DataContainer;
+import de.blablubbabc.commons.config.migration.ConfigMigration;
+import de.blablubbabc.commons.config.migration.ConfigMigrationHelper;
+import de.blablubbabc.commons.data.container.DataContainer;
 
 /**
  * Migrates the config from version 9 to version 10.

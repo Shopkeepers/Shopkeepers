@@ -8,7 +8,8 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import com.nisovin.shopkeepers.api.shopobjects.living.LivingShopObjectType;
 import com.nisovin.shopkeepers.config.Settings.DerivedSettings;
 import com.nisovin.shopkeepers.shopobjects.entity.base.BaseEntityShopObjectType;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.util.java.Validate;
 
 public final class SKLivingShopObjectType<T extends SKLivingShopObject<?>>
 		extends BaseEntityShopObjectType<T> implements LivingShopObjectType<T> {

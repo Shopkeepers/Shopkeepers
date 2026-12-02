@@ -11,8 +11,9 @@ import org.bukkit.plugin.Plugin;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.lang.Messages;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.java.Validate;
 
 public class Confirmations {
 
@@ -87,7 +88,7 @@ public class Confirmations {
 
 		int taskId = Bukkit.getScheduler().runTaskLater(plugin, () -> {
 			this.endConfirmation(sender);
-			TextUtils.sendMessage(sender, Messages.confirmationExpired);
+			TextHelpers.sendMessage(sender, Messages.confirmationExpired);
 		}, timeoutTicks).getTaskId();
 
 		PendingConfirmation previousPendingConfirmation = pendingConfirmations.put(
@@ -121,7 +122,7 @@ public class Confirmations {
 			// Execute confirmed action:
 			action.run();
 		} else {
-			TextUtils.sendMessage(sender, Messages.nothingToConfirm);
+			TextHelpers.sendMessage(sender, Messages.nothingToConfirm);
 		}
 	}
 }

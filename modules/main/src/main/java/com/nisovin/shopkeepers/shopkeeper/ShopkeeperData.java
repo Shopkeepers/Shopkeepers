@@ -2,12 +2,13 @@ package com.nisovin.shopkeepers.shopkeeper;
 
 import org.checkerframework.checker.nullness.qual.PolyNull;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.shopkeeper.migration.ShopkeeperDataMigrator;
-import com.nisovin.shopkeepers.util.data.container.DataContainer;
-import com.nisovin.shopkeepers.util.data.container.DelegateDataContainer;
-import com.nisovin.shopkeepers.util.data.serialization.InvalidDataException;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.data.container.DataContainer;
+import de.blablubbabc.commons.data.container.DelegateDataContainer;
+import de.blablubbabc.commons.data.serialization.InvalidDataException;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * A wrapper around the {@link DataContainer} that contains a shopkeeper's data.

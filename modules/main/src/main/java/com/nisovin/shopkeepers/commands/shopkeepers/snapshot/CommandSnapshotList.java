@@ -9,21 +9,22 @@ import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopkeeperSnapshot;
 import com.nisovin.shopkeepers.api.shopkeeper.player.PlayerShopkeeper;
 import com.nisovin.shopkeepers.api.shopkeeper.player.members.DefaultPlayerShopAccessLevels;
-import com.nisovin.shopkeepers.api.ui.DefaultUITypes;
 import com.nisovin.shopkeepers.commands.arguments.ShopkeeperArgument;
 import com.nisovin.shopkeepers.commands.arguments.ShopkeeperFilter;
 import com.nisovin.shopkeepers.commands.arguments.TargetShopkeeperFallback;
-import com.nisovin.shopkeepers.commands.lib.Command;
-import com.nisovin.shopkeepers.commands.lib.CommandException;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.arguments.PositiveIntegerArgument;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
 import com.nisovin.shopkeepers.commands.util.ShopkeeperArgumentUtils.TargetShopkeeperFilter;
 import com.nisovin.shopkeepers.config.Settings.DerivedSettings;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.shopkeeper.player.AbstractPlayerShopkeeper;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
+import com.nisovin.shopkeepers.ui.SKDefaultUITypes;
+
+import de.blablubbabc.commons.commands.Command;
+import de.blablubbabc.commons.commands.CommandException;
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.arguments.PositiveIntegerArgument;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.text.util.TextHelpers;
 
 class CommandSnapshotList extends Command {
 
@@ -44,7 +45,7 @@ class CommandSnapshotList extends Command {
 		// Arguments:
 		this.addArgument(new TargetShopkeeperFallback(
 				new ShopkeeperArgument(ARGUMENT_SHOPKEEPER,
-						ShopkeeperFilter.withAccess(DefaultUITypes.EDITOR())),
+						ShopkeeperFilter.withAccess(SKDefaultUITypes.EDITOR())),
 				TargetShopkeeperFilter.ANY
 		));
 		this.addArgument(new PositiveIntegerArgument(ARGUMENT_PAGE).orDefaultValue(1));
@@ -71,7 +72,7 @@ class CommandSnapshotList extends Command {
 		page = Math.max(1, Math.min(page, maxPage));
 
 		Messages.snapshotListHeader.setPlaceholderArguments(shopkeeper.getMessageArguments("shop_"));
-		TextUtils.sendMessage(sender, Messages.snapshotListHeader,
+		TextHelpers.sendMessage(sender, Messages.snapshotListHeader,
 				"snapshotsCount", snapshotsCount,
 				"page", page,
 				"maxPage", maxPage
@@ -81,7 +82,7 @@ class CommandSnapshotList extends Command {
 		int endIndex = Math.min(startIndex + ENTRIES_PER_PAGE, snapshotsCount);
 		for (int index = startIndex; index < endIndex; index++) {
 			ShopkeeperSnapshot snapshot = snapshots.get(index);
-			TextUtils.sendMessage(sender, Messages.snapshotListEntry,
+			TextHelpers.sendMessage(sender, Messages.snapshotListEntry,
 					"id", (index + 1),
 					"name", snapshot.getName(),
 					"timestamp", (Supplier<?>) () -> DerivedSettings.dateTimeFormatter.format(

@@ -10,7 +10,8 @@ import com.destroystokyo.paper.event.entity.EntityZapEvent;
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopkeeperRegistry;
 import com.nisovin.shopkeepers.compat.Compat;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * Prevents the transformation of shopkeeper entities that are struck by lightning.

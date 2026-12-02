@@ -5,21 +5,22 @@ import java.util.List;
 
 import org.bukkit.entity.Player;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.argument.ArgumentParseException;
-import com.nisovin.shopkeepers.commands.lib.argument.ArgumentsReader;
-import com.nisovin.shopkeepers.commands.lib.argument.CommandArgument;
-import com.nisovin.shopkeepers.commands.lib.argument.ambiguity.AmbiguousInputHandler;
-import com.nisovin.shopkeepers.commands.lib.argument.filter.ArgumentRejectedException;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
 import com.nisovin.shopkeepers.commands.util.ShopkeeperArgumentUtils;
 import com.nisovin.shopkeepers.commands.util.ShopkeeperArgumentUtils.TargetShopkeeperFilter;
 import com.nisovin.shopkeepers.commands.util.ShopkeeperArgumentUtils.TargetShopkeepersResult;
-import com.nisovin.shopkeepers.text.Text;
-import com.nisovin.shopkeepers.util.java.ObjectUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.argument.ArgumentParseException;
+import de.blablubbabc.commons.commands.argument.ArgumentsReader;
+import de.blablubbabc.commons.commands.argument.CommandArgument;
+import de.blablubbabc.commons.commands.argument.ambiguity.AmbiguousInputHandler;
+import de.blablubbabc.commons.commands.argument.filter.ArgumentRejectedException;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.text.Text;
+import de.blablubbabc.commons.util.java.ObjectUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * A {@link CommandArgument} that returns the targeted shopkeeper without consuming any arguments.

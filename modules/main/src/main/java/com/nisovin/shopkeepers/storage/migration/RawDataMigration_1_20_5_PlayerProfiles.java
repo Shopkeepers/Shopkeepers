@@ -7,8 +7,8 @@ import java.util.regex.Pattern;
 
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.util.logging.Log;
-import com.nisovin.shopkeepers.util.yaml.YamlUtils;
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.yaml.YamlUtils;
 
 /**
  * Clears invalid profile names and fills in missing unique ids. See GH #907.

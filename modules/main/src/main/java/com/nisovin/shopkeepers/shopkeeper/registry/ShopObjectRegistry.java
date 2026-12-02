@@ -7,11 +7,12 @@ import java.util.Objects;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
-import com.nisovin.shopkeepers.debug.DebugOptions;
+import com.nisovin.shopkeepers.debug.SKDebugOptions;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.shopobjects.AbstractShopObject;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.logging.Log;
+
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * Keeps track of spawned shop objects.
@@ -101,7 +102,7 @@ public class ShopObjectRegistry {
 		// Keep track of the shopkeeper's shop object id, if there isn't already another shopkeeper
 		// using the same object id:
 		Object finalObjectId = objectId;
-		Log.debug(DebugOptions.shopkeeperActivation, () -> shopkeeper.getLogPrefix()
+		Log.debug(SKDebugOptions.SHOPKEEPER_ACTIVATION, () -> shopkeeper.getLogPrefix()
 				+ "Registering object with id '" + finalObjectId + "'.");
 
 		AbstractShopkeeper otherShopkeeper = shopkeepersByObjectId.putIfAbsent(objectId, shopkeeper);
@@ -121,7 +122,7 @@ public class ShopObjectRegistry {
 		Object objectId = shopObject.getLastId(); // Can be null
 		if (objectId == null) return; // Already not registered
 
-		Log.debug(DebugOptions.shopkeeperActivation, () -> shopkeeper.getLogPrefix()
+		Log.debug(SKDebugOptions.SHOPKEEPER_ACTIVATION, () -> shopkeeper.getLogPrefix()
 				+ "Unregistering object with id '" + objectId + "'.");
 		assert shopkeepersByObjectId.get(objectId) == shopkeeper;
 		shopkeepersByObjectId.remove(objectId);

@@ -11,11 +11,12 @@ import java.util.Set;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
-import com.nisovin.shopkeepers.debug.DebugOptions;
+import com.nisovin.shopkeepers.debug.SKDebugOptions;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
-import com.nisovin.shopkeepers.util.java.CyclicCounter;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.logging.Log;
+
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.java.CyclicCounter;
+import de.blablubbabc.commons.util.java.Validate;
 
 public class ShopkeeperTicker {
 
@@ -160,7 +161,7 @@ public class ShopkeeperTicker {
 		assert shopkeeper != null;
 		if (shopkeeper.isTicking()) return; // Already ticking
 
-		Log.debug(DebugOptions.shopkeeperActivation, () -> shopkeeper.getLogPrefix()
+		Log.debug(SKDebugOptions.SHOPKEEPER_ACTIVATION, () -> shopkeeper.getLogPrefix()
 				+ "Ticking started." + (currentlyTicking ? " (Deferred registration)" : ""));
 
 		if (currentlyTicking) {
@@ -183,7 +184,7 @@ public class ShopkeeperTicker {
 		assert shopkeeper != null;
 		if (!shopkeeper.isTicking()) return; // Already not ticking
 
-		Log.debug(DebugOptions.shopkeeperActivation, () -> shopkeeper.getLogPrefix()
+		Log.debug(SKDebugOptions.SHOPKEEPER_ACTIVATION, () -> shopkeeper.getLogPrefix()
 				+ "Ticking stopped." + (currentlyTicking ? " (Deferred unregistration)" : ""));
 
 		if (currentlyTicking) {

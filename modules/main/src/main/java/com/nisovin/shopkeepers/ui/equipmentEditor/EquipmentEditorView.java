@@ -17,21 +17,22 @@ import org.bukkit.inventory.ItemStack;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.player.PlaceholderItems;
+import com.nisovin.shopkeepers.ui.SKView;
 import com.nisovin.shopkeepers.ui.UIHelpers;
-import com.nisovin.shopkeepers.ui.lib.UIState;
-import com.nisovin.shopkeepers.ui.lib.View;
-import com.nisovin.shopkeepers.ui.lib.ViewProvider;
-import com.nisovin.shopkeepers.util.annotations.ReadOnly;
-import com.nisovin.shopkeepers.util.annotations.ReadWrite;
-import com.nisovin.shopkeepers.util.inventory.ChestLayout;
-import com.nisovin.shopkeepers.util.inventory.InventoryViewUtils;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.java.EnumUtils;
 
-public class EquipmentEditorView extends View {
+import de.blablubbabc.commons.annotations.ReadOnly;
+import de.blablubbabc.commons.annotations.ReadWrite;
+import de.blablubbabc.commons.ui.UIState;
+import de.blablubbabc.commons.ui.ViewProvider;
+import de.blablubbabc.commons.util.inventory.ChestLayout;
+import de.blablubbabc.commons.util.inventory.InventoryViewUtils;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
+import de.blablubbabc.commons.util.java.EnumUtils;
+
+public class EquipmentEditorView extends SKView {
 
 	protected EquipmentEditorView(ViewProvider provider, Player player, UIState uiState) {
 		super(provider, player, uiState);

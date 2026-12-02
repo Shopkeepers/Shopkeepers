@@ -18,25 +18,27 @@ import org.bukkit.potion.PotionType;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.config.Settings.DerivedSettings;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopobjects.living.types.villager.VillagerEditorItems;
-import com.nisovin.shopkeepers.ui.confirmations.ConfirmationUI;
-import com.nisovin.shopkeepers.ui.confirmations.ConfirmationUIState;
 import com.nisovin.shopkeepers.ui.editor.ActionButton;
 import com.nisovin.shopkeepers.ui.editor.Button;
 import com.nisovin.shopkeepers.ui.editor.EditorLayout;
 import com.nisovin.shopkeepers.ui.editor.EditorView;
-import com.nisovin.shopkeepers.ui.lib.UISessionManager;
-import com.nisovin.shopkeepers.ui.lib.UIState;
 import com.nisovin.shopkeepers.ui.villager.equipmentEditor.VillagerEquipmentEditorUI;
-import com.nisovin.shopkeepers.util.bukkit.RegistryUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.java.MathUtils;
-import com.nisovin.shopkeepers.util.java.StringUtils;
+
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.ui.UISessionManager;
+import de.blablubbabc.commons.ui.UIState;
+import de.blablubbabc.commons.ui.confirmations.ConfirmationUI;
+import de.blablubbabc.commons.ui.confirmations.ConfirmationUIState;
+import de.blablubbabc.commons.util.bukkit.RegistryUtils;
+import de.blablubbabc.commons.util.bukkit.TextUtils;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.java.MathUtils;
+import de.blablubbabc.commons.util.java.StringUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 public final class VillagerEditorLayout extends EditorLayout {
 
@@ -146,7 +148,7 @@ public final class VillagerEditorLayout extends EditorLayout {
 					}
 
 					villager.remove();
-					TextUtils.sendMessage(player, Messages.villagerRemoved);
+					TextHelpers.sendMessage(player, Messages.villagerRemoved);
 				}, () -> {
 					// Delete cancelled.
 					if (!player.isValid()) return;
@@ -184,7 +186,7 @@ public final class VillagerEditorLayout extends EditorLayout {
 					SKShopkeepersPlugin.getInstance().getChatInput().request(player, message -> {
 						renameVillager(message);
 					});
-					TextUtils.sendMessage(player, Messages.typeNewVillagerName);
+					TextHelpers.sendMessage(player, Messages.typeNewVillagerName);
 				});
 				return true;
 			}
@@ -211,7 +213,7 @@ public final class VillagerEditorLayout extends EditorLayout {
 		} else {
 			// Validate name:
 			if (!this.isValidName(preparedName)) {
-				TextUtils.sendMessage(player, Messages.villagerNameInvalid);
+				TextHelpers.sendMessage(player, Messages.villagerNameInvalid);
 				return;
 			}
 		}
@@ -225,7 +227,7 @@ public final class VillagerEditorLayout extends EditorLayout {
 		}
 
 		// Inform player:
-		TextUtils.sendMessage(player, Messages.villagerNameSet);
+		TextHelpers.sendMessage(player, Messages.villagerNameSet);
 	}
 
 	private static final int MAX_NAME_LENGTH = 256;
@@ -376,7 +378,7 @@ public final class VillagerEditorLayout extends EditorLayout {
 				if (regularVillager.getVillagerExperience() == 0) {
 					regularVillager.setVillagerExperience(1);
 					Player player = this.getEditorView().getPlayer();
-					TextUtils.sendMessage(player, Messages.setVillagerXp, "xp", 1);
+					TextHelpers.sendMessage(player, Messages.setVillagerXp, "xp", 1);
 				}
 				return true;
 			}

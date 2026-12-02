@@ -7,16 +7,17 @@ import org.bukkit.entity.Player;
 
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
-import com.nisovin.shopkeepers.commands.lib.CommandException;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.arguments.FirstOfArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.LiteralArgument;
-import com.nisovin.shopkeepers.commands.lib.commands.PlayerCommand;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.tradenotifications.NotificationUserPreferences;
-import com.nisovin.shopkeepers.util.bukkit.PermissionUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
+
+import de.blablubbabc.commons.commands.CommandException;
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.PlayerCommand;
+import de.blablubbabc.commons.commands.arguments.FirstOfArgument;
+import de.blablubbabc.commons.commands.arguments.LiteralArgument;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.bukkit.PermissionUtils;
 
 class CommandNotify extends PlayerCommand {
 
@@ -54,9 +55,9 @@ class CommandNotify extends PlayerCommand {
 
 			// Feedback message:
 			if (newState) {
-				TextUtils.sendMessage(sender, Messages.tradeNotificationsEnabled);
+				TextHelpers.sendMessage(sender, Messages.tradeNotificationsEnabled);
 			} else {
-				TextUtils.sendMessage(sender, Messages.tradeNotificationsDisabled);
+				TextHelpers.sendMessage(sender, Messages.tradeNotificationsDisabled);
 			}
 		}
 	}

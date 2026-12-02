@@ -6,9 +6,12 @@ import org.bukkit.inventory.ItemStack;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.api.shopkeeper.TradingRecipe;
-import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
-import com.nisovin.shopkeepers.util.annotations.ReadOnly;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
+import com.nisovin.shopkeepers.util.inventory.SKItemUtils;
+import com.nisovin.shopkeepers.util.inventory.SKUnmodifiableItemStack;
+
+import de.blablubbabc.commons.annotations.ReadOnly;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
 
 /**
  * Similar to {@link TradingRecipe}, but each item can be empty, independently of the other items
@@ -25,9 +28,9 @@ public class TradingRecipeDraft {
 			(UnmodifiableItemStack) null, null, null
 	);
 
-	protected final @Nullable UnmodifiableItemStack resultItem;
-	protected final @Nullable UnmodifiableItemStack item1;
-	protected final @Nullable UnmodifiableItemStack item2;
+	protected final @Nullable SKUnmodifiableItemStack resultItem;
+	protected final @Nullable SKUnmodifiableItemStack item1;
+	protected final @Nullable SKUnmodifiableItemStack item2;
 
 	/**
 	 * Creates a {@link TradingRecipeDraft}.
@@ -79,9 +82,9 @@ public class TradingRecipeDraft {
 			@Nullable UnmodifiableItemStack item1,
 			@Nullable UnmodifiableItemStack item2
 	) {
-		this.resultItem = ItemUtils.getNullIfEmpty(resultItem);
-		this.item1 = ItemUtils.getNullIfEmpty(item1);
-		this.item2 = ItemUtils.getNullIfEmpty(item2);
+		this.resultItem = SKItemUtils.asSK(ItemUtils.getNullIfEmpty(resultItem));
+		this.item1 = SKItemUtils.asSK(ItemUtils.getNullIfEmpty(item1));
+		this.item2 = SKItemUtils.asSK(ItemUtils.getNullIfEmpty(item2));
 	}
 
 	/**
@@ -89,7 +92,7 @@ public class TradingRecipeDraft {
 	 * 
 	 * @return an unmodifiable view on the result item, can be <code>null</code>
 	 */
-	public @Nullable UnmodifiableItemStack getResultItem() {
+	public @Nullable SKUnmodifiableItemStack getResultItem() {
 		return resultItem;
 	}
 
@@ -98,7 +101,7 @@ public class TradingRecipeDraft {
 	 * 
 	 * @return an unmodifiable view on the first required item, can be <code>null</code>
 	 */
-	public @Nullable UnmodifiableItemStack getItem1() {
+	public @Nullable SKUnmodifiableItemStack getItem1() {
 		return item1;
 	}
 
@@ -107,7 +110,7 @@ public class TradingRecipeDraft {
 	 * 
 	 * @return an unmodifiable view on the second required item, can be <code>null</code>
 	 */
-	public final @Nullable UnmodifiableItemStack getItem2() {
+	public final @Nullable SKUnmodifiableItemStack getItem2() {
 		return item2;
 	}
 
@@ -120,7 +123,7 @@ public class TradingRecipeDraft {
 	 * @return an unmodifiable view on the first required item of a valid trading recipe based on
 	 *         this draft, not <code>null</code> if this draft is {@link #isValid() valid}
 	 */
-	public final @Nullable UnmodifiableItemStack getRecipeItem1() {
+	public final @Nullable SKUnmodifiableItemStack getRecipeItem1() {
 		return (item1 != null) ? item1 : item2;
 	}
 
@@ -133,7 +136,7 @@ public class TradingRecipeDraft {
 	 * @return an unmodifiable view on the second required item of a valid trading recipe based on
 	 *         this draft, can be <code>null</code>
 	 */
-	public final @Nullable UnmodifiableItemStack getRecipeItem2() {
+	public final @Nullable SKUnmodifiableItemStack getRecipeItem2() {
 		return (item1 != null) ? item2 : null;
 	}
 
@@ -188,9 +191,9 @@ public class TradingRecipeDraft {
 	public final boolean areItemsEqual(@Nullable TradingRecipe otherRecipe) {
 		if (otherRecipe == null) return false;
 		return this.areItemsEqual(
-				otherRecipe.getResultItem(),
-				otherRecipe.getItem1(),
-				otherRecipe.getItem2()
+				SKItemUtils.asLib(otherRecipe.getResultItem()),
+				SKItemUtils.asLib(otherRecipe.getItem1()),
+				SKItemUtils.asLib(otherRecipe.getItem2())
 		);
 	}
 

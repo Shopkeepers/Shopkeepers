@@ -18,8 +18,9 @@ import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.shopkeeper.registry.ShopObjectRegistry;
 import com.nisovin.shopkeepers.types.AbstractSelectableType;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.java.Validate;
 
 public abstract class AbstractShopObjectType<T extends AbstractShopObject>
 		extends AbstractSelectableType implements ShopObjectType<T> {
@@ -49,7 +50,7 @@ public abstract class AbstractShopObjectType<T extends AbstractShopObject>
 
 	@Override
 	protected void onSelect(Player player) {
-		TextUtils.sendMessage(player, Messages.selectedShopObjectType,
+		TextHelpers.sendMessage(player, Messages.selectedShopObjectType,
 				"type", this.getDisplayName()
 		);
 	}
@@ -116,7 +117,7 @@ public abstract class AbstractShopObjectType<T extends AbstractShopObject>
 		// TODO Check the actual object size?
 		if (spawnLocation == null || !spawnLocation.isWorldLoaded()) {
 			if (player != null) {
-				TextUtils.sendMessage(player, Messages.missingSpawnLocation);
+				TextHelpers.sendMessage(player, Messages.missingSpawnLocation);
 			}
 			return false;
 		}

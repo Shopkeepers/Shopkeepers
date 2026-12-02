@@ -6,7 +6,8 @@ import org.bukkit.inventory.ItemStack;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.shopobjects.living.SKLivingShopObject;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
+
+import de.blablubbabc.commons.util.inventory.ItemUtils;
 
 /**
  * Mimics the ambient and trading sound effects of vanilla wandering traders.

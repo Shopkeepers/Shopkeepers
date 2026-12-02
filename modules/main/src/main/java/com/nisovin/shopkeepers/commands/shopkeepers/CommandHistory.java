@@ -15,30 +15,12 @@ import com.nisovin.shopkeepers.SKShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
 import com.nisovin.shopkeepers.api.shopkeeper.player.PlayerShopkeeper;
-import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
 import com.nisovin.shopkeepers.commands.arguments.ShopkeeperArgument;
 import com.nisovin.shopkeepers.commands.arguments.ShopkeeperUUIDArgument;
 import com.nisovin.shopkeepers.commands.arguments.TargetShopkeeperArgument;
-import com.nisovin.shopkeepers.commands.lib.Command;
-import com.nisovin.shopkeepers.commands.lib.CommandException;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.CommandSourceRejectedException;
-import com.nisovin.shopkeepers.commands.lib.arguments.AnyFallbackArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.AnyStringFallback;
-import com.nisovin.shopkeepers.commands.lib.arguments.FirstOfArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.LiteralArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.NamedArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.PlayerByNameArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.PlayerNameArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.PlayerUUIDArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.PositiveIntegerArgument;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
 import com.nisovin.shopkeepers.commands.util.UserArgumentUtils;
 import com.nisovin.shopkeepers.config.Settings.DerivedSettings;
-import com.nisovin.shopkeepers.debug.Debug;
-import com.nisovin.shopkeepers.debug.DebugOptions;
 import com.nisovin.shopkeepers.lang.Messages;
-import com.nisovin.shopkeepers.text.Text;
 import com.nisovin.shopkeepers.tradelog.data.PlayerRecord;
 import com.nisovin.shopkeepers.tradelog.data.ShopRecord;
 import com.nisovin.shopkeepers.tradelog.data.TradeRecord;
@@ -48,12 +30,32 @@ import com.nisovin.shopkeepers.tradelog.history.ShopSelector.ByOwnerUUID;
 import com.nisovin.shopkeepers.tradelog.history.ShopSelector.ByShopIdentifier;
 import com.nisovin.shopkeepers.tradelog.history.TradingHistoryRequest;
 import com.nisovin.shopkeepers.tradelog.history.TradingHistoryResult;
-import com.nisovin.shopkeepers.util.bukkit.PermissionUtils;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
-import com.nisovin.shopkeepers.util.java.Range;
-import com.nisovin.shopkeepers.util.java.TimeUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.logging.Log;
+import com.nisovin.shopkeepers.util.bukkit.SKTextUtils;
+
+import de.blablubbabc.commons.commands.Command;
+import de.blablubbabc.commons.commands.CommandException;
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.CommandSourceRejectedException;
+import de.blablubbabc.commons.commands.arguments.AnyFallbackArgument;
+import de.blablubbabc.commons.commands.arguments.AnyStringFallback;
+import de.blablubbabc.commons.commands.arguments.FirstOfArgument;
+import de.blablubbabc.commons.commands.arguments.LiteralArgument;
+import de.blablubbabc.commons.commands.arguments.NamedArgument;
+import de.blablubbabc.commons.commands.arguments.PlayerByNameArgument;
+import de.blablubbabc.commons.commands.arguments.PlayerNameArgument;
+import de.blablubbabc.commons.commands.arguments.PlayerUUIDArgument;
+import de.blablubbabc.commons.commands.arguments.PositiveIntegerArgument;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.commands.debug.CommandsDebugOptions;
+import de.blablubbabc.commons.debug.Debug;
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.text.Text;
+import de.blablubbabc.commons.text.util.TextHelpers;
+import de.blablubbabc.commons.util.bukkit.PermissionUtils;
+import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
+import de.blablubbabc.commons.util.java.Range;
+import de.blablubbabc.commons.util.java.TimeUtils;
+import de.blablubbabc.commons.util.java.Validate;
 
 class CommandHistory extends Command {
 
@@ -167,7 +169,7 @@ class CommandHistory extends Command {
 
 		var tradingHistoryProvider = plugin.getTradingHistoryProvider();
 		if (tradingHistoryProvider == null) {
-			TextUtils.sendMessage(sender, Messages.historyDisabled);
+			TextHelpers.sendMessage(sender, Messages.historyDisabled);
 			return;
 		}
 
@@ -382,7 +384,7 @@ class CommandHistory extends Command {
 					final long historyPrintStart = System.nanoTime();
 					sendTradingHistory(sender, historyRequest, historyResult);
 
-					if (Debug.isDebugging(DebugOptions.commands)) {
+					if (Debug.isDebugging(CommandsDebugOptions.COMMANDS)) {
 						final long end = System.nanoTime();
 						final long fetchDuration = historyPrintStart - historyFetchStart;
 						final long printDuration = end - historyPrintStart;
@@ -393,7 +395,7 @@ class CommandHistory extends Command {
 				.exceptionally(exception -> {
 					// Error case:
 					// TODO Localize?
-					TextUtils.sendMessage(sender, Text.parse("&cError: Could not retrieve the trading history!"));
+					TextHelpers.sendMessage(sender, Text.parse("&cError: Could not retrieve the trading history!"));
 					Log.severe("Error while retrieving trading history!", exception);
 					return null;
 				});
@@ -423,7 +425,7 @@ class CommandHistory extends Command {
 			var playerUuid = playerByUuidSelector.getPlayerUUID();
 
 			headerPlayers = Messages.historyHeaderSpecificPlayer;
-			headerPlayers.setPlaceholderArguments("player", TextUtils.getPlayerText(playerName, playerUuid));
+			headerPlayers.setPlaceholderArguments("player", TextHelpers.getPlayerText(playerName, playerUuid));
 		} else {
 			throw new IllegalStateException("Unexpected player selector type: "
 					+ playerSelector.getClass().getName());
@@ -442,7 +444,7 @@ class CommandHistory extends Command {
 			var ownerName = byOwnerSelector.getOwnerName();
 
 			headerShops = Messages.historyHeaderAllOwnedShops;
-			headerShops.setPlaceholderArguments("owner", TextUtils.getPlayerText(ownerName, ownerUuid));
+			headerShops.setPlaceholderArguments("owner", TextHelpers.getPlayerText(ownerName, ownerUuid));
 		} else if (shopSelector instanceof ByShopIdentifier byShopSelector) {
 			// Specific shop:
 			Text shopIdentifier = byShopSelector.getShopIdentifier();
@@ -457,7 +459,7 @@ class CommandHistory extends Command {
 
 				headerShops = Messages.historyHeaderSpecificOwnedShop;
 				headerShops.setPlaceholderArguments("shop", shopIdentifier);
-				headerShops.setPlaceholderArguments("owner", TextUtils.getPlayerText(ownerName, ownerUuid));
+				headerShops.setPlaceholderArguments("owner", TextHelpers.getPlayerText(ownerName, ownerUuid));
 			}
 		} else {
 			throw new IllegalStateException("Unexpected shop selector type: "
@@ -466,11 +468,11 @@ class CommandHistory extends Command {
 
 		headerArgs.put("shops", headerShops);
 
-		TextUtils.sendMessage(sender, Messages.historyHeader, headerArgs);
+		TextHelpers.sendMessage(sender, Messages.historyHeader, headerArgs);
 
 		// Print logged trade entries:
 		if (totalTrades == 0) {
-			TextUtils.sendMessage(sender, Messages.historyNoTradesFound);
+			TextHelpers.sendMessage(sender, Messages.historyNoTradesFound);
 		} else {
 			Map<String, Object> entryArgs = new HashMap<>();
 			int index = startIndex;
@@ -490,17 +492,17 @@ class CommandHistory extends Command {
 
 				// Prepare message arguments:
 				entryArgs.put("index", index + 1);
-				entryArgs.put("player", TextUtils.getPlayerText(player));
+				entryArgs.put("player", SKTextUtils.getPlayerText(player));
 				entryArgs.put("item1Amount", item1.getAmount());
-				entryArgs.put("item1", TextUtils.getItemText(item1));
+				entryArgs.put("item1", TextHelpers.getItemText(item1));
 				entryArgs.put("resultItemAmount", resultItem.getAmount());
-				entryArgs.put("resultItem", TextUtils.getItemText(resultItem));
+				entryArgs.put("resultItem", TextHelpers.getItemText(resultItem));
 				var formattedTimestamp = DerivedSettings.dateTimeFormatter.format(timestamp);
 				entryArgs.put("timeAgo", Text.hoverEvent(Text.of(formattedTimestamp))
 						.childText(TimeUtils.getTimeAgoString(timestamp)).buildRoot());
 				if (item2 != null) {
 					entryArgs.put("item2Amount", item2.getAmount());
-					entryArgs.put("item2", TextUtils.getItemText(item2));
+					entryArgs.put("item2", TextHelpers.getItemText(item2));
 				}
 
 				Text tradeCountText = Text.EMPTY;
@@ -520,12 +522,12 @@ class CommandHistory extends Command {
 				} else {
 					// Trade with player shop:
 					entryShopDisplayText = Messages.historyEntryPlayerShop;
-					entryShopDisplayText.setPlaceholderArguments("owner", TextUtils.getPlayerText(shopOwner));
+					entryShopDisplayText.setPlaceholderArguments("owner", SKTextUtils.getPlayerText(shopOwner));
 				}
 
-				entryArgs.put("shop", TextUtils.getShopText(entryShopDisplayText, shop.getUniqueId()));
+				entryArgs.put("shop", SKTextUtils.getShopText(entryShopDisplayText, shop.getUniqueId()));
 
-				TextUtils.sendMessage(sender, entryMsg, entryArgs);
+				TextHelpers.sendMessage(sender, entryMsg, entryArgs);
 				++index;
 			}
 		}

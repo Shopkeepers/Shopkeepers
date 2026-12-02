@@ -1,7 +1,8 @@
 package com.nisovin.shopkeepers.shopobjects.virtual;
 
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
+
+import de.blablubbabc.commons.util.java.Unsafe;
 
 // TODO Not yet used.
 public class VirtualShops {

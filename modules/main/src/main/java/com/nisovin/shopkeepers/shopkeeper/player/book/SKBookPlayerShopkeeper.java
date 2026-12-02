@@ -15,30 +15,32 @@ import org.bukkit.inventory.meta.BookMeta;
 import org.bukkit.inventory.meta.BookMeta.Generation;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
-import com.nisovin.shopkeepers.api.shopkeeper.TradingRecipe;
 import com.nisovin.shopkeepers.api.shopkeeper.offers.BookOffer;
 import com.nisovin.shopkeepers.api.shopkeeper.player.book.BookPlayerShopkeeper;
-import com.nisovin.shopkeepers.api.ui.DefaultUITypes;
-import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
 import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.shopkeeper.SKDefaultShopTypes;
+import com.nisovin.shopkeepers.shopkeeper.SKTradingRecipe;
 import com.nisovin.shopkeepers.shopkeeper.ShopkeeperData;
 import com.nisovin.shopkeepers.shopkeeper.migration.Migration;
 import com.nisovin.shopkeepers.shopkeeper.migration.MigrationPhase;
 import com.nisovin.shopkeepers.shopkeeper.migration.ShopkeeperDataMigrator;
 import com.nisovin.shopkeepers.shopkeeper.offers.SKBookOffer;
 import com.nisovin.shopkeepers.shopkeeper.player.AbstractPlayerShopkeeper;
-import com.nisovin.shopkeepers.util.annotations.ReadOnly;
-import com.nisovin.shopkeepers.util.annotations.ReadWrite;
-import com.nisovin.shopkeepers.util.data.property.BasicProperty;
-import com.nisovin.shopkeepers.util.data.property.Property;
-import com.nisovin.shopkeepers.util.data.serialization.InvalidDataException;
-import com.nisovin.shopkeepers.util.inventory.BookItems;
-import com.nisovin.shopkeepers.util.inventory.ItemUtils;
-import com.nisovin.shopkeepers.util.java.CollectionUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
+import com.nisovin.shopkeepers.ui.SKDefaultUITypes;
+import com.nisovin.shopkeepers.util.inventory.SKItemUtils;
+
+import de.blablubbabc.commons.annotations.ReadOnly;
+import de.blablubbabc.commons.annotations.ReadWrite;
+import de.blablubbabc.commons.data.property.BasicProperty;
+import de.blablubbabc.commons.data.property.Property;
+import de.blablubbabc.commons.data.serialization.InvalidDataException;
+import de.blablubbabc.commons.util.inventory.BookItems;
+import de.blablubbabc.commons.util.inventory.ItemUtils;
+import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
+import de.blablubbabc.commons.util.java.CollectionUtils;
+import de.blablubbabc.commons.util.java.Unsafe;
+import de.blablubbabc.commons.util.java.Validate;
 
 public class SKBookPlayerShopkeeper
 		extends AbstractPlayerShopkeeper implements BookPlayerShopkeeper {
@@ -57,10 +59,10 @@ public class SKBookPlayerShopkeeper
 
 	@Override
 	protected void setup() {
-		this.registerViewProviderIfMissing(DefaultUITypes.EDITOR(), () -> {
+		this.registerViewProviderIfMissing(SKDefaultUITypes.EDITOR(), () -> {
 			return new BookPlayerShopEditorViewProvider(this);
 		});
-		this.registerViewProviderIfMissing(DefaultUITypes.TRADING(), () -> {
+		this.registerViewProviderIfMissing(SKDefaultUITypes.TRADING(), () -> {
 			return new BookPlayerShopTradingViewProvider(this);
 		});
 		super.setup();
@@ -99,12 +101,12 @@ public class SKBookPlayerShopkeeper
 	}
 
 	@Override
-	public List<? extends TradingRecipe> getTradingRecipes(@Nullable Player player) {
+	public List<? extends SKTradingRecipe> getTradingRecipes(@Nullable Player player) {
 		Map<? extends String, ? extends ItemStack> containerBooksByTitle
 				= this.getCopyableBooksFromStockContainers();
 		boolean hasBlankBooks = this.hasContainerBlankBooks();
 		List<? extends BookOffer> offers = this.getOffers();
-		List<TradingRecipe> recipes = new ArrayList<>(offers.size());
+		List<SKTradingRecipe> recipes = new ArrayList<>(offers.size());
 		offers.forEach(bookOffer -> {
 			String bookTitle = bookOffer.getBookTitle();
 			ItemStack bookItem = containerBooksByTitle.get(bookTitle);
@@ -121,7 +123,7 @@ public class SKBookPlayerShopkeeper
 			// Assert: bookItem is a copy.
 
 			UnmodifiableItemStack unmodifiableBookItem = UnmodifiableItemStack.ofNonNull(bookItem);
-			TradingRecipe recipe = this.createSellingRecipe(
+			SKTradingRecipe recipe = this.createSellingRecipe(
 					unmodifiableBookItem,
 					bookOffer.getPrice(),
 					outOfStock
@@ -274,9 +276,11 @@ public class SKBookPlayerShopkeeper
 	}
 
 	@Override
-	public @Nullable BookOffer getOffer(UnmodifiableItemStack bookItem) {
+	public @Nullable BookOffer getOffer(
+			com.nisovin.shopkeepers.api.util.UnmodifiableItemStack bookItem
+	) {
 		Validate.notNull(bookItem, "bookItem is null");
-		return this.getOffer(ItemUtils.asItemStack(bookItem));
+		return this.getOffer(ItemUtils.asItemStack(SKItemUtils.asLibNonNull(bookItem)));
 	}
 
 	@Override

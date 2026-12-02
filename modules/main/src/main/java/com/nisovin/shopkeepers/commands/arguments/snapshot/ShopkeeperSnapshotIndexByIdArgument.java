@@ -9,19 +9,20 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopkeeperSnapshot;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.argument.ArgumentParseException;
-import com.nisovin.shopkeepers.commands.lib.argument.CommandArgument;
-import com.nisovin.shopkeepers.commands.lib.argument.filter.ArgumentFilter;
-import com.nisovin.shopkeepers.commands.lib.arguments.ObjectByIdArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.ObjectIdArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.PositiveIntegerArgument;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContext;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
 import com.nisovin.shopkeepers.lang.Messages;
-import com.nisovin.shopkeepers.text.Text;
-import com.nisovin.shopkeepers.util.java.ConversionUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.argument.ArgumentParseException;
+import de.blablubbabc.commons.commands.argument.CommandArgument;
+import de.blablubbabc.commons.commands.argument.filter.ArgumentFilter;
+import de.blablubbabc.commons.commands.arguments.ObjectByIdArgument;
+import de.blablubbabc.commons.commands.arguments.ObjectIdArgument;
+import de.blablubbabc.commons.commands.arguments.PositiveIntegerArgument;
+import de.blablubbabc.commons.commands.context.CommandContext;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.text.Text;
+import de.blablubbabc.commons.util.java.ConversionUtils;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * Determines the index of a shopkeeper {@link Shopkeeper#getSnapshots() snapshot} by a given id.

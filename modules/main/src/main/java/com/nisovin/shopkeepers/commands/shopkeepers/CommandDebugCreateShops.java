@@ -11,24 +11,25 @@ import org.bukkit.inventory.ItemStack;
 
 import com.nisovin.shopkeepers.SKShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.ShopkeepersPlugin;
-import com.nisovin.shopkeepers.api.internal.util.Unsafe;
 import com.nisovin.shopkeepers.api.shopkeeper.DefaultShopTypes;
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
 import com.nisovin.shopkeepers.api.shopkeeper.admin.AdminShopCreationData;
 import com.nisovin.shopkeepers.api.shopkeeper.admin.AdminShopType;
 import com.nisovin.shopkeepers.api.shopobjects.DefaultShopObjectTypes;
 import com.nisovin.shopkeepers.api.shopobjects.ShopObjectType;
-import com.nisovin.shopkeepers.api.shopobjects.living.LivingShopEquipment;
-import com.nisovin.shopkeepers.api.shopobjects.living.LivingShopObject;
-import com.nisovin.shopkeepers.api.util.UnmodifiableItemStack;
-import com.nisovin.shopkeepers.commands.lib.CommandException;
-import com.nisovin.shopkeepers.commands.lib.CommandInput;
-import com.nisovin.shopkeepers.commands.lib.arguments.LiteralArgument;
-import com.nisovin.shopkeepers.commands.lib.arguments.PositiveIntegerArgument;
-import com.nisovin.shopkeepers.commands.lib.commands.PlayerCommand;
-import com.nisovin.shopkeepers.commands.lib.context.CommandContextView;
-import com.nisovin.shopkeepers.text.Text;
-import com.nisovin.shopkeepers.util.bukkit.BlockFaceUtils.BlockFaceDirections;
+import com.nisovin.shopkeepers.shopobjects.living.SKLivingShopEquipment;
+import com.nisovin.shopkeepers.shopobjects.living.SKLivingShopObject;
+
+import de.blablubbabc.commons.commands.CommandException;
+import de.blablubbabc.commons.commands.CommandInput;
+import de.blablubbabc.commons.commands.PlayerCommand;
+import de.blablubbabc.commons.commands.arguments.LiteralArgument;
+import de.blablubbabc.commons.commands.arguments.PositiveIntegerArgument;
+import de.blablubbabc.commons.commands.context.CommandContextView;
+import de.blablubbabc.commons.text.Text;
+import de.blablubbabc.commons.util.bukkit.BlockFaceUtils.BlockFaceDirections;
+import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
+import de.blablubbabc.commons.util.java.Unsafe;
 
 class CommandDebugCreateShops extends PlayerCommand {
 
@@ -148,8 +149,8 @@ class CommandDebugCreateShops extends PlayerCommand {
 
 			// For testing purposes: Add equipment to all mobs, even if they might not support /
 			// render it.
-			LivingShopObject shopObject = (LivingShopObject) shopkeeper.getShopObject();
-			LivingShopEquipment equipment = shopObject.getEquipment();
+			SKLivingShopObject<?> shopObject = (SKLivingShopObject<?>) shopkeeper.getShopObject();
+			SKLivingShopEquipment equipment = shopObject.getEquipment();
 
 			equipment.setItem(EquipmentSlot.HAND, UnmodifiableItemStack.of(new ItemStack(Material.DIAMOND_SWORD)));
 			equipment.setItem(EquipmentSlot.OFF_HAND, UnmodifiableItemStack.of(new ItemStack(Material.IRON_SWORD)));

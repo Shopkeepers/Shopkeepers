@@ -7,9 +7,10 @@ import org.bukkit.inventory.PlayerInventory;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.api.shopkeeper.Shopkeeper;
-import com.nisovin.shopkeepers.util.java.KeyValueStore;
-import com.nisovin.shopkeepers.util.java.MapBasedKeyValueStore;
-import com.nisovin.shopkeepers.util.java.Validate;
+
+import de.blablubbabc.commons.util.java.KeyValueStore;
+import de.blablubbabc.commons.util.java.MapBasedKeyValueStore;
+import de.blablubbabc.commons.util.java.Validate;
 
 /**
  * Information about an inventory interaction and its processing that might trigger zero, one, or

@@ -11,7 +11,8 @@ import org.bukkit.scheduler.BukkitTask;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.lang.Messages;
-import com.nisovin.shopkeepers.util.bukkit.TextUtils;
+
+import de.blablubbabc.commons.text.util.TextHelpers;
 
 class ShopCreationItemSelectionTask implements Runnable {
 
@@ -129,7 +130,7 @@ class ShopCreationItemSelectionTask implements Runnable {
 		var hasObjectType = shopCreationItem.hasObjectType();
 
 		// Inform the player about the shop creation item's usage:
-		TextUtils.sendMessage(player, Messages.creationItemSelected,
+		TextHelpers.sendMessage(player, Messages.creationItemSelected,
 				"shopTypeSelection", hasShopType ? "" : Messages.creationItemShopTypeSelection.copy(),
 				"objectTypeSelection", hasObjectType ? "" : Messages.creationItemObjectTypeSelection.copy()
 		);

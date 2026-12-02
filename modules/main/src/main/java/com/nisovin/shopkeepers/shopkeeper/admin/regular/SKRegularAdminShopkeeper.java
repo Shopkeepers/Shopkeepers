@@ -7,25 +7,26 @@ import java.util.List;
 import org.bukkit.entity.Player;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.api.shopkeeper.TradingRecipe;
 import com.nisovin.shopkeepers.api.shopkeeper.admin.regular.RegularAdminShopkeeper;
 import com.nisovin.shopkeepers.api.shopkeeper.offers.TradeOffer;
-import com.nisovin.shopkeepers.api.ui.DefaultUITypes;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
 import com.nisovin.shopkeepers.shopkeeper.SKDefaultShopTypes;
+import com.nisovin.shopkeepers.shopkeeper.SKTradingRecipe;
 import com.nisovin.shopkeepers.shopkeeper.ShopkeeperData;
 import com.nisovin.shopkeepers.shopkeeper.admin.AbstractAdminShopkeeper;
 import com.nisovin.shopkeepers.shopkeeper.migration.Migration;
 import com.nisovin.shopkeepers.shopkeeper.migration.MigrationPhase;
 import com.nisovin.shopkeepers.shopkeeper.migration.ShopkeeperDataMigrator;
 import com.nisovin.shopkeepers.shopkeeper.offers.SKTradeOffer;
-import com.nisovin.shopkeepers.util.annotations.ReadWrite;
-import com.nisovin.shopkeepers.util.data.property.BasicProperty;
-import com.nisovin.shopkeepers.util.data.property.Property;
-import com.nisovin.shopkeepers.util.data.serialization.InvalidDataException;
-import com.nisovin.shopkeepers.util.java.CollectionUtils;
-import com.nisovin.shopkeepers.util.java.Validate;
-import com.nisovin.shopkeepers.util.logging.Log;
+import com.nisovin.shopkeepers.ui.SKDefaultUITypes;
+
+import de.blablubbabc.commons.annotations.ReadWrite;
+import de.blablubbabc.commons.data.property.BasicProperty;
+import de.blablubbabc.commons.data.property.Property;
+import de.blablubbabc.commons.data.serialization.InvalidDataException;
+import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.java.CollectionUtils;
+import de.blablubbabc.commons.util.java.Validate;
 
 public class SKRegularAdminShopkeeper
 		extends AbstractAdminShopkeeper implements RegularAdminShopkeeper {
@@ -44,7 +45,7 @@ public class SKRegularAdminShopkeeper
 
 	@Override
 	protected void setup() {
-		this.registerViewProviderIfMissing(DefaultUITypes.EDITOR(), () -> {
+		this.registerViewProviderIfMissing(SKDefaultUITypes.EDITOR(), () -> {
 			return new RegularAdminShopEditorViewProvider(this);
 		});
 		super.setup();
@@ -73,7 +74,7 @@ public class SKRegularAdminShopkeeper
 
 	private static int updateOfferItems(String logPrefix, @ReadWrite ShopkeeperData shopkeeperData) {
 		try {
-			var updatedOffers = new ArrayList<TradeOffer>(shopkeeperData.get(OFFERS));
+			var updatedOffers = new ArrayList<SKTradeOffer>(shopkeeperData.get(OFFERS));
 			var updatedItems = SKTradeOffer.updateItems(updatedOffers, logPrefix);
 			if (updatedItems > 0) {
 				shopkeeperData.set(OFFERS, updatedOffers);
@@ -98,7 +99,7 @@ public class SKRegularAdminShopkeeper
 	}
 
 	@Override
-	public List<? extends TradingRecipe> getTradingRecipes(@Nullable Player player) {
+	public List<? extends SKTradingRecipe> getTradingRecipes(@Nullable Player player) {
 		// SKTradeOffer extends SKTradingRecipe and reports to not be out-of-stock. Both
 		// SKTradeOffer and TradingRecipe are immutable. We can therefore reuse the offers as
 		// trading recipes, and don't have to create new trading recipes for them.
@@ -108,7 +109,7 @@ public class SKRegularAdminShopkeeper
 	// OFFERS
 
 	private static final String DATA_KEY_OFFERS = "recipes";
-	public static final Property<List<? extends TradeOffer>> OFFERS = new BasicProperty<List<? extends TradeOffer>>()
+	public static final Property<List<? extends SKTradeOffer>> OFFERS = new BasicProperty<List<? extends SKTradeOffer>>()
 			.dataKeyAccessor(DATA_KEY_OFFERS, SKTradeOffer.LIST_SERIALIZER)
 			.useDefaultIfMissing()
 			.defaultValue(Collections.emptyList())
@@ -144,7 +145,7 @@ public class SKRegularAdminShopkeeper
 	}
 
 	@Override
-	public List<? extends TradeOffer> getOffers() {
+	public List<? extends SKTradeOffer> getOffers() {
 		return offersView;
 	}
 
