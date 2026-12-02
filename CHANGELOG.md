@@ -11,6 +11,7 @@ Date format: (YYYY-MM-DD)
 * Messages: Some messages moved around in the language files due to their move into BlaCommons.
 * API: Removed various no longer used methods from the internal `Unsafe` utility class.
 * API: Breaking: `ChunkCoords` is now an interface. Use the new static factory methods `ChunkCoords.of(...)` instead of the removed constructors.
+* API: Fix: `DefaultUITypes.EQUIPMENT_EDITOR()` returned the trading UI type instead of the equipment editor UI type.
 
 ## v2.28.1 (2026-09-26)
 ### Supported MC versions: 26.3, 26.2, 26.1.2, 1.21.11, 1.21.10, 1.21.8, 1.21.7, 1.21.6, 1.21.5
