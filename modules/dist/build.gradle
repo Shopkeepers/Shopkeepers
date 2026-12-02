@@ -66,6 +66,11 @@ shadowJar {
 	}
 	relocate 'de.blablubbabc.commons', "${project.group}.libs.blacommons"
 	relocate 'org.bstats.bukkit', "${project.group}.libs.bstats"
+	// Remove the unused classes of the BlaCommons library:
+	// Since the dist project has no classes of its own, the other shaded jars are declared as API
+	// jars: These are kept as-is and are used to determine the used library classes.
+	minimize()
+	apiJars.from(project.configurations.shaded.filter { !it.name.startsWith('blacommons-') })
 	manifest {
 		attributes["paperweight-mappings-namespace"] = "mojang"
 	}
