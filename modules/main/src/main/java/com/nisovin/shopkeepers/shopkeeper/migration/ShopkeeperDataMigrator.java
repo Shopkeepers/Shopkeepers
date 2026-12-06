@@ -36,7 +36,7 @@ public final class ShopkeeperDataMigrator {
 		String migrationName = migration.getName();
 		for (Migration otherMigration : migrations) {
 			if (otherMigration.getName().equalsIgnoreCase(migrationName)) {
-				Validate.error("There already exists another shopkeeper data migration with the same name: "
+				throw Validate.error("There already exists another shopkeeper data migration with the same name: "
 						+ migrationName);
 			}
 		}

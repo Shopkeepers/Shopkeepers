@@ -1557,7 +1557,7 @@ public abstract class AbstractShopkeeper implements Shopkeeper {
 		try {
 			this.getAndValidateShopType(skSnapshot.getShopkeeperData());
 		} catch (InvalidDataException e) {
-			Validate.error("Invalid snapshot shop type: " + e.getMessage());
+			throw Validate.error("Invalid snapshot shop type: " + e.getMessage());
 		}
 
 		// The name is assumed to be valid, since it has already been validated during the creation
