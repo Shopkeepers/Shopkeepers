@@ -52,6 +52,7 @@ import de.blablubbabc.commons.logging.Log;
 import de.blablubbabc.commons.text.Text;
 import de.blablubbabc.commons.text.util.TextHelpers;
 import de.blablubbabc.commons.util.bukkit.PermissionUtils;
+import de.blablubbabc.commons.util.bukkit.SchedulerUtils;
 import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
 import de.blablubbabc.commons.util.java.Range;
 import de.blablubbabc.commons.util.java.TimeUtils;
@@ -377,7 +378,7 @@ class CommandHistory extends Command {
 		final long historyFetchStart = System.nanoTime();
 		tradingHistoryProvider.getTradingHistory(historyRequest)
 				.thenAcceptAsync(historyResult -> {
-					Validate.State.notNull(historyRequest, "historyResult is null!");
+					Validate.State.notNull(historyResult, "historyResult is null!");
 					assert historyResult != null;
 
 					// Send history result:
@@ -393,10 +394,17 @@ class CommandHistory extends Command {
 					}
 				}, SKShopkeepersPlugin.getInstance().getSyncExecutor())
 				.exceptionally(exception -> {
+					// Ignore if the error is due to the plugin being disabled:
+					if (SchedulerUtils.isRejectedDueToDisabledPlugin(plugin, exception)) {
+						return null;
+					}
+
 					// Error case:
-					// TODO Localize?
-					TextHelpers.sendMessage(sender, Text.parse("&cError: Could not retrieve the trading history!"));
 					Log.severe("Error while retrieving trading history!", exception);
+					SchedulerUtils.runOnMainThreadOrOmit(plugin, () -> {
+						// TODO Localize?
+						TextHelpers.sendMessage(sender, Text.parse("&cError: Could not retrieve the trading history!"));
+					});
 					return null;
 				});
 	}
