@@ -2,8 +2,10 @@
 Date format: (YYYY-MM-DD)  
 
 ## v2.29.0 (TBA)
-### Supported MC versions: 26.3, 26.2, 26.1.2, 1.21.11, 1.21.10, 1.21.8, 1.21.7, 1.21.6, 1.21.5
+### Supported MC versions: 26.4, 26.3, 26.2, 26.1.2, 1.21.11, 1.21.10, 1.21.8, 1.21.7, 1.21.6, 1.21.5
 
+* Update for MC 26.4.
+  * Add frostbite to the by default enabled mob types.
 * Fix: If the trading history could not be retrieved, the `/shopkeeper history` command sent its error message from an async thread.
 * Commands: Clicking the usage of a command on the help page inserts the command into the chat now.
 * Commands: The tab completion of child commands uses the original spelling of the command names and aliases now, e.g. `giveCurrency` instead of `givecurrency`.
