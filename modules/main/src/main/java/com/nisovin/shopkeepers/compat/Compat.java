@@ -47,6 +47,9 @@ public final class Compat {
 	// Minecraft version instead.
 	static {
 		// Registered in the order from latest to oldest.
+		// 26.4: The Spigot mappings version has not changed.
+		register(new CompatVersion("26_4_R1_paper", "26.4", "26.4"));
+		register(new CompatVersion("26_4_R1", "26.4", "e8ece90188c951d866bd2fffc52c803e"));
 		// 26.2: The Spigot mappings version has not changed.
 		register(new CompatVersion("26_3_R1_paper", "26.3", "26.3"));
 		register(new CompatVersion("26_3_R1", "26.3", "e8ece90188c951d866bd2fffc52c803e"));

@@ -232,7 +232,8 @@ public class Settings extends BukkitConfig {
 					"NAUTILUS", // MC 1.21.11
 					"PARCHED", // MC 1.21.11
 					"ZOMBIE_NAUTILUS", // MC 1.21.11
-					"SULFUR_CUBE" // MC 26.2
+					"SULFUR_CUBE", // MC 26.2
+					"FROSTBITE" // MC 26.4
 			), String::compareTo)
 	);
 
