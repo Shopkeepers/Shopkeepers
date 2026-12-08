@@ -29,6 +29,8 @@ def subprojects = [
 	'v26_2_R1_paper',
 	'v26_3_R1',
 	'v26_3_R1_paper',
+	'v26_4_R1',
+	'v26_4_R1_paper',
 	'test',
 	'dist'
 ]

@@ -2,8 +2,10 @@
 Date format: (YYYY-MM-DD)  
 
 ## v2.29.0 (TBA)
-### Supported MC versions: 26.3, 26.2, 26.1.2, 1.21.11, 1.21.10, 1.21.8, 1.21.7, 1.21.6, 1.21.5
+### Supported MC versions: 26.4, 26.3, 26.2, 26.1.2, 1.21.11, 1.21.10, 1.21.8, 1.21.7, 1.21.6, 1.21.5
 
+* Update for MC 26.4.
+  * Add frostbite to the by default enabled mob types.
 * Internal: Moved most of the general helper code (utilities, text, data serialization, config, commands, inventory UIs, etc.) into the separate [BlaCommons](https://github.com/blablubbabc/BlaCommons) library.
   * This allows this code to be more easily reused in other projects.
   * The library is shaded and relocated into the plugin jar.
