@@ -6,6 +6,7 @@ Date format: (YYYY-MM-DD)
 
 * Update for MC 26.4.
   * Add frostbite to the by default enabled mob types.
+* Fix: On Spigot 26.x, the newest compat module was used regardless of the server's Minecraft version, because Spigot's mappings version no longer changes since MC 26.1. Compat modules are now matched by Minecraft version and mappings version.
 * Internal: Moved most of the general helper code (utilities, text, data serialization, config, commands, inventory UIs, etc.) into the separate [BlaCommons](https://github.com/blablubbabc/BlaCommons) library.
   * This allows this code to be more easily reused in other projects.
   * The library is shaded and relocated into the plugin jar.
