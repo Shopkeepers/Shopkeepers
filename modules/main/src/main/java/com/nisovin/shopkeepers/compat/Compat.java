@@ -2,8 +2,11 @@ package com.nisovin.shopkeepers.compat;
 
 import java.nio.file.Files;
 import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.regex.Pattern;
 
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
@@ -45,8 +48,15 @@ public final class Compat {
 	// is paper-specific.
 	// Note: On Paper, since 1.21.6, the mappings version is no longer supported and we use the
 	// Minecraft version instead.
+	// Note: On Spigot, since 26.1, the mappings version no longer changes between Minecraft
+	// versions. We therefore match both the Minecraft version and the mappings version.
 	static {
 		// Registered in the order from latest to oldest.
+		// 26.4: The Spigot mappings version has not changed, and the source code of the 26.3 compat
+		// modules compiles unchanged. But LookControl changed from a class to an interface, so the
+		// compiled 26.3 modules are not binary compatible with 26.4 and cannot be reused.
+		register(new CompatVersion("26_4_R1_paper", "26.4", "26.4"));
+		register(new CompatVersion("26_4_R1", "26.4", "e8ece90188c951d866bd2fffc52c803e"));
 		// 26.2: The Spigot mappings version has not changed.
 		register(new CompatVersion("26_3_R1_paper", "26.3", "26.3"));
 		register(new CompatVersion("26_3_R1", "26.3", "e8ece90188c951d866bd2fffc52c803e"));
@@ -86,9 +96,33 @@ public final class Compat {
 		return COMPAT_VERSIONS.get(compatVersion); // Null if not found
 	}
 
+	// Only for tests.
+	static Collection<CompatVersion> getCompatVersions() {
+		return Collections.unmodifiableCollection(COMPAT_VERSIONS.values());
+	}
+
+	// Both Spigot (e.g. "26.4-R0.1-SNAPSHOT") and Paper (e.g. "26.4.build.53-alpha", previously
+	// "1.21.5-R0.1-SNAPSHOT") start their Bukkit version with the Minecraft version.
+	private static final Pattern MINECRAFT_VERSION_PATTERN = Pattern.compile("^\\d+(?:\\.\\d+)*");
+
+	/**
+	 * Gets the Minecraft version from the given Bukkit version.
+	 * 
+	 * @param bukkitVersion
+	 *            the Bukkit version, as returned by {@link Bukkit#getBukkitVersion()}
+	 * @return the Minecraft version, or the given Bukkit version if it does not start with a
+	 *         Minecraft version
+	 */
+	static String getMinecraftVersion(String bukkitVersion) {
+		var matcher = MINECRAFT_VERSION_PATTERN.matcher(bukkitVersion);
+		return matcher.find() ? matcher.group() : bukkitVersion;
+	}
+
 	/**
 	 * Searches for a matching {@link CompatVersion}.
 	 * 
+	 * @param minecraftVersion
+	 *            the Minecraft version
 	 * @param mappingsVersion
 	 *            the mappings version
 	 * @param variant
@@ -96,11 +130,15 @@ public final class Compat {
 	 * @return the matched {@link CompatVersion}, or <code>null</code> if not suited
 	 *         {@link CompatVersion} is found
 	 */
-	private static @Nullable CompatVersion findCompatVersion(String mappingsVersion, String variant) {
+	static @Nullable CompatVersion findCompatVersion(
+			String minecraftVersion,
+			String mappingsVersion,
+			String variant
+	) {
+		var serverVersion = new ServerVersion(minecraftVersion, mappingsVersion);
 		var compatVersion = COMPAT_VERSIONS.values().stream()
 				.filter(x -> x.getVariant().equals(variant)
-						&& x.getSupportedServerVersions().stream()
-								.anyMatch(v -> v.getMappingsVersion().equals(mappingsVersion)))
+						&& x.getSupportedServerVersions().contains(serverVersion))
 				.findFirst()
 				.orElse(null);
 		if (compatVersion == null && !variant.isEmpty()) {
@@ -109,8 +147,7 @@ public final class Compat {
 			// servers without having to copy them.
 			compatVersion = COMPAT_VERSIONS.values().stream()
 					.filter(x -> !x.hasVariant()
-							&& x.getSupportedServerVersions().stream()
-									.anyMatch(v -> v.getMappingsVersion().equals(mappingsVersion)))
+							&& x.getSupportedServerVersions().contains(serverVersion))
 					.findFirst()
 					.orElse(null);
 		}
@@ -138,10 +175,11 @@ public final class Compat {
 		if (isForceFallback(plugin)) {
 			Log.warning("Force fallback: Shopkeepers is trying to run in 'fallback mode'.");
 		} else {
+			var minecraftVersion = getMinecraftVersion(Bukkit.getBukkitVersion());
 			var mappingsVersion = ServerUtils.getMappingsVersion();
 			var variant = ServerUtils.isPaper() ? CompatVersion.VARIANT_PAPER : "";
 
-			var compatVersion = findCompatVersion(mappingsVersion, variant);
+			var compatVersion = findCompatVersion(minecraftVersion, mappingsVersion, variant);
 			if (compatVersion != null) {
 				String compatVersionString = compatVersion.getCompatVersion();
 				try {
@@ -159,9 +197,9 @@ public final class Compat {
 			}
 
 			// Incompatible server version detected:
-			Log.warning("Incompatible server version: " + Bukkit.getBukkitVersion() + " (mappings: "
-					+ mappingsVersion + ", variant: " + (variant.isEmpty() ? "default" : variant)
-					+ ")");
+			Log.warning("Incompatible server version: " + Bukkit.getBukkitVersion() + " (Minecraft: "
+					+ minecraftVersion + ", mappings: " + mappingsVersion + ", variant: "
+					+ (variant.isEmpty() ? "default" : variant) + ")");
 			Log.warning("Shopkeepers is trying to run in 'fallback mode'.");
 			Log.info("Check for updates at: " + plugin.getDescription().getWebsite());
 		}

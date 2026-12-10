@@ -195,6 +195,7 @@ import de.blablubbabc.commons.util.java.Unsafe;
  * setBaby/Adult does not properly update the size), stops looking at nearby players once an item
  * was equipped (even if the item is then removed again), TODO SPIGOT-8139: Ageable on Paper but not
  * on Spigot -> Random spawn age and age not locked.
+ * <li>FROSTBITE: okay, similar to other zombies # 26.4
  * </ul>
  **/
 public final class SKLivingShopObjectTypes implements LivingShopObjectTypes {
