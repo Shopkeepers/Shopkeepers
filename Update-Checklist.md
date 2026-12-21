@@ -38,6 +38,8 @@ To support the latest mappings version:
 	* Update the JDK installation entry in 'build.sh'.
 	* Update the JDK version inside the GitHub workflow '.github/workflows/build.yml'.
 
+* Some of the following changes might require an update of BlaCommons: Update and test BlaCommons and Shopkeepers together and increment the BlaCommons version before you increment the Shopkeepers version.
+
 * New mobs:
 	* Test if they can be used for shopkeepers.
 	* Add a note about potential issues in SKLivingShopObjectTypes.
@@ -85,6 +87,10 @@ To support the latest mappings version:
 		* Check if there are new Bukkit features that can replace portions of the existing compat specific code.
 		* Use the EntityType enum to get the name of default enabled mobs inside the Settings.
 		* Check for TODO notes that mention Bukkit version dependencies.
+
+## BlaCommons update
+
+* Check the BlaCommons changelog and copy over any items that might be relevant for users of the Shopkeepers plugin.
 
 ## On every update
 

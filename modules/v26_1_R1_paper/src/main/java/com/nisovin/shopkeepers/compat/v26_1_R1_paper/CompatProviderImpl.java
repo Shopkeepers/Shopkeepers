@@ -1,15 +1,10 @@
 package com.nisovin.shopkeepers.compat.v26_1_R1_paper;
 
 import java.lang.reflect.Field;
-import java.lang.reflect.ParameterizedType;
-import java.util.HashMap;
-import java.util.Map;
 
 import org.bukkit.Bukkit;
-import org.bukkit.Keyed;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
-import org.bukkit.Registry;
 import org.bukkit.craftbukkit.CraftRegistry;
 import org.bukkit.craftbukkit.entity.CraftAbstractVillager;
 import org.bukkit.craftbukkit.entity.CraftEntity;
@@ -52,6 +47,7 @@ import com.nisovin.shopkeepers.util.inventory.ItemStackComponentsData;
 import com.nisovin.shopkeepers.util.inventory.ItemStackMetaTag;
 
 import de.blablubbabc.commons.annotations.ReadOnly;
+import de.blablubbabc.commons.compat.Compat;
 import de.blablubbabc.commons.data.container.DataContainer;
 import de.blablubbabc.commons.logging.Log;
 import de.blablubbabc.commons.util.bukkit.RegistryUtils;
@@ -62,8 +58,6 @@ import de.blablubbabc.commons.util.java.Unsafe;
 import de.blablubbabc.commons.util.java.Validate;
 
 import io.papermc.paper.datacomponent.item.ResolvableProfile;
-import io.papermc.paper.registry.RegistryAccess;
-import io.papermc.paper.registry.RegistryKey;
 import io.papermc.paper.world.WeatheringCopperState;
 
 import net.kyori.adventure.text.Component;
@@ -87,36 +81,6 @@ public final class CompatProviderImpl implements CompatProvider {
 
 	// Public static for access in tests.
 	public static final String VERSION_ID = "26_1_R1_paper";
-
-	private static final Map<Class<?>, RegistryKey<?>> CLASS_TO_REGISTRY_KEY = new HashMap<>();
-
-	static {
-		try {
-			for (var field : RegistryKey.class.getFields()) {
-				if (field.getType() != RegistryKey.class) {
-					continue;
-				}
-
-				// Get the type from the RegistryKey generic parameter on the field:
-				var fieldType = (ParameterizedType) field.getGenericType();
-				var typeArgument = fieldType.getActualTypeArguments()[0];
-				Class<?> registryClass;
-				if (typeArgument instanceof Class<?> typeArgumentClass) {
-					registryClass = typeArgumentClass;
-				} else if (typeArgument instanceof ParameterizedType typeArgumentParameterized) {
-					registryClass = Unsafe.castNonNull(typeArgumentParameterized.getRawType());
-				} else {
-					throw new RuntimeException("Unexpected RegistryKey type parameter for field: "
-							+ field.getName());
-				}
-
-				RegistryKey<?> registryKey = Unsafe.castNonNull(field.get(null));
-				CLASS_TO_REGISTRY_KEY.put(registryClass, registryKey);
-			}
-		} catch (ReflectiveOperationException ex) {
-			throw new RuntimeException(ex);
-		}
-	}
 
 	private final CopperChestProtectionListener copperChestProtectionListener;
 
@@ -443,13 +407,6 @@ public final class CompatProviderImpl implements CompatProvider {
 		return Unsafe.assertNonNull(CraftItemStack.asCraftMirror(nmsItem));
 	}
 
-	@Override
-	public <T extends Keyed> Registry<T> getRegistry(Class<T> clazz) {
-		// Non-null: Expected to only be used with known registry types.
-		RegistryKey<T> registryKey = Unsafe.castNonNull(CLASS_TO_REGISTRY_KEY.get(clazz));
-		return Unsafe.castNonNull(RegistryAccess.registryAccess().getRegistry(registryKey));
-	}
-
 	// MC 1.21.9+ TODO Can be removed once we only support Bukkit 1.21.9+
 
 	public void setCopperGolemWeatherState(Golem golem, String weatherState) {
@@ -517,7 +474,7 @@ public final class CompatProviderImpl implements CompatProvider {
 	// Paper-specific
 	@Override
 	public void setZombieNautilusVariant(LivingEntity zombieNautilus, NamespacedKey variant) {
-		var registry = this.getRegistry(ZombieNautilus.Variant.class);
+		var registry = Compat.getProvider().getRegistry(ZombieNautilus.Variant.class);
 		ZombieNautilus.Variant variantValue = Unsafe.nullable(registry.get(variant));
 		if (variantValue == null) {
 			variantValue = ZombieNautilus.Variant.TEMPERATE; // Default
@@ -529,7 +486,7 @@ public final class CompatProviderImpl implements CompatProvider {
 	// Paper-specific
 	@Override
 	public NamespacedKey cycleZombieNautilusVariant(NamespacedKey variant, boolean backwards) {
-		var registry = this.getRegistry(ZombieNautilus.Variant.class);
+		var registry = Compat.getProvider().getRegistry(ZombieNautilus.Variant.class);
 		ZombieNautilus.Variant variantValue = Unsafe.nullable(registry.get(variant));
 		if (variantValue == null) {
 			variantValue = ZombieNautilus.Variant.TEMPERATE; // Default

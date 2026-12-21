@@ -1,15 +1,10 @@
 package com.nisovin.shopkeepers.compat.v1_21_R8_paper;
 
 import java.lang.reflect.Field;
-import java.lang.reflect.ParameterizedType;
-import java.util.HashMap;
-import java.util.Map;
 
 import org.bukkit.Bukkit;
-import org.bukkit.Keyed;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
-import org.bukkit.Registry;
 import org.bukkit.craftbukkit.CraftRegistry;
 import org.bukkit.craftbukkit.entity.CraftAbstractVillager;
 import org.bukkit.craftbukkit.entity.CraftEntity;
@@ -60,8 +55,6 @@ import de.blablubbabc.commons.util.java.Unsafe;
 import de.blablubbabc.commons.util.java.Validate;
 
 import io.papermc.paper.datacomponent.item.ResolvableProfile;
-import io.papermc.paper.registry.RegistryAccess;
-import io.papermc.paper.registry.RegistryKey;
 import io.papermc.paper.world.WeatheringCopperState;
 
 import net.kyori.adventure.text.Component;
@@ -85,36 +78,6 @@ public final class CompatProviderImpl implements CompatProvider {
 
 	// Public static for access in tests.
 	public static final String VERSION_ID = "1_21_R8_paper";
-
-	private static final Map<Class<?>, RegistryKey<?>> CLASS_TO_REGISTRY_KEY = new HashMap<>();
-
-	static {
-		try {
-			for (var field : RegistryKey.class.getFields()) {
-				if (field.getType() != RegistryKey.class) {
-					continue;
-				}
-
-				// Get the type from the RegistryKey generic parameter on the field:
-				var fieldType = (ParameterizedType) field.getGenericType();
-				var typeArgument = fieldType.getActualTypeArguments()[0];
-				Class<?> registryClass;
-				if (typeArgument instanceof Class<?> typeArgumentClass) {
-					registryClass = typeArgumentClass;
-				} else if (typeArgument instanceof ParameterizedType typeArgumentParameterized) {
-					registryClass = Unsafe.castNonNull(typeArgumentParameterized.getRawType());
-				} else {
-					throw new RuntimeException("Unexpected RegistryKey type parameter for field: "
-							+ field.getName());
-				}
-
-				RegistryKey<?> registryKey = Unsafe.castNonNull(field.get(null));
-				CLASS_TO_REGISTRY_KEY.put(registryClass, registryKey);
-			}
-		} catch (ReflectiveOperationException ex) {
-			throw new RuntimeException(ex);
-		}
-	}
 
 	private final CopperChestProtectionListener copperChestProtectionListener;
 
@@ -439,13 +402,6 @@ public final class CompatProviderImpl implements CompatProvider {
 				convertedItemTag
 		).getOrThrow();
 		return Unsafe.assertNonNull(CraftItemStack.asCraftMirror(nmsItem));
-	}
-
-	@Override
-	public <T extends Keyed> Registry<T> getRegistry(Class<T> clazz) {
-		// Non-null: Expected to only be used with known registry types.
-		RegistryKey<T> registryKey = Unsafe.castNonNull(CLASS_TO_REGISTRY_KEY.get(clazz));
-		return Unsafe.castNonNull(RegistryAccess.registryAccess().getRegistry(registryKey));
 	}
 
 	// MC 1.21.9+ TODO Can be removed once we only support Bukkit 1.21.9+

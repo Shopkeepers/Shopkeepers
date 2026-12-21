@@ -2,12 +2,8 @@ package com.nisovin.shopkeepers.compat.v1_21_R6;
 
 import java.lang.reflect.Field;
 
-import org.bukkit.Bukkit;
-import org.bukkit.Keyed;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
-import org.bukkit.Particle;
-import org.bukkit.Registry;
 import org.bukkit.craftbukkit.v1_21_R5.CraftRegistry;
 import org.bukkit.craftbukkit.v1_21_R5.entity.CraftAbstractVillager;
 import org.bukkit.craftbukkit.v1_21_R5.entity.CraftEntity;
@@ -20,18 +16,15 @@ import org.bukkit.craftbukkit.v1_21_R5.inventory.CraftMerchant;
 import org.bukkit.craftbukkit.v1_21_R5.util.CraftMagicNumbers;
 import org.bukkit.entity.AbstractVillager;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Villager;
-import org.bukkit.entity.memory.MemoryKey;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.Merchant;
 import org.bukkit.inventory.MerchantInventory;
 import org.bukkit.inventory.view.builder.InventoryViewBuilder;
-import org.bukkit.potion.PotionType;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -368,22 +361,5 @@ public final class CompatProviderImpl implements CompatProvider {
 				convertedItemTag
 		).getOrThrow();
 		return Unsafe.assertNonNull(CraftItemStack.asCraftMirror(nmsItem));
-	}
-
-	@Override
-	public <T extends Keyed> Registry<T> getRegistry(Class<T> clazz) {
-		// Some API-only registries might not be supported by Bukkit.getRegistry(Class):
-		if (clazz == EntityType.class) {
-			return Unsafe.castNonNull(Registry.ENTITY_TYPE);
-		} else if (clazz == Particle.class) {
-			return Unsafe.castNonNull(Registry.PARTICLE_TYPE);
-		} else if (clazz == PotionType.class) {
-			return Unsafe.castNonNull(Registry.POTION);
-		} else if (clazz == MemoryKey.class) {
-			return Unsafe.castNonNull(Registry.MEMORY_MODULE_TYPE);
-		} else {
-			// Non-null: Expected to only be used with known registry types.
-			return Unsafe.assertNonNull(Bukkit.getRegistry(clazz));
-		}
 	}
 }

@@ -948,6 +948,7 @@ command-argument-missing: "&cMissing argument '&e{argumentFormat}&c'."
 command-argument-invalid: "&cInvalid argument '&e{argument}&c'."
 command-player-argument-missing: "&cNo player specified for '&e{argumentFormat}&c'."
 command-player-argument-invalid: "&cNo player found for '&e{argument}&c'."
+command-help-click-hover: "&7Click to insert '{command}' into the chat."
 
 ambiguous-player-name: "&cThere are multiple players for the name '&e{name}&c'!"
 ambiguous-player-name-entry: "&c  - '&e{name}&r&c' (&6{uuid}&c)"

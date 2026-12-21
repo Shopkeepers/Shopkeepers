@@ -78,7 +78,7 @@ public class ShopTypeArgument extends CommandArgument<ShopType<?>> {
 		List<String> suggestions = new ArrayList<>();
 		String partialArg = StringUtils.normalize(argsReader.next());
 		for (ShopType<?> shopType : ShopkeepersPlugin.getInstance().getShopTypeRegistry().getRegisteredTypes()) {
-			if (suggestions.size() >= MAX_SUGGESTIONS) break;
+			if (suggestions.size() >= this.getMaxSuggestions()) break;
 			if (!shopType.isEnabled()) continue;
 			if (!filter.test(input, context, shopType)) continue;
 			if (senderPlayer != null && !shopType.hasPermission(senderPlayer)) continue;

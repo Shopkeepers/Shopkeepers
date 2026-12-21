@@ -1,8 +1,6 @@
 package com.nisovin.shopkeepers.compat;
 
-import org.bukkit.Keyed;
 import org.bukkit.NamespacedKey;
-import org.bukkit.Registry;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Golem;
 import org.bukkit.entity.LivingEntity;
@@ -150,9 +148,6 @@ public interface CompatProvider {
 			int count,
 			@Nullable ItemStackComponentsData componentsData
 	);
-
-	// Note: Different implementation on Paper.
-	public <T extends Keyed> Registry<T> getRegistry(Class<T> clazz);
 
 	// MC 1.21.9+ TODO Can be removed once we only support Bukkit 1.21.9+
 

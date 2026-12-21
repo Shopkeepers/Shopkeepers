@@ -5,6 +5,13 @@ Date format: (YYYY-MM-DD)
 ### Supported MC versions: 26.3, 26.2, 26.1.2, 1.21.11, 1.21.10, 1.21.8, 1.21.7, 1.21.6, 1.21.5
 
 * Fix: If the trading history could not be retrieved, the `/shopkeeper history` command sent its error message from an async thread.
+* Commands: Clicking the usage of a command on the help page inserts the command into the chat now.
+* Commands: The tab completion of child commands uses the original spelling of the command names and aliases now, e.g. `giveCurrency` instead of `givecurrency`.
+* Commands: Arguments that accept several alternative inputs no longer cut the combined tab completion suggestions of these alternatives at 20. For example, `/shopkeeper list` suggests up to 20 online player names in addition to `all` and `admin` now.
+* Config: Integer settings with fractions (e.g. `2.5`) or values outside the integer range are considered invalid now instead of being silently truncated. This also applies to integer values inside the shopkeeper data, e.g. prices.
+* Config: Sound effects: Sound keys are no longer normalized or looked up in the server's sound registry. Invalid sound keys (e.g. containing upper case characters or spaces) are reported as invalid now. Sounds that are unknown to the server, e.g. custom resource pack sounds, are still supported.
+* Fix: The backup of the shopkeeper data that is created before data migrations used the day of the year instead of the day of the month in its file name.
+* Debug: `/shopkeeper testDamage` no longer accepts `NaN` as damage value.
 * Internal: Moved most of the general helper code (utilities, text, data serialization, config, commands, inventory UIs, etc.) into the separate [BlaCommons](https://github.com/blablubbabc/BlaCommons) library.
   * This allows this code to be more easily reused in other projects.
   * The library is shaded and relocated into the plugin jar.
@@ -15,6 +22,9 @@ Date format: (YYYY-MM-DD)
 * API: Removed various no longer used methods from the internal `Unsafe` utility class.
 * API: Breaking: `ChunkCoords` is now an interface. Use the new static factory methods `ChunkCoords.of(...)` instead of the removed constructors.
 * API: Fix: `DefaultUITypes.EQUIPMENT_EDITOR()` returned the trading UI type instead of the equipment editor UI type.
+
+**Message changes:**  
+* Added `command-help-click-hover`.
 
 ## v2.28.1 (2026-09-26)
 ### Supported MC versions: 26.3, 26.2, 26.1.2, 1.21.11, 1.21.10, 1.21.8, 1.21.7, 1.21.6, 1.21.5

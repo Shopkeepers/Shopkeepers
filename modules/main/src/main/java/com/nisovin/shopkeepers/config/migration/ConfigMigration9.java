@@ -6,15 +6,12 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.Sound;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-import com.nisovin.shopkeepers.compat.Compat;
-
+import de.blablubbabc.commons.compat.Compat;
 import de.blablubbabc.commons.config.migration.ConfigMigration;
 import de.blablubbabc.commons.data.container.DataContainer;
-import de.blablubbabc.commons.data.serialization.InvalidDataException;
-import de.blablubbabc.commons.data.serialization.bukkit.SoundEffectSerializers;
 import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.bukkit.NamespacedKeyUtils;
 import de.blablubbabc.commons.util.bukkit.RegistryUtils;
-import de.blablubbabc.commons.util.bukkit.SoundEffect;
 
 /**
  * Migrates the config from version 8 to version 9.
@@ -38,44 +35,49 @@ public class ConfigMigration9 implements ConfigMigration {
 			return;
 		}
 
-		try {
-			var soundEffect = SoundEffectSerializers.DEFAULT.deserialize(data);
-			if (soundEffect.getSound() != null) {
-				Log.info("  Setting '" + key + "': Sound value found. Nothing to migrate.");
+		// The old sound enum names are no valid sound keys: Read the raw sound name.
+		DataContainer soundEffectData = null;
+		String soundName;
+		if (data instanceof String) {
+			// Compact representation:
+			soundName = (String) data;
+		} else {
+			soundEffectData = DataContainer.of(data);
+			soundName = (soundEffectData != null) ? soundEffectData.getString("sound") : null;
+			if (soundName == null) {
+				Log.warning("  Setting '" + key + "': Failed to load sound. Skipping migration.");
 				return;
 			}
+		}
 
-			var soundName = soundEffect.getSoundName();
-			assert soundName != null;
-			if (soundName.isEmpty()) {
-				// Empty sound name: Nothing to migrate.
-				Log.info("  Setting '" + key + "': Empty sound name. Nothing to migrate.");
-				return;
-			}
-
-			// Try to get the sound by the old enum name:
-			Sound sound = this.getSoundByEnumName(soundName);
-			if (sound == null) {
-				// Sound not found: Skipping migration.
-				Log.info("  Setting '" + key + "': Sound enum value not found. Skipping migration.");
-				return;
-			}
-
-			// Migrate to sound namespaced key:
-			var newSoundEffect = new SoundEffect(sound)
-					.withCategory(soundEffect.getCategory())
-					.withPitch(soundEffect.getPitch())
-					.withVolume(soundEffect.getVolume());
-
-			var newData = SoundEffectSerializers.DEFAULT.serialize(newSoundEffect);
-			assert newData != null;
-
-			Log.info("  Migrating setting '" + key + "' from sound name '" + soundName
-					+ "' to sound key '" + RegistryUtils.getKeyOrThrow(sound) + "'.");
-			configData.set(key, newData);
-		} catch (InvalidDataException e) {
-			Log.warning("  Setting '" + key + "': Failed to load. Skipping migration.");
+		if (soundName.isEmpty()) {
+			// Empty sound name: Nothing to migrate.
+			Log.info("  Setting '" + key + "': Empty sound name. Nothing to migrate.");
 			return;
+		}
+
+		if (NamespacedKeyUtils.fromString(soundName, NamespacedKey.MINECRAFT) != null) {
+			Log.info("  Setting '" + key + "': Sound key found. Nothing to migrate.");
+			return;
+		}
+
+		// Try to get the sound by the old enum name:
+		Sound sound = this.getSoundByEnumName(soundName);
+		if (sound == null) {
+			// Sound not found: Skipping migration.
+			Log.info("  Setting '" + key + "': Sound enum value not found. Skipping migration.");
+			return;
+		}
+
+		// Migrate to sound namespaced key:
+		String soundKey = RegistryUtils.getKeyOrThrow(sound).toString();
+		Log.info("  Migrating setting '" + key + "' from sound name '" + soundName
+				+ "' to sound key '" + soundKey + "'.");
+		if (soundEffectData != null) {
+			soundEffectData.set("sound", soundKey);
+			configData.set(key, soundEffectData.serialize());
+		} else {
+			configData.set(key, soundKey);
 		}
 	}
 

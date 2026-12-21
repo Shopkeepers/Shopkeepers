@@ -1,14 +1,11 @@
 package com.nisovin.shopkeepers.blacommons;
 
-import org.bukkit.Keyed;
-import org.bukkit.Registry;
 import org.bukkit.inventory.ItemStack;
-import org.checkerframework.checker.nullness.qual.NonNull;
 
-import com.nisovin.shopkeepers.compat.Compat;
 import com.nisovin.shopkeepers.util.inventory.SKUnmodifiableItemStack;
 
 import de.blablubbabc.commons.annotations.ReadOnly;
+import de.blablubbabc.commons.compat.DefaultCompatProvider;
 import de.blablubbabc.commons.util.inventory.UnmodifiableItemStack;
 import de.blablubbabc.commons.util.java.Unsafe;
 
@@ -16,14 +13,9 @@ import de.blablubbabc.commons.util.java.Unsafe;
  * The Shopkeepers implementation of the {@link de.blablubbabc.commons.compat.CompatProvider} of the
  * BlaCommons library.
  */
-public final class SKBlaCommonsCompatProvider implements de.blablubbabc.commons.compat.CompatProvider {
+public final class SKBlaCommonsCompatProvider extends DefaultCompatProvider {
 
 	public SKBlaCommonsCompatProvider() {
-	}
-
-	@Override
-	public <T extends Keyed> Registry<@NonNull T> getRegistry(Class<T> type) {
-		return Compat.getProvider().getRegistry(type);
 	}
 
 	@Override

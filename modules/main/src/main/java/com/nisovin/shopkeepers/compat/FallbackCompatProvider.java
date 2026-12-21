@@ -8,19 +8,13 @@ import java.lang.reflect.Modifier;
 import java.util.function.BiConsumer;
 
 import org.bukkit.Bukkit;
-import org.bukkit.Keyed;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
-import org.bukkit.Particle;
-import org.bukkit.Registry;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
-import org.bukkit.entity.memory.MemoryKey;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.view.builder.InventoryViewBuilder;
-import org.bukkit.potion.PotionType;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 import com.nisovin.shopkeepers.util.inventory.ItemStackComponentsData;
@@ -484,24 +478,6 @@ public final class FallbackCompatProvider implements CompatProvider {
 			);
 		} catch (Exception e) {
 			throw new RuntimeException("Failed to deserialize item stack!", e);
-		}
-	}
-
-	// Might not work in future Paper versions.
-	@Override
-	public <T extends Keyed> Registry<T> getRegistry(Class<T> clazz) {
-		// Some API-only registries might not be supported by Bukkit.getRegistry(Class):
-		if (clazz == EntityType.class) {
-			return Unsafe.castNonNull(Registry.ENTITY_TYPE);
-		} else if (clazz == Particle.class) {
-			return Unsafe.castNonNull(Registry.PARTICLE_TYPE);
-		} else if (clazz == PotionType.class) {
-			return Unsafe.castNonNull(Registry.POTION);
-		} else if (clazz == MemoryKey.class) {
-			return Unsafe.castNonNull(Registry.MEMORY_MODULE_TYPE);
-		} else {
-			// Non-null: Expected to only be used with known registry types.
-			return Unsafe.assertNonNull(Bukkit.getRegistry(clazz));
 		}
 	}
 }

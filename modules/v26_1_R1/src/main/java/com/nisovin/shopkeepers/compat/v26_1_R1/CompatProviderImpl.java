@@ -3,11 +3,8 @@ package com.nisovin.shopkeepers.compat.v26_1_R1;
 import java.lang.reflect.Field;
 
 import org.bukkit.Bukkit;
-import org.bukkit.Keyed;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
-import org.bukkit.Particle;
-import org.bukkit.Registry;
 import org.bukkit.craftbukkit.CraftRegistry;
 import org.bukkit.craftbukkit.entity.CraftAbstractVillager;
 import org.bukkit.craftbukkit.entity.CraftEntity;
@@ -20,7 +17,6 @@ import org.bukkit.craftbukkit.inventory.CraftMerchant;
 import org.bukkit.entity.AbstractVillager;
 import org.bukkit.entity.CopperGolem;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Golem;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Mannequin;
@@ -29,7 +25,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.entity.Pose;
 import org.bukkit.entity.Villager;
 import org.bukkit.entity.ZombieNautilus;
-import org.bukkit.entity.memory.MemoryKey;
 import org.bukkit.event.HandlerList;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
@@ -37,7 +32,6 @@ import org.bukkit.inventory.MainHand;
 import org.bukkit.inventory.Merchant;
 import org.bukkit.inventory.MerchantInventory;
 import org.bukkit.inventory.view.builder.InventoryViewBuilder;
-import org.bukkit.potion.PotionType;
 import org.bukkit.profile.PlayerProfile;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -51,6 +45,7 @@ import com.nisovin.shopkeepers.util.inventory.ItemStackComponentsData;
 import com.nisovin.shopkeepers.util.inventory.ItemStackMetaTag;
 
 import de.blablubbabc.commons.annotations.ReadOnly;
+import de.blablubbabc.commons.compat.Compat;
 import de.blablubbabc.commons.data.container.DataContainer;
 import de.blablubbabc.commons.logging.Log;
 import de.blablubbabc.commons.util.bukkit.RegistryUtils;
@@ -400,23 +395,6 @@ public final class CompatProviderImpl implements CompatProvider {
 		return Unsafe.assertNonNull(CraftItemStack.asCraftMirror(nmsItem));
 	}
 
-	@Override
-	public <T extends Keyed> Registry<T> getRegistry(Class<T> clazz) {
-		// Some API-only registries might not be supported by Bukkit.getRegistry(Class):
-		if (clazz == EntityType.class) {
-			return Unsafe.castNonNull(Registry.ENTITY_TYPE);
-		} else if (clazz == Particle.class) {
-			return Unsafe.castNonNull(Registry.PARTICLE_TYPE);
-		} else if (clazz == PotionType.class) {
-			return Unsafe.castNonNull(Registry.POTION);
-		} else if (clazz == MemoryKey.class) {
-			return Unsafe.castNonNull(Registry.MEMORY_MODULE_TYPE);
-		} else {
-			// Non-null: Expected to only be used with known registry types.
-			return Unsafe.assertNonNull(Bukkit.getRegistry(clazz));
-		}
-	}
-
 	// MC 1.21.9+ TODO Can be removed once we only support Bukkit 1.21.9+
 
 	public void setCopperGolemWeatherState(Golem golem, String weatherState) {
@@ -455,7 +433,7 @@ public final class CompatProviderImpl implements CompatProvider {
 
 	@Override
 	public void setZombieNautilusVariant(LivingEntity zombieNautilus, NamespacedKey variant) {
-		var registry = this.getRegistry(ZombieNautilus.Variant.class);
+		var registry = Compat.getProvider().getRegistry(ZombieNautilus.Variant.class);
 		ZombieNautilus.Variant variantValue = registry.get(variant);
 		if (variantValue == null) {
 			variantValue = ZombieNautilus.Variant.TEMPERATE; // Default
@@ -466,7 +444,7 @@ public final class CompatProviderImpl implements CompatProvider {
 
 	@Override
 	public NamespacedKey cycleZombieNautilusVariant(NamespacedKey variant, boolean backwards) {
-		var registry = this.getRegistry(ZombieNautilus.Variant.class);
+		var registry = Compat.getProvider().getRegistry(ZombieNautilus.Variant.class);
 		ZombieNautilus.Variant variantValue = registry.get(variant);
 		if (variantValue == null) {
 			variantValue = ZombieNautilus.Variant.TEMPERATE; // Default
