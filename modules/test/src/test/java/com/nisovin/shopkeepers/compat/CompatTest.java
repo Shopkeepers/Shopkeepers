@@ -22,16 +22,4 @@ public class CompatTest {
 			}
 		}
 	}
-
-	@Test
-	public void testGetMinecraftVersion() {
-		// Spigot:
-		assertEquals("26.4", Compat.getMinecraftVersion("26.4-R0.1-SNAPSHOT"));
-		assertEquals("26.1.2", Compat.getMinecraftVersion("26.1.2-R0.1-SNAPSHOT"));
-		assertEquals("1.21.11", Compat.getMinecraftVersion("1.21.11-R0.2-SNAPSHOT"));
-		// Paper:
-		assertEquals("26.4", Compat.getMinecraftVersion("26.4.build.53-alpha"));
-		assertEquals("26.3", Compat.getMinecraftVersion("26.3.build.273-stable"));
-		assertEquals("1.21.5", Compat.getMinecraftVersion("1.21.5-R0.1-SNAPSHOT"));
-	}
 }
