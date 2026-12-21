@@ -52,11 +52,18 @@ public final class Compat {
 	// versions. We therefore match both the Minecraft version and the mappings version.
 	static {
 		// Registered in the order from latest to oldest.
+		// 26.4.1: Supersedes 26.4 (uses the same compat module).
 		// 26.4: The Spigot mappings version has not changed, and the source code of the 26.3 compat
 		// modules compiles unchanged. But LookControl changed from a class to an interface, so the
 		// compiled 26.3 modules are not binary compatible with 26.4 and cannot be reused.
-		register(new CompatVersion("26_4_R1_paper", "26.4", "26.4"));
-		register(new CompatVersion("26_4_R1", "26.4", "e8ece90188c951d866bd2fffc52c803e"));
+		register(new CompatVersion("26_4_R1_paper", Arrays.asList(
+				new ServerVersion("26.4.1", "26.4.1"),
+				new ServerVersion("26.4", "26.4")
+		)));
+		register(new CompatVersion("26_4_R1", Arrays.asList(
+				new ServerVersion("26.4.1", "e8ece90188c951d866bd2fffc52c803e"),
+				new ServerVersion("26.4", "e8ece90188c951d866bd2fffc52c803e")
+		)));
 		// 26.3: The Spigot mappings version has not changed.
 		register(new CompatVersion("26_3_R1_paper", "26.3", "26.3"));
 		register(new CompatVersion("26_3_R1", "26.3", "e8ece90188c951d866bd2fffc52c803e"));
@@ -74,12 +81,12 @@ public final class Compat {
 		register(new CompatVersion("1_21_R8", "1.21.10", "614efe5192cd0510bc2ddc5feefa155d"));
 		// 1.21.8: Mappings version has not changed. We can reuse the 1.21.7 compat modules.
 		register(new CompatVersion("1_21_R7_paper", Arrays.asList(
-				new ServerVersion("1.21.7", "1.21.7"),
-				new ServerVersion("1.21.8", "1.21.8")
+				new ServerVersion("1.21.8", "1.21.8"),
+				new ServerVersion("1.21.7", "1.21.7")
 		)));
 		register(new CompatVersion("1_21_R7", Arrays.asList(
-				new ServerVersion("1.21.7", "98b42190c84edaa346fd96106ee35d6f"),
-				new ServerVersion("1.21.8", "98b42190c84edaa346fd96106ee35d6f")
+				new ServerVersion("1.21.8", "98b42190c84edaa346fd96106ee35d6f"),
+				new ServerVersion("1.21.7", "98b42190c84edaa346fd96106ee35d6f")
 		)));
 		register(new CompatVersion("1_21_R6_paper", "1.21.6", "1.21.6"));
 		register(new CompatVersion("1_21_R6", "1.21.6", "164f8e872cb3dff744982fca079642b2"));

@@ -27,7 +27,7 @@ public class CompatVersion {
 	private final String variant;
 	private final List<ServerVersion> supportedServerVersions;
 
-	// supportedServerVersions: Expected to be sorted from oldest to newest
+	// supportedServerVersions: Expected to be sorted from newest to oldest
 	public CompatVersion(String compatVersion, List<ServerVersion> supportedServerVersions) {
 		Validate.notEmpty(compatVersion, "compatVersion is empty");
 		Validate.notNull(supportedServerVersions, "supportedServerVersions is null");
@@ -86,8 +86,8 @@ public class CompatVersion {
 	/**
 	 * Gets the supported server versions.
 	 * 
-	 * @return the supported server versions, not <code>null</code> or empty, sorted from oldest to
-	 *         newest
+	 * @return the supported server versions, not <code>null</code> or empty, sorted from newest to
+	 *         oldest
 	 */
 	public List<ServerVersion> getSupportedServerVersions() {
 		return supportedServerVersions;
