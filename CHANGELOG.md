@@ -2,9 +2,10 @@
 Date format: (YYYY-MM-DD)  
 
 ## v2.29.0 (TBA)
-### Supported MC versions: 26.4, 26.3, 26.2, 26.1.2, 1.21.11, 1.21.10, 1.21.8, 1.21.7, 1.21.6, 1.21.5
+### Supported MC versions: 26.4.1, 26.3, 26.2, 26.1.2, 1.21.11, 1.21.10, 1.21.8, 1.21.7, 1.21.6, 1.21.5
 
-* Update for MC 26.4.
+* Update for MC 26.4.1.
+  * This supersedes MC 26.4, which might work but is not officially supported.
   * Add frostbite to the by default enabled mob types.
 * Fix: On Spigot 26.x, the newest compat module was used regardless of the server's Minecraft version, because Spigot's mappings version no longer changes since MC 26.1. Newer Spigot compat modules are now matched by the Minecraft version, similar to the Paper compat modules.
 * Fix: If the trading history could not be retrieved, the `/shopkeeper history` command sent its error message from an async thread.

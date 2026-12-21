@@ -28,6 +28,18 @@ java {
 	}
 }
 
+// Since MC 26.4, some Mojang libraries (e.g. authlib) declare Java 25 as their minimum Java
+// version. These modules only run on Java 25 servers, but might still be compiled for our lowest
+// supported Java version, which Gradle also uses for dependency resolution: Resolve their
+// dependencies for Java 25.
+['compileClasspath', 'runtimeClasspath', 'testCompileClasspath', 'testRuntimeClasspath'].each {
+	configurations.named(it) {
+		attributes {
+			attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 25)
+		}
+	}
+}
+
 // Produces a non-remapped output jar. Used by the test module, but also the dist module now:
 jar {
 }

@@ -1,5 +1,5 @@
 ext {
-	craftbukkitVersion = '26.4.build.+'
+	craftbukkitVersion = '26.4.1.build.+'
 }
 
 apply from: rootProject.file('modules/shared/nmsModulePaper.gradle')
