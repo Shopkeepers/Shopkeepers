@@ -70,9 +70,18 @@ public final class Compat {
 		// functionality.
 		register(new CompatVersion("26_2_R1_paper", "26.2", "26.2"));
 		register(new CompatVersion("26_2_R1", "26.2", "e8ece90188c951d866bd2fffc52c803e"));
-		register(new CompatVersion("26_1_R1_paper", "26.1.2", "26.1.2"));
-		register(new CompatVersion("26_1_R1", "26.1.2", "e8ece90188c951d866bd2fffc52c803e"));
-		// 26.1 and 26.1.1: Not supported. Superseded by 26.1.2.
+		// 26.1 and 26.1.1: Not officially supported (superseded by 26.1.2), but use the same compat
+		// modules.
+		register(new CompatVersion("26_1_R1_paper", Arrays.asList(
+				new ServerVersion("26.1.2", "26.1.2"),
+				new ServerVersion("26.1.1", "26.1.1"),
+				new ServerVersion("26.1", "26.1")
+		)));
+		register(new CompatVersion("26_1_R1", Arrays.asList(
+				new ServerVersion("26.1.2", "e8ece90188c951d866bd2fffc52c803e"),
+				new ServerVersion("26.1.1", "e8ece90188c951d866bd2fffc52c803e"),
+				new ServerVersion("26.1", "e8ece90188c951d866bd2fffc52c803e")
+		)));
 		register(new CompatVersion("1_21_R9_paper", "1.21.11", "1.21.11"));
 		register(new CompatVersion("1_21_R9", "1.21.11", "e3cd927e07e6ff434793a0474c51b2b9"));
 		// 1.21.9: Not supported. Superseded by 1.21.10.
