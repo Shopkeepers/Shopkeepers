@@ -210,6 +210,10 @@ public class SKShopkeepersPlugin extends JavaPlugin implements InternalShopkeepe
 			if (className.startsWith("com.nisovin.shopkeepers.paper.")) {
 				return false;
 			}
+			// Relocated BlaCommons Paper module:
+			if (className.startsWith("com.nisovin.shopkeepers.libs.blacommons.paper.")) {
+				return false;
+			}
 			if (SKIP_PRELOADING_CLASSES.contains(className)) {
 				return false;
 			}
