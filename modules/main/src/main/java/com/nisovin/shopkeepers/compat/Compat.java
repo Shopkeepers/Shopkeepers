@@ -6,7 +6,6 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.regex.Pattern;
 
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
@@ -108,23 +107,6 @@ public final class Compat {
 		return Collections.unmodifiableCollection(COMPAT_VERSIONS.values());
 	}
 
-	// Both Spigot (e.g. "26.4-R0.1-SNAPSHOT") and Paper (e.g. "26.4.build.53-alpha", previously
-	// "1.21.5-R0.1-SNAPSHOT") start their Bukkit version with the Minecraft version.
-	private static final Pattern MINECRAFT_VERSION_PATTERN = Pattern.compile("^\\d+(?:\\.\\d+)*");
-
-	/**
-	 * Gets the Minecraft version from the given Bukkit version.
-	 * 
-	 * @param bukkitVersion
-	 *            the Bukkit version, as returned by {@link Bukkit#getBukkitVersion()}
-	 * @return the Minecraft version, or the given Bukkit version if it does not start with a
-	 *         Minecraft version
-	 */
-	static String getMinecraftVersion(String bukkitVersion) {
-		var matcher = MINECRAFT_VERSION_PATTERN.matcher(bukkitVersion);
-		return matcher.find() ? matcher.group() : bukkitVersion;
-	}
-
 	/**
 	 * Searches for a matching {@link CompatVersion}.
 	 * 
@@ -182,7 +164,7 @@ public final class Compat {
 		if (isForceFallback(plugin)) {
 			Log.warning("Force fallback: Shopkeepers is trying to run in 'fallback mode'.");
 		} else {
-			var minecraftVersion = getMinecraftVersion(Bukkit.getBukkitVersion());
+			var minecraftVersion = ServerUtils.getMinecraftVersion();
 			var mappingsVersion = ServerUtils.getMappingsVersion();
 			var variant = ServerUtils.isPaper() ? CompatVersion.VARIANT_PAPER : "";
 
