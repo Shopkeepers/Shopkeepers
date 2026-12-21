@@ -14,7 +14,7 @@ fi
 mkdir -p $HOME/spigot-build
 pushd $HOME/spigot-build
 echo "Downloading Spigot BuildTools for Minecraft version $VERSION"
-curl https://hub.spigotmc.org/jenkins/job/BuildTools/lastSuccessfulBuild/artifact/target/BuildTools.jar -o $HOME/spigot-build/BuildTools.jar
+curl -fL https://hub.spigotmc.org/jenkins/job/BuildTools/lastSuccessfulBuild/artifact/target/BuildTools.jar -o $HOME/spigot-build/BuildTools.jar
 
 # Save status of core.autocrlf
 git_autocrlf=`git config --global core.autocrlf`

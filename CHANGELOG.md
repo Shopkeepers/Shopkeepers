@@ -22,6 +22,7 @@ Date format: (YYYY-MM-DD)
   * Unused classes are omitted: As BlaCommons is reused and extended for other projects, it will accumulate more and more code that is not used by Shopkeepers, which would increase the plugin jar size.
   * Addon plugins that depend on the omitted BlaCommons classes have to shade and relocate the library into their own package.
 * Build: Breaking: We no longer publish the `ShopkeepersMain` artifact. Plugins that rely on the internal plugin code can depend on the complete plugin jar instead (artifact `Shopkeepers`). This jar contains the BlaCommons library relocated to the package `com.nisovin.shopkeepers.libs.blacommons`.
+* Build: Follow redirects when downloading Spigot BuildTools.
 * Messages: Some messages moved around in the language files due to their move into BlaCommons.
 * API: Removed various no longer used methods from the internal `Unsafe` utility class.
 * API: Breaking: `ChunkCoords` is now an interface. Use the new static factory methods `ChunkCoords.of(...)` instead of the removed constructors.
