@@ -26,6 +26,7 @@ Date format: (YYYY-MM-DD)
   * Addon plugins that depend on the omitted BlaCommons classes have to shade and relocate the library into their own package.
 * Build: Breaking: We no longer publish the `ShopkeepersMain` artifact. Plugins that rely on the internal plugin code can depend on the complete plugin jar instead (artifact `Shopkeepers`). This jar contains the BlaCommons library relocated to the package `com.nisovin.shopkeepers.libs.blacommons`.
 * Build: Follow redirects when downloading Spigot BuildTools.
+* Build: Increase the maximum heap size of the Gradle daemon to 1 GiB to avoid occasional out of memory errors during parallel builds.
 * Messages: Some messages moved around in the language files due to their move into BlaCommons.
 * Messages: Plain text messages (e.g. the names and lore of editor buttons) support the compact hex color syntax (`&#aabbcc`) now as well.
 * API: Removed various no longer used methods from the internal `Unsafe` utility class.
