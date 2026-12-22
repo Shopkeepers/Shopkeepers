@@ -191,10 +191,15 @@ import de.blablubbabc.commons.util.java.Unsafe;
  * <li>PARCHED: okay, similar to other skeletons
  * <li>ZOMBIE_NAUTILUS: okay, variants, saddle, armor, does not support baby variant
  * <li>SULFUR_CUBE: okay, body equipment slot determines visual block (only certain items work
- * properly, others result in visual glitches), size editor option (instead of baby option:
- * setBaby/Adult does not properly update the size), stops looking at nearby players once an item
- * was equipped (even if the item is then removed again), TODO SPIGOT-8139: Ageable on Paper but not
- * on Spigot -> Random spawn age and age not locked.
+ * properly, others result in visual glitches), partially synchronized size and baby state: Size 1
+ * forces baby state, but size > 1 does not force adult state. Switching to adult age forces size 2,
+ * but switching to baby does not force size 1. We offer a size editor option and synchronize the
+ * baby/adult state consistently with that. No baby option: setBaby/Adult does not consistently
+ * update the size in all cases on its own. Size > 1 with baby texture (minor differences) would be
+ * possible with carefully ordered size and age updates, but probably not worth it currently.
+ * SPIGOT-8139: Ageable on Paper but not on early versions of Spigot 26.2 -> Random spawn age and
+ * age not locked. Stops looking at nearby players once an item was equipped (even if the item is
+ * then removed again).
  * <li>FROSTBITE: okay, similar to other zombies # 26.4
  * </ul>
  **/

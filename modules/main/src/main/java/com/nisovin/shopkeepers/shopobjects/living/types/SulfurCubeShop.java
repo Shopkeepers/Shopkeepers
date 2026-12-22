@@ -3,6 +3,7 @@ package com.nisovin.shopkeepers.shopobjects.living.types;
 import java.util.List;
 
 import org.bukkit.Material;
+import org.bukkit.entity.Ageable;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.ItemStack;
@@ -124,7 +125,22 @@ public class SulfurCubeShop extends SKLivingShopObject<LivingEntity> {
 		LivingEntity entity = this.getEntity();
 		if (entity == null) return; // Not spawned
 
-		Compat.getProvider().setSulfurCubeSize(entity, this.getSize());
+		int size = this.getSize();
+
+		// Sulfur cubes become babies when their size is set to 1, but setting a larger size does
+		// not turn them into adults again. Since growing up resets their size to 2, we apply the
+		// age before the size.
+		// SPIGOT-8139: Sulfur cubes are not Ageable in early versions of Spigot 26.2.
+		if (entity instanceof Ageable ageable) {
+			if (size > 1) {
+				ageable.setAdult();
+			} else {
+				// Also done by Minecraft itself for size 1, but applied explicitly for consistency:
+				ageable.setBaby();
+			}
+		}
+
+		Compat.getProvider().setSulfurCubeSize(entity, size);
 	}
 
 	private ItemStack getSizeEditorItem() {

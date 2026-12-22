@@ -8,6 +8,7 @@ Date format: (YYYY-MM-DD)
   * This supersedes MC 26.4, which might work but is not officially supported.
   * Add frostbite to the by default enabled mob types.
 * Fix: On Spigot 26.x, the newest compat module was used regardless of the server's Minecraft version, because Spigot's mappings version no longer changes since MC 26.1. Newer Spigot compat modules are now matched by the Minecraft version, similar to the Paper compat modules.
+* Fix: Sulfur cubes kept their baby look when their size was changed from 1 to a larger size, until they were respawned.
 * Fix: Player shops that are for hire were marked as dirty and saved again on every plugin load, even if nothing changed.
 * Fix: If the trading history could not be retrieved, the `/shopkeeper history` command sent its error message from an async thread.
 * Commands: Clicking the usage of a command on the help page inserts the command into the chat now.
