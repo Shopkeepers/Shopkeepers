@@ -980,11 +980,12 @@ public abstract class AbstractPlayerShopkeeper
 			this.forHire = forHire;
 		}
 
+		// _setName: Avoid marking the shopkeeper dirty here.
 		if (this.isForHire()) {
-			this.setName(Messages.forHireTitle);
+			this._setName(Messages.forHireTitle);
 		} else if (wasForHire) {
 			// If the shopkeeper was previously for hire, reset its name:
-			this.setName("");
+			this._setName("");
 		}
 
 		if (wasForHire) {

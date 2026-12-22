@@ -1355,7 +1355,8 @@ public abstract class AbstractShopkeeper implements Shopkeeper {
 		this.markDirty();
 	}
 
-	private void _setName(@Nullable String newName) {
+	// Does not mark the shopkeeper as dirty.
+	protected final void _setName(@Nullable String newName) {
 		// Prepare and apply the new name:
 		String preparedName = this.prepareName(newName);
 		this.name = preparedName;
