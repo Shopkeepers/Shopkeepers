@@ -70,6 +70,8 @@ public class ShopkeeperNaming {
 
 		// Prepare the new name:
 		String preparedName = newName.trim();
+		// Expand compact hex colors already here, so that the name validation (name regex and
+		// length limit) applies to the expanded hex syntax:
 		preparedName = TextUtils.convertHexColorsToBukkit(preparedName);
 
 		// Update name:

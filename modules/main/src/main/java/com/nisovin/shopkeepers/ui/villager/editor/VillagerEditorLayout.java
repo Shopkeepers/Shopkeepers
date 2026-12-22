@@ -204,7 +204,6 @@ public final class VillagerEditorLayout extends EditorLayout {
 
 		// Prepare the new name:
 		String preparedName = newName.trim();
-		preparedName = TextUtils.convertHexColorsToBukkit(preparedName);
 		preparedName = TextUtils.colorize(preparedName);
 
 		if (preparedName.isEmpty() || preparedName.equals("-")) {

@@ -10,6 +10,7 @@ Date format: (YYYY-MM-DD)
 * Fix: On Spigot 26.x, the newest compat module was used regardless of the server's Minecraft version, because Spigot's mappings version no longer changes since MC 26.1. Newer Spigot compat modules are now matched by the Minecraft version, similar to the Paper compat modules.
 * Fix: Sulfur cubes kept their baby look when their size was changed from 1 to a larger size, until they were respawned.
 * Fix: Player shops that are for hire were marked as dirty and saved again on every plugin load, even if nothing changed.
+* Fix: Editor button lore that is wrapped onto multiple lines no longer loses hex colors on the wrapped lines.
 * Fix: If the trading history could not be retrieved, the `/shopkeeper history` command sent its error message from an async thread.
 * Commands: Clicking the usage of a command on the help page inserts the command into the chat now.
 * Commands: The tab completion of child commands uses the original spelling of the command names and aliases now, e.g. `giveCurrency` instead of `givecurrency`.
@@ -26,6 +27,7 @@ Date format: (YYYY-MM-DD)
 * Build: Breaking: We no longer publish the `ShopkeepersMain` artifact. Plugins that rely on the internal plugin code can depend on the complete plugin jar instead (artifact `Shopkeepers`). This jar contains the BlaCommons library relocated to the package `com.nisovin.shopkeepers.libs.blacommons`.
 * Build: Follow redirects when downloading Spigot BuildTools.
 * Messages: Some messages moved around in the language files due to their move into BlaCommons.
+* Messages: Plain text messages (e.g. the names and lore of editor buttons) support the compact hex color syntax (`&#aabbcc`) now as well.
 * API: Removed various no longer used methods from the internal `Unsafe` utility class.
 * API: Breaking: `ChunkCoords` is now an interface. Use the new static factory methods `ChunkCoords.of(...)` instead of the removed constructors.
 * API: Fix: `DefaultUITypes.EQUIPMENT_EDITOR()` returned the trading UI type instead of the equipment editor UI type.
