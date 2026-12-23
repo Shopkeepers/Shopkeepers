@@ -197,6 +197,8 @@ subprojects {
 			ecj 'org.eclipse.jdt:ecj:3.45.0'
 
 			paperCompileOnly libs.paper.api
+			// Referenced by the Paper API, but not declared as dependency. Required by newer JDKs:
+			paperCompileOnly 'org.jetbrains:annotations:26.0.2'
 		}
 
 		java {
