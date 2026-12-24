@@ -4,6 +4,7 @@ Date format: (YYYY-MM-DD)
 ## v2.29.1 (TBA)
 ### Supported MC versions: 26.4.1, 26.3, 26.2, 26.1.2, 1.21.11, 1.21.10, 1.21.8, 1.21.7, 1.21.6, 1.21.5
 
+* Fix: Sign shops appeared without text for the player who moved or created them while holding a placeable block (SPIGOT-8167). As a workaround, we update the sign again 2 ticks later.
 
 ## v2.29.0 (2026-12-22)
 ### Supported MC versions: 26.4.1, 26.3, 26.2, 26.1.2, 1.21.11, 1.21.10, 1.21.8, 1.21.7, 1.21.6, 1.21.5

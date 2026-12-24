@@ -39,6 +39,7 @@ import com.nisovin.shopkeepers.api.shopobjects.ShopObjectType;
 import com.nisovin.shopkeepers.config.Settings;
 import com.nisovin.shopkeepers.container.ShopContainers;
 import com.nisovin.shopkeepers.lang.Messages;
+import com.nisovin.shopkeepers.shopobjects.block.base.BaseBlockShopObject;
 
 import de.blablubbabc.commons.commands.CommandMessages;
 import de.blablubbabc.commons.logging.Log;
@@ -373,6 +374,11 @@ class CreateListener implements Listener {
 				Shopkeeper shopkeeper = plugin.handleShopkeeperCreation(creationData);
 				if (shopkeeper != null) {
 					// Shopkeeper creation was successful:
+
+					// Workaround for SPIGOT-8167: Update the block after a 2 tick delay.
+					if (shopkeeper.getShopObject() instanceof BaseBlockShopObject blockShop) {
+						blockShop.updateBlockDelayed();
+					}
 
 					// Reset selected container:
 					containerSelection.selectContainer(player, null);

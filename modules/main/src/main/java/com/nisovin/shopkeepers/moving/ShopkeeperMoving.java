@@ -16,6 +16,7 @@ import com.nisovin.shopkeepers.lang.Messages;
 import com.nisovin.shopkeepers.shopcreation.ShopkeeperPlacement;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopType;
 import com.nisovin.shopkeepers.shopobjects.AbstractShopObjectType;
+import com.nisovin.shopkeepers.shopobjects.block.base.BaseBlockShopObject;
 
 import de.blablubbabc.commons.input.InputRequest;
 import de.blablubbabc.commons.input.interaction.InteractionInput;
@@ -106,7 +107,11 @@ public class ShopkeeperMoving {
 					clickedBlockFace
 			);
 
-			requestMove(player, shopkeeper, spawnLocation, clickedBlockFace);
+			boolean moved = requestMove(player, shopkeeper, spawnLocation, clickedBlockFace);
+			// Workaround for SPIGOT-8167: Update the block after a 2 tick delay.
+			if (moved && shopkeeper.getShopObject() instanceof BaseBlockShopObject blockShop) {
+				blockShop.updateBlockDelayed();
+			}
 		}
 
 		@Override

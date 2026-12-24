@@ -9,6 +9,7 @@ import org.bukkit.block.BlockFace;
 import org.bukkit.block.data.BlockData;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
+import com.nisovin.shopkeepers.SKShopkeepersPlugin;
 import com.nisovin.shopkeepers.api.shopkeeper.ShopCreationData;
 import com.nisovin.shopkeepers.debug.SKDebugOptions;
 import com.nisovin.shopkeepers.shopkeeper.AbstractShopkeeper;
@@ -16,6 +17,7 @@ import com.nisovin.shopkeepers.shopobjects.ShopkeeperMetadata;
 import com.nisovin.shopkeepers.shopobjects.block.AbstractBlockShopObject;
 
 import de.blablubbabc.commons.logging.Log;
+import de.blablubbabc.commons.util.bukkit.SchedulerUtils;
 import de.blablubbabc.commons.util.java.CyclicCounter;
 import de.blablubbabc.commons.util.java.RateLimiter;
 import de.blablubbabc.commons.util.java.Unsafe;
@@ -181,6 +183,24 @@ public abstract class BaseBlockShopObject extends AbstractBlockShopObject {
 	 * or if the block is not of the expected type currently.
 	 */
 	protected abstract void updateBlock();
+
+	/**
+	 * {@link #updateBlock() Updates} the block again after a short 2-tick delay.
+	 * <p>
+	 * This is required when the block was spawned in response to a player's block interaction: If
+	 * the player's client predicted a block placement at the same location, it ignores any received
+	 * block entity data (e.g. sign text) until the server has acknowledged the interaction at the
+	 * end of the tick. A delay of 1 tick is not sufficient, because the task might then still run
+	 * within the same tick, before the acknowledgement.
+	 */
+	public void updateBlockDelayed() {
+		// TODO SPIGOT-8167: Remove this workaround once this is fixed in all supported versions.
+		SchedulerUtils.runTaskLaterOrOmit(
+				SKShopkeepersPlugin.getInstance(),
+				this::updateBlock,
+				2L
+		);
+	}
 
 	@Override
 	public void despawn() {
